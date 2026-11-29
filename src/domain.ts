@@ -30,6 +30,8 @@ export type Row = {
   coverage?: { track: string; rank: number }[];
   includeChoices?: string[];
   effectKey?: string;
+  guideSource?: string;
+  workingBenchmark?: boolean;
 };
 export type Pic = {
   file: string;
@@ -144,12 +146,15 @@ export function usesPerkScale(row: Row) {
     ].includes(row.groupId)
   );
 }
-export function includedPerkRank(row: Row, owned: readonly string[]) {
-  return owned.includes("05.peak-physique")
-    ? (rows["05.peak-physique"].coverage?.find(
-        (track) => track.track === row.id,
-      )?.rank ?? 0)
-    : 0;
+export function coveringPackage(row: Row, owned: readonly string[]) {
+  let match: { rank: number; name: string } | undefined;
+  for (const id of owned) {
+    const pkg = rows[id];
+    const benefit = pkg?.coverage?.find((track) => track.track === row.id);
+    if (benefit && benefit.rank > (match?.rank ?? 0))
+      match = { rank: benefit.rank, name: pkg.name };
+  }
+  return match;
 }
 export const family = (r: Row) => r.groupId.split("-")[1];
 export const hasOrgan = (ids: string[]) =>
@@ -509,6 +514,20 @@ export function describeRule(
       "a character available in your timeline or an original character",
     functioning_kakuhou: "a functioning kakuhou",
     "compatible-kakuhou": "a compatible kakuhou",
+    "can-launch-kagune-projectiles":
+      "Ukaku (Kagune Types) or Concentrated Projection (Kakuja Special Evolutions)",
+    "flight-capable-morphology": "a flight-capable Ukaku form",
+    "eligible-ghoul-physiology":
+      "a Ghoul or eligible One-Eyed Ghoul in Species",
+    "compatible-rc-physiology": "a species or implant with an RC reserve",
+    "owned-kakuja": "Half-Kakuja or a higher Kakuja tier",
+    "extraordinary-evolution-route": "Perfect Evolution in Cheats",
+    "multiple-available-kagune-types": "two or more selected Kagune types",
+    "compatible-vampire-mechanism": "a Vampire species",
+    "owned-vampire-conversion": "Vampire or Greater Vampire in Species",
+    "compatible-werewolf-mechanism": "Werewolf in Species",
+    "compatible-xian-mechanism": "Xian in Species",
+    "compatible-quinx": "Quinx in Species",
     "eligible-mangekyo-for-target": "the Mangekyō on this eye",
     "compatible-enhancement-recipient": "compatible human or Quinx physiology",
     "eligible-established-title": "Notable or higher recognition and a title",
@@ -534,6 +553,13 @@ export function ruleLinks(
   const factLinks: Record<string, string> = {
     "eligible-kakuja-evolution-route": "07.evolution-route",
     functioning_kakuhou: "03.natural-ghoul",
+    "compatible-kakuhou": "03.natural-ghoul",
+    "can-launch-kagune-projectiles": "07.ukaku",
+    "flight-capable-morphology": "07.ukaku",
+    "owned-kakuja": "07.half-kakuja",
+    "extraordinary-evolution-route": "04.perfect-evolution",
+    "multiple-available-kagune-types": "07.ukaku",
+    "compatible-quinx": "03.quinx",
     eligible_in_selected_timeline: "16.timeline-beginning-of-canon",
   };
   const id = rule.owned ?? rule.selected ?? rule.effect ?? factLinks[rule.fact];

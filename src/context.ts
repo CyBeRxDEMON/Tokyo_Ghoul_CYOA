@@ -258,14 +258,17 @@ function derive(
     exact("07.additional-distinct-kagune-type").length,
     "multiple-available-kagune-types",
   );
-  add(
+  const hasUkaku =
     kakuhou &&
-      (b.kagune === "07.ukaku" ||
-        has("04.unrestricted-kagune") ||
-        exact("07.additional-distinct-kagune-type").some(
-          (entry) => entry.target === "07.ukaku",
-        )),
-    "flight-capable-morphology",
+    (b.kagune === "07.ukaku" ||
+      has("04.unrestricted-kagune") ||
+      exact("07.additional-distinct-kagune-type").some(
+        (entry) => entry.target === "07.ukaku",
+      ));
+  add(hasUkaku, "flight-capable-morphology");
+  add(
+    hasUkaku || has("07.concentrated-projection"),
+    "can-launch-kagune-projectiles",
   );
   const route = normalized(config["07.evolution-route"]);
   const historicalRoute = routeTypes.some(

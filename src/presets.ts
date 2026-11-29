@@ -121,6 +121,13 @@ export function presets(id: string, b: Build, owned: string[]): FieldPresets {
         "10.ibm-appearance",
       ),
     },
+    "10.kamui": {
+      "Intended variant": entries(
+        "Remote transfer|Self-transfer and intangibility",
+        "10.kamui",
+      ),
+      Eye: entries("Left eye|Right eye", "10.sharingan"),
+    },
     "13.quinque-creator": {
       "Shape and finish": entries(
         "Blade profile|Polearm profile|Shield profile",

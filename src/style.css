@@ -2007,3 +2007,22 @@ html[data-reduced="true"] .depth:hover img {
   border-color: #e88499;
   background: #47232e;
 }
+.ability-help {
+  max-width: 79ch;
+  border-left: 2px solid #a64a65;
+  padding: 2px 13px;
+  color: #e2d4dc;
+}
+.ability-basis {
+  color: #e9a3b5 !important;
+}
+.choice-copy .ability-reference {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+  align-self: flex-start;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin: 0 0 10px;
+}

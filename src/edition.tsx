@@ -18,7 +18,7 @@ import {
   describeRule,
   tierLabel,
   usesPerkScale,
-  includedPerkRank,
+  coveringPackage,
 } from "./domain";
 import type { Build, Pic, Purchase, Row } from "./domain";
 import { presets } from "./presets";
@@ -215,6 +215,7 @@ const fields: Record<string, string[]> = {
   ],
   "09.war-form": ["Build", "Coat", "Markings"],
   "10.ibm-appearance": ["Silhouette", "Banding and texture"],
+  "10.kamui": ["Intended variant", "Eye"],
   "10.custom-mangekyo-technique": ["Technique", "Limits"],
   "10.custom-crossover-power": ["World of origin", "Ability", "Limits"],
   "13.quinque-creator": [
@@ -323,7 +324,8 @@ export function Editor({
     initial = fieldText(b, r.id);
   const before = evaluate(b);
   const perkScale = usesPerkScale(r);
-  const includedRank = perkScale ? includedPerkRank(r, before.owned) : 0;
+  const bundle = r.tiers ? coveringPackage(r, before.owned) : undefined;
+  const includedRank = bundle?.rank ?? 0;
   const fieldLabels =
     fields[r.id] ??
     (r.id === "07.evolution-route" ? [] : isConfig(r) ? [r.name] : []);
@@ -342,7 +344,7 @@ export function Editor({
   const [values, setValues] = useState<Record<string, string>>(readInputs),
     [portrait, setPortrait] = useState(b.portraits[r.id] ?? canvasDefaults),
     [rank, setRank] = useState(
-      perkScale ? Math.max(first?.rank ?? 0, includedRank) : (first?.rank ?? 1),
+      Math.max(first?.rank ?? (perkScale ? 0 : 1), includedRank),
     ),
     [target, setTarget] = useState(
       r.targetKind === "character"
@@ -376,7 +378,7 @@ export function Editor({
       .find((a) => a && a.file !== art.file) ?? art;
   const changing = !isConfig(r) && r.activePurchase;
   let candidate = changing
-    ? perkScale && rank <= includedRank
+    ? rank <= includedRank
       ? { ...b, selections: b.selections.filter((p) => p.id !== r.id) }
       : toggle(b, r, rank, extra, false)
     : b;
@@ -495,6 +497,11 @@ export function Editor({
         <span>{portrait.caption || r.name}</span>
       </div>
       <p>{r.description}</p>
+      {r.workingBenchmark && (
+        <p className="tier-baseline">
+          The numbers are working benchmarks for this CYOA.
+        </p>
+      )}
       {perkScale && (
         <p className="tier-baseline">
           Baseline ·{" "}
@@ -600,7 +607,7 @@ export function Editor({
                 tierLabel(r, i + 1) +
                 " · " +
                 (includedRank >= i + 1
-                  ? "Included in Peak Physique"
+                  ? "Included in " + bundle?.name
                   : Math.abs(
                       t.amount -
                         (includedRank ? r.tiers![includedRank - 1].amount : 0),
@@ -812,7 +819,7 @@ export function Editor({
             }}
           >
             {includedRank
-              ? "Return to Peak"
+              ? "Return to " + tierLabel(r, includedRank)
               : r.targetKind
                 ? "Remove target"
                 : "Remove choice"}

@@ -22,3 +22,13 @@ Peak Physique is a 42 CP package in General Physical Perks. It grants Peak on th
 - All 881 base catalog entries resolve to a picture. The catalog still reuses images between cards and some tier previews. A unique picture for every choice remains open.
 - All 152 chapter covers, topic tiles, and chapter-link assignments have distinct source records. The visible navigation uses photos, anime stills, or illustrations. The icon artwork is preserved in the historical source catalog.
 - The working catalog still contains 83 entries requiring price or scope decisions. Some canon starting profiles also need exact inherited stats.
+
+## Ability text and working benchmarks
+
+The five ability chapters have new player-facing descriptions for 314 entries and concrete tier descriptions for 48 tracks. Species entries explain the starting form, the branches that open, and the main differences between neighboring species choices. Short in-page guides explain frequently confused tracks.
+
+Kagune projectiles start at a 10 m effective range and 25 m/s. Range upgrades reach 25, 75, and 150 m. Buy them after selecting Ukaku or acquiring Concentrated Projection on a Kakuja. Speed and Precision are separate purchases. If a build loses its projectile source, the builder previews the loss of dependent purchases and refunds their costs.
+
+Numbers labeled CYOA benchmark are working rules for this game. They include projectile distances, times and sizes, RC and biomass reserve ratios, form force, Xian field distances and recovery times, selected power limits, and ghost duration. They provide a common scale for players to compare. Purchase prices were preserved.
+
+The Human Systems tier editor now shows the level supplied by your owned package and the extra CP needed to upgrade the individual treatment. The current canon reference links appear on the four Kagune types and Ohirume.

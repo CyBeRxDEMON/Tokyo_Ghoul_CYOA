@@ -46,7 +46,7 @@ import {
   targetLabel,
   tierLabel,
   usesPerkScale,
-  includedPerkRank,
+  coveringPackage,
   availableKagune,
   extraKagune,
   primaryKagune,
@@ -65,6 +65,7 @@ import {
   useDepth,
 } from "./edition";
 import type { Build, Pic, Row } from "./domain";
+import { abilityChapterHelp, abilityHelp } from "./ability-help";
 import "@fontsource/barlow-condensed/latin-600.css";
 import "@fontsource/dm-sans/latin-400.css";
 import "@fontsource/dm-sans/latin-600.css";
@@ -366,7 +367,7 @@ function App({ credits }: { credits: Pic[] }) {
     const configured = build.configurations[r.id],
       picks = build.selections.filter((p) => p.id === r.id);
     const perkScale = usesPerkScale(r);
-    const packageRank = perkScale ? includedPerkRank(r, owned) : 0;
+    const packageRank = r.tiers ? (coveringPackage(r, owned)?.rank ?? 0) : 0;
     const chosen =
       !!configured ||
       picks.length > 0 ||
@@ -455,25 +456,29 @@ function App({ credits }: { credits: Pic[] }) {
                 (bypass || state.satisfies(rows[extraKagune].requires))
               ? "+" + rows[extraKagune].price + " CP"
               : "Starting type"
-        : isConfig(r)
-          ? ruleName(r)
-          : r.formula
-            ? "Variable RP"
-            : r.tiers
-              ? perkScale
-                ? Math.max(packageRank, picks[0]?.rank ?? 0) === 0
-                  ? "Normal · 0 CP"
-                  : tierLabel(r, Math.max(packageRank, picks[0]?.rank ?? 0)) +
-                    (packageRank >= (picks[0]?.rank ?? 0) ? " · Included" : "")
-                : r.tiers.map((t) => Math.abs(t.amount)).join(" / ") +
-                  " " +
-                  r.currency
-              : r.price
-                ? Math.abs(r.price) +
-                  " " +
-                  r.currency +
-                  (r.price < 0 ? " grant" : "")
-                : "Free";
+        : r.id === "09.shared-blood-techniques"
+          ? "Browse techniques"
+          : isConfig(r)
+            ? ruleName(r)
+            : r.formula
+              ? "Variable RP"
+              : r.tiers
+                ? perkScale
+                  ? Math.max(packageRank, picks[0]?.rank ?? 0) === 0
+                    ? "Normal · 0 CP"
+                    : tierLabel(r, Math.max(packageRank, picks[0]?.rank ?? 0)) +
+                      (packageRank >= (picks[0]?.rank ?? 0)
+                        ? " · Included"
+                        : "")
+                  : r.tiers.map((t) => Math.abs(t.amount)).join(" / ") +
+                    " " +
+                    r.currency
+                : r.price
+                  ? Math.abs(r.price) +
+                    " " +
+                    r.currency +
+                    (r.price < 0 ? " grant" : "")
+                  : "Free";
     const labels = chosen
       ? "Selected"
       : inherited
@@ -497,6 +502,12 @@ function App({ credits }: { credits: Pic[] }) {
           )[0];
     function activate() {
       if (mode && chosen) return;
+      if (r.id === "09.shared-blood-techniques") {
+        if (owned.includes("04.out-of-context-powers"))
+          jump("10", "10.blood-manipulation");
+        else jump("04", "04.out-of-context-powers");
+        return;
+      }
       if (editorNeeded) {
         setEditor(r);
         return;
@@ -558,6 +569,19 @@ function App({ credits }: { credits: Pic[] }) {
           </div>
           <h3>{r.name}</h3>
           <p>{r.description}</p>
+          {r.workingBenchmark && (
+            <small className="ability-basis">CYOA benchmark</small>
+          )}
+          {r.guideSource && (
+            <a
+              className="ability-reference"
+              href={r.guideSource}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Canon reference ↗
+            </a>
+          )}
           {chosen && r.section === "01" && r.kind === "reference" && (
             <small>
               Era ·{" "}
@@ -1058,6 +1082,11 @@ function App({ credits }: { credits: Pic[] }) {
                     </h3>
                     <span>{group.length} entries</span>
                   </div>
+                )}
+                {(abilityHelp[g.id] || abilityChapterHelp[section]) && (
+                  <p className="group-help ability-help">
+                    {abilityHelp[g.id] ?? abilityChapterHelp[section]}
+                  </p>
                 )}
                 <div className="grid">{group.map(card)}</div>
               </div>
