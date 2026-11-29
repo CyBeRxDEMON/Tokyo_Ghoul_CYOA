@@ -17,6 +17,8 @@ import {
   targetLabel,
   describeRule,
   tierLabel,
+  usesPerkScale,
+  includedPerkRank,
 } from "./domain";
 import type { Build, Pic, Purchase, Row } from "./domain";
 import { presets } from "./presets";
@@ -123,10 +125,10 @@ export function ChapterTurn({
   onGo: () => void;
   pics: Record<string, Pic>;
 }) {
-  const p = chapterPic(id, pics);
+  const p = pics["chapter-turn-" + id] ?? chapterPic(id, pics);
   return (
     <button className="chapter-turn depth" onClick={onGo}>
-      <img src={media(p.file)} alt="" />
+      <img src={media(p.file)} alt="" style={{ objectPosition: p.position }} />
       <span className="turn-copy">
         <small>
           {direction === "Review" ? "Finish" : direction + " chapter · " + id}
@@ -296,7 +298,6 @@ const defaultTarget = (r: Row, b: Build) =>
     eye: "left",
     weakness: "sunlight",
     "kagune-component": "Main appendage",
-    "kagune-type": "07.ukaku",
     "implant-slot": r.name.replace(" Prosthesis", "") + " · left",
     material: "Steel",
     "supply-group": "Supply 1",
@@ -320,6 +321,9 @@ export function Editor({
     existing = b.selections.filter((s) => s.id === r.id);
   const first = existing[0],
     initial = fieldText(b, r.id);
+  const before = evaluate(b);
+  const perkScale = usesPerkScale(r);
+  const includedRank = perkScale ? includedPerkRank(r, before.owned) : 0;
   const fieldLabels =
     fields[r.id] ??
     (r.id === "07.evolution-route" ? [] : isConfig(r) ? [r.name] : []);
@@ -337,7 +341,9 @@ export function Editor({
   }
   const [values, setValues] = useState<Record<string, string>>(readInputs),
     [portrait, setPortrait] = useState(b.portraits[r.id] ?? canvasDefaults),
-    [rank, setRank] = useState(first?.rank ?? 1),
+    [rank, setRank] = useState(
+      perkScale ? Math.max(first?.rank ?? 0, includedRank) : (first?.rank ?? 1),
+    ),
     [target, setTarget] = useState(
       r.targetKind === "character"
         ? ""
@@ -369,7 +375,11 @@ export function Editor({
       .map((item) => pics[item.art])
       .find((a) => a && a.file !== art.file) ?? art;
   const changing = !isConfig(r) && r.activePurchase;
-  let candidate = changing ? toggle(b, r, rank, extra, false) : b;
+  let candidate = changing
+    ? perkScale && rank <= includedRank
+      ? { ...b, selections: b.selections.filter((p) => p.id !== r.id) }
+      : toggle(b, r, rank, extra, false)
+    : b;
   const entries = Object.entries(values).filter(([, v]) => v.trim());
   const description =
     r.id === "07.evolution-route"
@@ -387,8 +397,7 @@ export function Editor({
       ...candidate,
       portraits: { ...candidate.portraits, [r.id]: portrait },
     };
-  const before = evaluate(b),
-    after = evaluate(candidate),
+  const after = evaluate(candidate),
     issue = after.issues.find(
       (i: any) =>
         i.id === r.id &&
@@ -430,7 +439,13 @@ export function Editor({
   }
   function choices(
     label: string,
-    items: { id: string; name: string; pic?: Pic; detail?: string }[],
+    items: {
+      id: string;
+      name: string;
+      pic?: Pic;
+      detail?: string;
+      disabled?: boolean;
+    }[],
     value: string,
     on: (v: string) => void,
   ) {
@@ -443,6 +458,7 @@ export function Editor({
               key={item.id}
               type="button"
               aria-pressed={value === item.id}
+              disabled={item.disabled}
               onClick={() => on(item.id)}
             >
               <img alt="" src={media((item.pic ?? art).file)} />
@@ -479,16 +495,15 @@ export function Editor({
         <span>{portrait.caption || r.name}</span>
       </div>
       <p>{r.description}</p>
-      {r.section === "05" && r.tiers && (
+      {perkScale && (
         <p className="tier-baseline">
           Baseline ·{" "}
           {b.selections
             .filter((p) => p.id.startsWith("03."))
             .map((p) => targetLabel(p.id))
             .join(" / ") || "Your selected species"}
-          . This perk develops the body, mind, or talent you already have. A
-          Ghoul builds strength from a Ghoul’s starting capability. A Human
-          builds strength from a Human’s starting capability.
+          . Normal uses your species’ starting capability. Peak reaches its
+          natural limit. Transcendent goes beyond it.
         </p>
       )}
       {r.targetKind === "character" && (
@@ -565,18 +580,38 @@ export function Editor({
       {r.tiers &&
         choices(
           "Choose a tier",
-          r.tiers.map((t, i) => ({
-            detail: t.detail,
-            id: String(i + 1),
-            name:
-              tierLabel(r, i + 1) +
-              " · " +
-              Math.abs(t.amount) +
-              " " +
-              r.currency +
-              (t.amount < 0 ? " grant" : ""),
-            pic: pics[r.id + "@" + (i + 1)],
-          })),
+          [
+            ...(perkScale
+              ? [
+                  {
+                    id: "0",
+                    name: "Normal · 0 CP",
+                    pic: pics[r.id + "@normal"],
+                    detail:
+                      "Keep the ordinary starting level for your species.",
+                    disabled: includedRank > 0,
+                  },
+                ]
+              : []),
+            ...r.tiers.map((t, i) => ({
+              detail: t.detail,
+              id: String(i + 1),
+              name:
+                tierLabel(r, i + 1) +
+                " · " +
+                (includedRank >= i + 1
+                  ? "Included in Peak Physique"
+                  : Math.abs(
+                      t.amount -
+                        (includedRank ? r.tiers![includedRank - 1].amount : 0),
+                    ) +
+                    " " +
+                    r.currency +
+                    (t.amount < 0 ? " grant" : "")),
+              pic: pics[r.id + "@" + (i + 1)],
+              disabled: includedRank > i + 1,
+            })),
+          ],
           String(rank),
           (v) => setRank(Number(v)),
         )}
@@ -776,7 +811,11 @@ export function Editor({
               onApply(next);
             }}
           >
-            Remove {r.targetKind ? "target" : "choice"}
+            {includedRank
+              ? "Return to Peak"
+              : r.targetKind
+                ? "Remove target"
+                : "Remove choice"}
           </button>
         )}
         <button className="subtle" onClick={onClose}>

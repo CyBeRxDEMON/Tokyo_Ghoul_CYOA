@@ -258,7 +258,15 @@ function derive(
     exact("07.additional-distinct-kagune-type").length,
     "multiple-available-kagune-types",
   );
-  add(kakuhou && b.kagune === "07.ukaku", "flight-capable-morphology");
+  add(
+    kakuhou &&
+      (b.kagune === "07.ukaku" ||
+        has("04.unrestricted-kagune") ||
+        exact("07.additional-distinct-kagune-type").some(
+          (entry) => entry.target === "07.ukaku",
+        )),
+    "flight-capable-morphology",
+  );
   const route = normalized(config["07.evolution-route"]);
   const historicalRoute = routeTypes.some(
     (type) => route === type || route.startsWith(type + ":"),

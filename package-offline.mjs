@@ -14,6 +14,8 @@ const credits = [
   "native-credits.json",
   "external-credits.json",
   "curated-credits.json",
+  "choice-photo-credits.json",
+  "editorial-art-credits.json",
 ].flatMap((f) =>
   JSON.parse(fs.readFileSync(path.join(directory, "art", f), "utf8")),
 );

@@ -68,7 +68,7 @@ try {
   await topic("General Mental Perks");
   await pick("05.analytical-thinking");
   assert.match(await page.locator("dialog").innerText(), /Baseline · Ghoul/);
-  await page.getByRole("button", { name: /Evidence Analyst/ }).click();
+  await page.getByRole("button", { name: /^Advanced ·/ }).click();
   await save();
   await chapter(7);
   await topic("Kagune Types");

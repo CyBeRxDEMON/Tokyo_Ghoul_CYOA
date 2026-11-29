@@ -1990,3 +1990,20 @@ html[data-reduced="true"] .depth:hover img {
     font-size: 34px;
   }
 }
+.group-help {
+  max-width: 72ch;
+  margin: 10px 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.creator .instances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0;
+}
+.creator .instances button[aria-pressed="true"] {
+  border-color: #e88499;
+  background: #47232e;
+}

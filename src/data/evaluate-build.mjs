@@ -291,6 +291,14 @@ export function evaluateBuild(input, catalog, context = {}) {
       if (effectKey) setRank(starting, effectKey, '', 1);
     }
   }
+  // The cheat already grants every type, so purchased selections keep their
+  // identity for undo and saves while the ledger credits their cost.
+  if (scope.owned.has('04.unrestricted-kagune')) {
+    for (const entry of active) {
+      if (entry.row.id === '07.additional-distinct-kagune-type')
+        setRank(starting, entry.row.id, entry.target, 1);
+    }
+  }
   const packages = [...active].filter(({ row }) => row.priceKind === 'package');
   const { lines: packageLines, coverage } = packagePlan(packages, starting, catalog);
   const prices = [...packageLines, ...formulaPrices(active, catalog, context, issues)];

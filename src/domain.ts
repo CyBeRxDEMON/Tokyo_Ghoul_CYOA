@@ -47,6 +47,8 @@ export const budgets: Record<
   { CP: number | string; RP: number | string }
 > = raw.budgets;
 export const types = ["07.ukaku", "07.koukaku", "07.rinkaku", "07.bikaku"];
+export const extraKagune = "07.additional-distinct-kagune-type";
+export const unrestrictedKagune = "04.unrestricted-kagune";
 export type Purchase = {
   id: string;
   rank: number;
@@ -99,6 +101,14 @@ export const fresh = (): Build => ({
 });
 export function normalizeTarget(id: string, target: string) {
   const name = target.trim().replace(/\s+/g, " ");
+  if (id === extraKagune)
+    return (
+      types.find(
+        (type) =>
+          type.toLowerCase() === name.toLowerCase() ||
+          rows[type].name.toLowerCase() === name.toLowerCase(),
+      ) ?? name
+    );
   if (rows[id]?.targetKind !== "character" || !name) return name;
   const cleaned = name.replace(/^custom:\s*/i, "");
   if (!cleaned) return "";
@@ -124,11 +134,45 @@ export function tierLabel(row: Row, rank: number) {
     ? "¥" + label.toLocaleString("en-US")
     : (label ?? row.name);
 }
+export function usesPerkScale(row: Row) {
+  return (
+    !!row.tiers &&
+    [
+      "05.group-general-physical-perks",
+      "05.group-general-mental-perks",
+      "05.group-talents",
+    ].includes(row.groupId)
+  );
+}
+export function includedPerkRank(row: Row, owned: readonly string[]) {
+  return owned.includes("05.peak-physique")
+    ? (rows["05.peak-physique"].coverage?.find(
+        (track) => track.track === row.id,
+      )?.rank ?? 0)
+    : 0;
+}
 export const family = (r: Row) => r.groupId.split("-")[1];
 export const hasOrgan = (ids: string[]) =>
   ids.some(
     (id) => id === "03.quinx" || rows[id]?.groupId === "03.group-ghoul-lineage",
   );
+export function primaryKagune(build: Build, owned: readonly string[]) {
+  return owned.includes("03.oggai") && !build.ignoreRequirements
+    ? "07.rinkaku"
+    : build.kagune;
+}
+export function availableKagune(
+  build: Build,
+  state: ReturnType<typeof evaluate>,
+) {
+  if (state.owned.includes(unrestrictedKagune)) return types;
+  const acquired = state.eligibleSelections
+    .filter((p) => p.id === extraKagune)
+    .map((p) => p.target);
+  return [...new Set([primaryKagune(build, state.owned), ...acquired])].filter(
+    (id) => types.includes(id),
+  );
+}
 export const isConfig = (r: Row) =>
   r.section === "16" ||
   (!r.activePurchase && r.section !== "00" && !types.includes(r.id));
@@ -331,8 +375,23 @@ export function toggle(
       ignoreRequirements: false,
       trades: r.id === "00.creative" ? [] : b.trades,
     };
-  if (types.includes(r.id))
-    return { ...b, kagune: b.kagune === r.id ? "" : r.id };
+  if (types.includes(r.id)) {
+    const current = evaluate(b);
+    const primary = primaryKagune(b, current.owned);
+    if (current.owned.includes(unrestrictedKagune)) return b;
+    const fixedPrimary =
+      current.owned.includes("03.oggai") && !b.ignoreRequirements;
+    if (primary === r.id) {
+      if (fixedPrimary || availableKagune(b, current).length > 1) return b;
+      return { ...b, kagune: "" };
+    }
+    if (
+      primary &&
+      (b.ignoreRequirements || current.satisfies(rows[extraKagune].requires))
+    )
+      return toggle(b, rows[extraKagune], 1, { target: r.id });
+    return fixedPrimary ? b : { ...b, kagune: r.id };
+  }
   if (isConfig(r))
     return configure(b, r, b.configurations[r.id] ? null : r.name);
   const item: Purchase = { ...extra, id: r.id, rank };
@@ -376,6 +435,9 @@ export function cleanChange(b: Build) {
     const selections = next.selections.filter(
       (p) =>
         !invalid.has(identity(p)) &&
+        (p.id !== extraKagune ||
+          (types.includes(p.target ?? "") &&
+            p.target !== primaryKagune(next, result.owned))) &&
         (!(
           rows[p.id].groupId === "14.group-custom-organization" &&
           !["14.custom-organization", "14.member-groups"].includes(p.id)

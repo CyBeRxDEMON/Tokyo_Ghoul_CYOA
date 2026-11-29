@@ -45,6 +45,12 @@ import {
   ruleLinks,
   targetLabel,
   tierLabel,
+  usesPerkScale,
+  includedPerkRank,
+  availableKagune,
+  extraKagune,
+  primaryKagune,
+  unrestrictedKagune,
 } from "./domain";
 import {
   CoverPlates,
@@ -173,6 +179,7 @@ function App({ credits }: { credits: Pic[] }) {
     [panel, setPanel] = useState(""),
     [opened, setOpened] = useState(""),
     [groupId, setGroupId] = useState(""),
+    [previewKagune, setPreviewKagune] = useState(""),
     [reduced, setReduced] = useState(!!getPrefs().reduced),
     [query, setQuery] = useState(""),
     [searchAll, setSearchAll] = useState(false),
@@ -211,6 +218,13 @@ function App({ credits }: { credits: Pic[] }) {
   const state = evaluate(build),
     owned = state.owned as string[],
     bypass = build.difficulty === "creative" && build.ignoreRequirements;
+  const selectedKagune = availableKagune(build, state);
+  const baseKagune = primaryKagune(build, owned);
+  const unrestricted = owned.includes(unrestrictedKagune);
+  const displayedKagune = selectedKagune.includes(previewKagune)
+    ? previewKagune
+    : baseKagune || selectedKagune[0];
+  const kaguneArt = pics[displayedKagune || "07.rinkaku"];
   const current = sections.find((s) => s.id === section)!;
   const lineage = build.selections.find((p) => p.id.startsWith("03."));
   const expanded = opened || (lineage ? family(rows[lineage.id]) : "");
@@ -303,9 +317,10 @@ function App({ credits }: { credits: Pic[] }) {
         .filter(
           (x) =>
             !result.selections.some((y) => identity(y) === identity(x)) &&
-            x.id !== direct,
+            x.id !== direct &&
+            !(x.id === extraKagune && x.target === direct),
         )
-        .map((x) => x.id),
+        .map((x) => (x.id === extraKagune ? (x.target ?? x.id) : x.id)),
       ...Object.keys(build.configurations).filter(
         (id) => !result.configurations[id] && id !== direct,
       ),
@@ -350,10 +365,12 @@ function App({ credits }: { credits: Pic[] }) {
     const mode = r.section === "00" && r.id !== "00.ignore-requirements";
     const configured = build.configurations[r.id],
       picks = build.selections.filter((p) => p.id === r.id);
+    const perkScale = usesPerkScale(r);
+    const packageRank = perkScale ? includedPerkRank(r, owned) : 0;
     const chosen =
       !!configured ||
       picks.length > 0 ||
-      build.kagune === r.id ||
+      (isType && selectedKagune.includes(r.id)) ||
       (mode && build.difficultyChosen && r.id === "00." + build.difficulty) ||
       (r.id === "00.ignore-requirements" && bypass);
     const inherited =
@@ -397,7 +414,10 @@ function App({ credits }: { credits: Pic[] }) {
     const conflict =
       !bypass &&
       ((r.conflicts && state.satisfies(r.conflicts)) ||
-        (isType && owned.includes("03.oggai") && r.id !== "07.rinkaku"));
+        (isType &&
+          owned.includes("03.oggai") &&
+          r.id !== "07.rinkaku" &&
+          !state.satisfies(rows[extraKagune].requires)));
     const reason =
       conflict && !chosen
         ? isType
@@ -426,15 +446,28 @@ function App({ credits }: { credits: Pic[] }) {
         points(budgets[r.id.slice(3)].RP) +
         " RP"
       : isType
-        ? "Species benefit"
+        ? unrestricted
+          ? "Included in Unrestricted Kagune"
+          : selectedKagune.includes(r.id) && r.id !== baseKagune
+            ? "Acquired · " + rows[extraKagune].price + " CP"
+            : baseKagune &&
+                r.id !== baseKagune &&
+                (bypass || state.satisfies(rows[extraKagune].requires))
+              ? "+" + rows[extraKagune].price + " CP"
+              : "Starting type"
         : isConfig(r)
           ? ruleName(r)
           : r.formula
             ? "Variable RP"
             : r.tiers
-              ? r.tiers.map((t) => Math.abs(t.amount)).join(" / ") +
-                " " +
-                r.currency
+              ? perkScale
+                ? Math.max(packageRank, picks[0]?.rank ?? 0) === 0
+                  ? "Normal · 0 CP"
+                  : tierLabel(r, Math.max(packageRank, picks[0]?.rank ?? 0)) +
+                    (packageRank >= (picks[0]?.rank ?? 0) ? " · Included" : "")
+                : r.tiers.map((t) => Math.abs(t.amount)).join(" / ") +
+                  " " +
+                  r.currency
               : r.price
                 ? Math.abs(r.price) +
                   " " +
@@ -486,7 +519,16 @@ function App({ credits }: { credits: Pic[] }) {
           className="card-hit"
           aria-label={r.name}
           aria-pressed={chosen}
-          disabled={!!reason || !!short || inherited}
+          disabled={
+            !!reason ||
+            !!short ||
+            inherited ||
+            (isType &&
+              (unrestricted ||
+                (r.id === baseKagune &&
+                  (selectedKagune.length > 1 ||
+                    (owned.includes("03.oggai") && !bypass)))))
+          }
           onClick={activate}
         />
         <div className="choice-img">
@@ -610,9 +652,11 @@ function App({ credits }: { credits: Pic[] }) {
   }
   const show = (r: Row) => !hidden(r, build, state);
   const chapterRows = all.filter((r) => r.section === section);
-  const playable = chapterRows.filter(
-    (r) => !["00.cp-to-rp", "00.rp-to-cp", "00.reverse-trade"].includes(r.id),
-  );
+  const isPlayerCard = (r: Row) =>
+    !["00.cp-to-rp", "00.rp-to-cp", "00.reverse-trade", extraKagune].includes(
+      r.id,
+    );
+  const playable = chapterRows.filter(isPlayerCard);
   const visibleGroups = current.groups.filter((g) =>
     playable.some((r) => r.groupId === g.id && show(r)),
   );
@@ -629,7 +673,7 @@ function App({ credits }: { credits: Pic[] }) {
     (r) =>
       r.name.toLowerCase().includes(query.toLowerCase()) &&
       show(r) &&
-      !["00.cp-to-rp", "00.rp-to-cp", "00.reverse-trade"].includes(r.id),
+      isPlayerCard(r),
   );
   const jumpFeature = (r: Row) => jump(r.section, r.id);
   const sheetGaps = [
@@ -686,7 +730,10 @@ function App({ credits }: { credits: Pic[] }) {
       ...Object.keys(build.configurations).map(
         (id) => rows[id].name + " · " + fieldText(build, id),
       ),
-      build.kagune ? rows[build.kagune].name : "",
+      selectedKagune.length
+        ? "Kagune types · " +
+          selectedKagune.map((id) => rows[id].name).join(", ")
+        : "",
       build.kagune ? build.notes : "",
       ...pendingPrice.map((id) => "Unpriced · " + rows[id].name),
     ]
@@ -933,50 +980,63 @@ function App({ credits }: { credits: Pic[] }) {
               </span>
             </div>
           )}
-          {section === "07" &&
-            (hasOrgan(owned) || bypass) &&
-            pics[
-              build.kagune === "07.ukaku"
-                ? "ukaku-manga"
-                : build.kagune || "07.rinkaku"
-            ] && (
-              <div className="creator reveal">
-                <Picture
-                  art={
-                    pics[
-                      build.kagune === "07.ukaku"
-                        ? "ukaku-manga"
-                        : build.kagune || "07.rinkaku"
-                    ]
-                  }
-                />
-                <div>
-                  <div className="kicker">KAGUNE CREATOR</div>
-                  <h3>
-                    {build.kagune ? rows[build.kagune].name : "Kagune form"}
-                  </h3>
-                  <p>
-                    {build.kagune
-                      ? "Your chosen type is included with your physiology."
-                      : "Choose the Kagune type carried by your kakuhou."}
-                  </p>
-                  <small>Illustrated form study</small>
-                  {build.kagune && (
-                    <label>
-                      Appearance notes
-                      <textarea
-                        value={build.notes}
-                        maxLength={2000}
-                        onChange={(e) =>
-                          setBuild({ ...build, notes: e.target.value })
-                        }
-                        placeholder="Color, pattern, or asymmetry"
-                      />
-                    </label>
-                  )}
-                </div>
+          {shownGroup === "07.group-kagune-types" && (
+            <p className="group-help">
+              {unrestricted
+                ? "Unrestricted Kagune includes all four types."
+                : baseKagune && state.satisfies(rows[extraKagune].requires)
+                  ? "Choose additional types here. Each costs " +
+                    rows[extraKagune].price +
+                    " CP. Click an acquired type again to remove it."
+                  : "Choose the starting type carried by your kakuhou. Additional types become available through Ghoul Perks or Cheats."}
+            </p>
+          )}
+          {shownGroup === "07.group-kagune-creator" && kaguneArt && (
+            <div className="creator reveal">
+              <Picture art={kaguneArt} />
+              <div>
+                <div className="kicker">KAGUNE CREATOR</div>
+                <h3>
+                  {displayedKagune ? rows[displayedKagune].name : "Kagune form"}
+                </h3>
+                <p>
+                  {displayedKagune
+                    ? "Preview one of the types selected in Kagune Types."
+                    : "Choose the Kagune type carried by your kakuhou."}
+                </p>
+                <small>Illustrated form study</small>
+                {selectedKagune.length > 1 && (
+                  <div
+                    aria-label="Preview a selected Kagune type"
+                    className="instances"
+                  >
+                    {selectedKagune.map((id) => (
+                      <button
+                        key={id}
+                        aria-pressed={id === displayedKagune}
+                        onClick={() => setPreviewKagune(id)}
+                      >
+                        {rows[id].name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {displayedKagune && (
+                  <label>
+                    Appearance notes
+                    <textarea
+                      value={build.notes}
+                      maxLength={2000}
+                      onChange={(e) =>
+                        setBuild({ ...build, notes: e.target.value })
+                      }
+                      placeholder="Color, pattern, or asymmetry"
+                    />
+                  </label>
+                )}
               </div>
-            )}
+            </div>
+          )}
           {current.groups.map((g) => {
             const group = playable.filter(
               (r) =>
@@ -1319,8 +1379,13 @@ function App({ credits }: { credits: Pic[] }) {
             </div>
           ))}
           {!build.selections.length && <p>Your selections will appear here.</p>}
-          {build.kagune && <p>Included Kagune · {rows[build.kagune].name}</p>}
-          {build.notes && build.kagune && <p>{build.notes}</p>}
+          {selectedKagune.length > 0 && (
+            <p>
+              Kagune types ·{" "}
+              {selectedKagune.map((id) => rows[id].name).join(", ")}
+            </p>
+          )}
+          {build.notes && selectedKagune.length > 0 && <p>{build.notes}</p>}
           {sheetGaps.length > 0 && (
             <p className="alert">{sheetGaps.join(" ")}</p>
           )}
@@ -1524,6 +1589,8 @@ async function init() {
           "native-credits.json",
           "external-credits.json",
           "curated-credits.json",
+          "choice-photo-credits.json",
+          "editorial-art-credits.json",
         ].map(async (f) => {
           const r = await fetch("./art/" + f);
           if (!r.ok) throw Error(f);

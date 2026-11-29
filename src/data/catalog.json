@@ -3282,18 +3282,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Conditioned Force",
-          "detail": "Move and carry a heavier load with good leverage."
+          "label": "Better",
+          "detail": "Lift and carry more than a typical member of your species."
         },
         {
           "amount": 5,
-          "label": "Heavy Load",
-          "detail": "Repeatedly handle loads that would quickly fatigue an ordinary member of your species."
+          "label": "Advanced",
+          "detail": "Repeatedly lift or move loads that usually take two people of your species to handle."
         },
         {
           "amount": 9,
-          "label": "Peak Leverage",
-          "detail": "Use exceptional force for your physiology while footing, leverage, and structural limits still matter."
+          "label": "Peak",
+          "detail": "Use the highest force your unmodified species can sustain. Your grip and footing still matter."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Exceed the strongest natural members of your species. Your body can exert more force than any amount of ordinary training could give you."
         }
       ],
       "currency": "CP",
@@ -3320,18 +3325,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Quick Start",
-          "detail": "Get moving and change pace more quickly."
+          "label": "Better",
+          "detail": "Start running faster and keep a quicker pace."
         },
         {
           "amount": 5,
-          "label": "Sustained Burst",
-          "detail": "Hold a faster burst through repeated sprints."
+          "label": "Advanced",
+          "detail": "Pull ahead of trained peers of your species in a sprint."
         },
         {
           "amount": 9,
-          "label": "Peak Acceleration",
-          "detail": "Accelerate and decelerate near the practical limit of your body and footing."
+          "label": "Peak",
+          "detail": "Run and accelerate at the natural limit of your species."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Run faster than the fastest unmodified member of your species. You still need space to turn and stop."
         }
       ],
       "currency": "CP",
@@ -3358,18 +3368,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Alert Response",
-          "detail": "Respond faster to cues you actually perceive."
+          "label": "Better",
+          "detail": "React sooner to a cue you can see, hear, or feel."
         },
         {
           "amount": 5,
-          "label": "Fast Correction",
-          "detail": "Recover from a missed movement or feint under pressure."
+          "label": "Advanced",
+          "detail": "React on time under pressure, even when the first movement is a feint."
         },
         {
           "amount": 9,
-          "label": "Split-Second Recovery",
-          "detail": "Chain quick corrections together when several readable threats arrive close together."
+          "label": "Peak",
+          "detail": "React as quickly as the best naturally conditioned members of your species."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Respond faster than your species normally can. You still need to notice the cue first."
         }
       ],
       "currency": "CP",
@@ -3396,18 +3411,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Impact Conditioning",
-          "detail": "Withstand routine strain and rough impacts better."
+          "label": "Better",
+          "detail": "Bruise or strain less easily during ordinary physical use."
         },
         {
           "amount": 5,
-          "label": "Heavy Tolerance",
-          "detail": "Take harder impacts before sustaining lasting injury."
+          "label": "Advanced",
+          "detail": "Take hard falls and repeated impacts with less injury."
         },
         {
           "amount": 9,
-          "label": "Survival Resilience",
-          "detail": "Remain functional after serious trauma that your body can plausibly survive."
+          "label": "Peak",
+          "detail": "Withstand the highest impact that your species can naturally survive."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Survive impacts that would seriously injure the toughest natural member of your species. This does not speed up healing."
         }
       ],
       "currency": "CP",
@@ -3434,18 +3454,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Conditioned Stamina",
-          "detail": "Stay effective through longer routine exertion."
+          "label": "Better",
+          "detail": "Keep a demanding pace longer before tiring."
         },
         {
           "amount": 5,
-          "label": "Sustained Exertion",
-          "detail": "Repeat demanding bursts with shorter rest."
+          "label": "Advanced",
+          "detail": "Sustain repeated bursts with less rest between them."
         },
         {
           "amount": 9,
-          "label": "Deep Reserve",
-          "detail": "Keep functioning through prolonged strain while food, rest, and injury still set limits."
+          "label": "Peak",
+          "detail": "Maintain demanding effort for as long as the best-conditioned members of your species."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Stay effective beyond the natural endurance of your species. You still need food, air, and rest."
         }
       ],
       "currency": "CP",
@@ -3472,18 +3497,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Steady Hands",
-          "detail": "Handle delicate tasks with greater steadiness."
+          "label": "Better",
+          "detail": "Handle delicate work with steadier hands."
         },
         {
           "amount": 5,
-          "label": "Fine Control",
-          "detail": "Maintain precision when awkward position or time pressure complicates the work."
+          "label": "Advanced",
+          "detail": "Keep fine control while moving or working in a cramped position."
         },
         {
           "amount": 9,
-          "label": "Pressure Precision",
-          "detail": "Carry out fine work during demanding movement or fatigue within your sensory limits."
+          "label": "Peak",
+          "detail": "Match the natural limits of your species for steadiness and precision."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Carry out movements more delicate than your species can normally perform. You still need to see or feel what you are working on."
         }
       ],
       "currency": "CP",
@@ -3510,18 +3540,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Quick Rest",
-          "detail": "Recover from ordinary exertion more quickly."
+          "label": "Better",
+          "detail": "Recover from exertion and minor injury faster."
         },
         {
           "amount": 5,
-          "label": "Efficient Repair",
-          "detail": "Resume demanding activity sooner after minor injury or extended strain."
+          "label": "Advanced",
+          "detail": "Return to useful activity sooner after sustained exertion or a moderate injury."
         },
         {
           "amount": 9,
-          "label": "Deep Recovery",
-          "detail": "Get the most from the healing your body already supports, including its food and rest requirements."
+          "label": "Peak",
+          "detail": "Get the quickest recovery your species can naturally manage."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Heal faster than the natural limit of your species within the kinds of injuries your body can already repair."
         }
       ],
       "currency": "CP",
@@ -3548,18 +3583,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Quick Study",
-          "detail": "Grasp an unfamiliar rule after a few examples."
+          "label": "Better",
+          "detail": "Learn new concepts with fewer examples."
         },
         {
           "amount": 5,
-          "label": "Systems Thinker",
-          "detail": "Build a usable model from fragmented facts and revise it as new evidence arrives."
+          "label": "Advanced",
+          "detail": "Build useful explanations for unfamiliar systems from incomplete information."
         },
         {
           "amount": 9,
-          "label": "Integrative Thinker",
-          "detail": "Connect several unfamiliar systems under pressure, then test a solution before trusting it."
+          "label": "Peak",
+          "detail": "Solve unfamiliar problems at the natural intellectual limit of your species."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Connect and reason about more unfamiliar ideas at once than your species normally can. You still need evidence and time to learn."
         }
       ],
       "currency": "CP",
@@ -3586,18 +3626,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Pattern Spotter",
-          "detail": "Spot inconsistencies and check simple competing explanations."
+          "label": "Better",
+          "detail": "Notice inconsistencies and check a simple explanation against the facts."
         },
         {
           "amount": 5,
-          "label": "Evidence Analyst",
-          "detail": "Separate signal from coincidence in a complicated case with incomplete information."
+          "label": "Advanced",
+          "detail": "Compare competing explanations and identify which facts would distinguish them."
         },
         {
           "amount": 9,
-          "label": "Model Builder",
-          "detail": "Compare several plausible models, expose their assumptions, and design a discriminating test."
+          "label": "Peak",
+          "detail": "Sort conflicting evidence in a difficult case and find a test that rules out the weaker explanations."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Keep more competing explanations in view than your species normally could, even under pressure. Missing evidence can still leave a case unresolved."
         }
       ],
       "currency": "CP",
@@ -3624,18 +3669,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Resourceful",
-          "detail": "Find a second workable use for something you know."
+          "label": "Better",
+          "detail": "Find another practical use for a familiar tool or idea."
         },
         {
           "amount": 5,
-          "label": "Inventive",
-          "detail": "Combine familiar tools in unfamiliar conditions when the standard method fails."
+          "label": "Advanced",
+          "detail": "Combine familiar methods to solve a problem when the usual approach fails."
         },
         {
           "amount": 9,
-          "label": "Original Synthesis",
-          "detail": "Form a fresh approach across disciplines, then revise it against real setbacks."
+          "label": "Peak",
+          "detail": "Make original, workable connections between fields you understand."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Find useful connections across more constraints than your species normally can. You still have to test whether an idea works."
         }
       ],
       "currency": "CP",
@@ -3662,18 +3712,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Reliable Recall",
-          "detail": "Recall names, instructions, and the broad sequence of an event reliably."
+          "label": "Better",
+          "detail": "Recall names, instructions, and the order of events reliably."
         },
         {
           "amount": 5,
-          "label": "Structured Recall",
-          "detail": "Organize a large body of details and retrieve the right one under pressure."
+          "label": "Advanced",
+          "detail": "Organize a large amount of information and retrieve the relevant part under pressure."
         },
         {
           "amount": 9,
-          "label": "Detailed Retrieval",
-          "detail": "Reconstruct a richly observed scene and distinguish direct memory from later inference."
+          "label": "Peak",
+          "detail": "Recall richly observed events and separate what you saw from what you inferred."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Retain and retrieve more than your species normally can. You cannot recall something you never noticed."
         }
       ],
       "currency": "CP",
@@ -3700,18 +3755,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Steady Focus",
-          "detail": "Return to a task quickly after an ordinary interruption."
+          "label": "Better",
+          "detail": "Pick up your work quickly after an ordinary interruption."
         },
         {
           "amount": 5,
-          "label": "Distraction Control",
-          "detail": "Keep a complex task on track amid noise, fatigue, or competing demands."
+          "label": "Advanced",
+          "detail": "Keep a complex task on track through repeated distractions."
         },
         {
           "amount": 9,
-          "label": "Sustained Focus",
-          "detail": "Hold long, demanding work together through repeated interruptions while noticing real threats."
+          "label": "Peak",
+          "detail": "Hold your focus for as long as your species naturally can under demanding conditions."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Maintain precise attention beyond the natural limits of your species. Severe fatigue and outside interference can still break your focus."
         }
       ],
       "currency": "CP",
@@ -3738,18 +3798,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Movement Aptitude",
+          "label": "Better",
           "detail": "Pick up familiar drills quickly."
         },
         {
           "amount": 5,
-          "label": "Adaptive Fighter",
+          "label": "Advanced",
           "detail": "Transfer learned movements into unfamiliar matchups."
         },
         {
           "amount": 9,
-          "label": "Combat Savant",
+          "label": "Peak",
           "detail": "Read patterns and develop an approach against styles you have never faced."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Learn unfamiliar fighting styles faster than naturally gifted fighters of your species. Experience and physical limits still matter."
         }
       ],
       "currency": "CP",
@@ -3776,18 +3841,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Power Familiarity",
+          "label": "Better",
           "detail": "Learn the ordinary operation of powers you already own."
         },
         {
           "amount": 5,
-          "label": "Power Adaptation",
+          "label": "Advanced",
           "detail": "Transfer control between related techniques and notice wasted effort."
         },
         {
           "amount": 9,
-          "label": "Power Intuition",
+          "label": "Peak",
           "detail": "Find novel, compatible applications through sustained practice."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Develop new applications of powers you already own faster than your species normally can. Separate purchases still grant new powers."
         }
       ],
       "currency": "CP",
@@ -3814,18 +3884,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Research Aptitude",
+          "label": "Better",
           "detail": "Recognize what evidence a simple claim needs."
         },
         {
           "amount": 5,
-          "label": "Experimental Insight",
+          "label": "Advanced",
           "detail": "Plan controlled tests when several explanations fit."
         },
         {
           "amount": 9,
-          "label": "Scientific Synthesis",
+          "label": "Peak",
           "detail": "Connect findings across disciplines and expose the weakest prediction."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Develop testable explanations across more disciplines than a naturally gifted researcher of your species can handle at once."
         }
       ],
       "currency": "CP",
@@ -3852,18 +3927,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Practical Aptitude",
+          "label": "Better",
           "detail": "Understand familiar mechanisms and repair common faults."
         },
         {
           "amount": 5,
-          "label": "Design Insight",
+          "label": "Advanced",
           "detail": "Build and diagnose new assemblies from known components."
         },
         {
           "amount": 9,
-          "label": "Systems Engineering",
+          "label": "Peak",
           "detail": "Design an entire system around interacting loads, power, and maintenance."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Design and diagnose systems beyond the natural aptitude of your species. Materials and tools still limit what you can build."
         }
       ],
       "currency": "CP",
@@ -3890,18 +3970,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Tactical Outlook",
+          "label": "Better",
           "detail": "Identify your immediate objective and resources."
         },
         {
           "amount": 5,
-          "label": "Scenario Planner",
+          "label": "Advanced",
           "detail": "Prepare several credible responses to an opponent."
         },
         {
           "amount": 9,
-          "label": "Strategic Foresight",
+          "label": "Peak",
           "detail": "Plan operations that still work when information, resources, or allies change."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Work through more plausible responses than your species normally could under pressure. Hidden information and other people still matter."
         }
       ],
       "currency": "CP",
@@ -3928,18 +4013,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Commercial Sense",
+          "label": "Better",
           "detail": "Recognize ordinary costs and opportunities."
         },
         {
           "amount": 5,
-          "label": "Operations Judgment",
+          "label": "Advanced",
           "detail": "Balance staffing, suppliers, and cash through a difficult season."
         },
         {
           "amount": 9,
-          "label": "Enterprise Strategy",
+          "label": "Peak",
           "detail": "Build a resilient enterprise around several competing markets and risks."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Recognize and adapt to more competing risks than your species normally could. Wealth and relationships still come from other choices."
         }
       ],
       "currency": "CP",
@@ -3966,18 +4056,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Creative Aptitude",
+          "label": "Better",
           "detail": "Learn a medium and communicate an intention clearly."
         },
         {
           "amount": 5,
-          "label": "Distinctive Craft",
+          "label": "Advanced",
           "detail": "Develop a distinctive technique and adapt it for different work."
         },
         {
           "amount": 9,
-          "label": "Mature Style",
+          "label": "Peak",
           "detail": "Unify concept, craft, and presentation in ambitious work with a recognizable voice."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Create and refine demanding work beyond the natural aptitude of your species. Technique still takes practice."
         }
       ],
       "currency": "CP",
@@ -4004,18 +4099,23 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Quick Practice",
+          "label": "Better",
           "detail": "Improve faster when practice includes useful feedback."
         },
         {
           "amount": 5,
-          "label": "Transfer Learning",
+          "label": "Advanced",
           "detail": "Carry related experience into a new discipline."
         },
         {
           "amount": 9,
-          "label": "Accelerated Mastery",
+          "label": "Peak",
           "detail": "Organize difficult practice efficiently and master connected skills with sustained work."
+        },
+        {
+          "amount": 14,
+          "label": "Transcendent",
+          "detail": "Learn faster than your species naturally can even in unfamiliar areas. Progress still needs exposure, practice, and feedback."
         }
       ],
       "currency": "CP",
@@ -4300,7 +4400,7 @@
       "id": "05.peak-physique",
       "name": "Peak Physique",
       "section": "05",
-      "groupId": "05.group-personality",
+      "groupId": "05.group-general-physical-perks",
       "kind": "purchase",
       "price": 42,
       "tiers": null,
@@ -4315,7 +4415,7 @@
       "targetKind": null,
       "requiresDefinition": null,
       "sourceDisplay": "42 CP",
-      "description": "Begin with a body developed toward its physical peak. You can build your plans around a broad physical foundation. The included perk tiers determine which individual purchases still add something.",
+      "description": "Start at Peak in all seven general physical perks: strength, speed, reflexes, durability, endurance, dexterity, and recovery. A Transcendent upgrade costs 5 CP more for each trait you raise.",
       "coverageEvidence": "new-draft-balance",
       "coverage": [
         {

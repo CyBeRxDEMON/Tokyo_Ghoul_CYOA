@@ -1,0 +1,1224 @@
+[
+  {
+    "title": "Nishiki Nishio manifesting his Bikaku",
+    "alt": "Nishiki Nishio manifesting his Bikaku",
+    "creator": "Bandai Namco Entertainment / Sui Ishida / Shueisha",
+    "url": "https://en.bandainamcoent.eu/tokyo-ghoul/news/tokyo-ghoulre-call-exist-new-ghouls-and-battle-mechanic",
+    "assetUrl": "https://static.bandainamcoent.eu/high/tokyo-ghoul/tokyo-ghoul-re-call-to-exist/03-news/tokyo-ghoul_article_nishio.jpg",
+    "permission": "Publicly available publisher screenshot. Reuse permission unverified.",
+    "ids": [
+      "07.bikaku"
+    ],
+    "file": "choice-photo-07-bikaku.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Shu Tsukiyama using his Koukaku",
+    "alt": "Shu Tsukiyama using his Koukaku",
+    "creator": "Bandai Namco Entertainment / Sui Ishida / Shueisha",
+    "url": "https://en.bandainamcoent.eu/tokyo-ghoul/news/tokyo-ghoulre-call-exist-new-ghouls-and-battle-mechanic",
+    "assetUrl": "https://static.bandainamcoent.eu/high/tokyo-ghoul/tokyo-ghoul-re-call-to-exist/03-news/tokyo-ghoul_article_shu.jpg",
+    "permission": "Publicly available publisher screenshot. Reuse permission unverified.",
+    "ids": [
+      "07.koukaku"
+    ],
+    "file": "choice-photo-07-koukaku.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Touka Kirishima using her Ukaku",
+    "alt": "Touka Kirishima using her Ukaku",
+    "creator": "Bandai Namco Entertainment / Sui Ishida / Shueisha",
+    "url": "https://en.bandainamcoent.eu/tokyo-ghoul/news/tokyo-ghoulre-call-exist-new-ghouls-and-battle-mechanic",
+    "assetUrl": "https://static.bandainamcoent.eu/high/tokyo-ghoul/tokyo-ghoul-re-call-to-exist/03-news/tokyo-ghoul_article_toka.jpg",
+    "permission": "Publicly available publisher screenshot. Reuse permission unverified.",
+    "ids": [
+      "07.ukaku"
+    ],
+    "file": "choice-photo-07-ukaku.webp",
+    "position": "50% 43%"
+  },
+  {
+    "file": "rinkaku.webp",
+    "ids": [
+      "07.rinkaku"
+    ],
+    "title": "Rinkaku tendrils",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story16.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/016/p_003.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Red Rinkaku tendrils emerge behind a ghoul.",
+    "position": "50% 40%"
+  },
+  {
+    "file": "native-106.webp",
+    "title": "A ghoul wearing a mask",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story18.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/018/p_005.jpg",
+    "permission": "Official anime promotional still. Redistribution permission unverified.",
+    "alt": "A ghoul disguises their face with a white mask.",
+    "position": "50% 41%",
+    "ids": [
+      "15.alias"
+    ]
+  },
+  {
+    "file": "native-125.webp",
+    "title": "Quinx squad group portrait",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story21.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/021/p_006.jpg",
+    "permission": "Official anime promotional still. Redistribution permission unverified.",
+    "alt": "A group of investigators stand together in white coats.",
+    "position": "50% 41%",
+    "ids": [
+      "15.renowned"
+    ]
+  },
+  {
+    "file": "native-w1.webp",
+    "title": "Kaneki manga illustration",
+    "creator": "Sui Ishida / Shueisha",
+    "url": "https://youngjump.jp/tokyoghoul/tg/wallpaper/",
+    "assetUrl": "https://youngjump.jp/tokyoghoul/tg/wallpaper/pc/wp1_1920x1080.jpg",
+    "permission": "Official manga promotional artwork. Redistribution permission unverified.",
+    "alt": "White-haired Kaneki in Sui Ishida’s promotional artwork.",
+    "position": "50% 38%",
+    "ids": [
+      "15.legendary"
+    ]
+  },
+  {
+    "title": "Shinjuku skyline",
+    "alt": "The Shinjuku skyline, representing an area of influence.",
+    "creator": "Morio",
+    "url": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/960px-Skyscrapers_of_Shinjuku_2009_January.jpg",
+    "permission": "CC BY-SA 3.0 · Wikimedia Commons file record",
+    "file": "native-map.webp",
+    "ids": [
+      "15.territorial-influence"
+    ],
+    "position": "50% 45%"
+  },
+  {
+    "title": "Beauty looking back",
+    "alt": "Japanese ukiyo-e print",
+    "creator": "Hishikawa Moronobu",
+    "url": "https://commons.wikimedia.org/wiki/File:Beauty_looking_back.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Beauty_looking_back.jpg/960px-Beauty_looking_back.jpg",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "05.artistic"
+    ],
+    "file": "choice-photo-05-artistic.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Accounting in Japan, Taisho era - Man with an Abacus and an Account Book, beside Irori (1914 by Elstner Hilton)",
+    "alt": "Merchant working with an abacus and ledger",
+    "creator": "A.Davey  from Portland, Oregon, EE UU",
+    "url": "https://commons.wikimedia.org/wiki/File:Accounting_in_Japan%2C_Taisho_era_-_Man_with_an_Abacus_and_an_Account_Book%2C_beside_Irori_%281914_by_Elstner_Hilton%29.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Accounting_in_Japan%2C_Taisho_era_-_Man_with_an_Abacus_and_an_Account_Book%2C_beside_Irori_%281914_by_Elstner_Hilton%29.jpg/250px-Accounting_in_Japan%2C_Taisho_era_-_Man_with_an_Abacus_and_an_Account_Book%2C_beside_Irori_%281914_by_Elstner_Hilton%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY 2.0 · Wikimedia Commons file record",
+    "ids": [
+      "05.business"
+    ],
+    "file": "choice-photo-05-business.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "JUJITSU (AND RIFLES) in an agricultural school",
+    "alt": "Japanese martial arts students in a training drill",
+    "creator": "See original file credit",
+    "url": "https://commons.wikimedia.org/wiki/File:JUJITSU_%28AND_RIFLES%29_in_an_agricultural_school.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/JUJITSU_%28AND_RIFLES%29_in_an_agricultural_school.jpg/330px-JUJITSU_%28AND_RIFLES%29_in_an_agricultural_school.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "05.combat"
+    ],
+    "file": "choice-photo-05-combat.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Tokyo Geisha with Shamisen c1870s,",
+    "alt": "Performer focusing on her shamisen",
+    "creator": "Unknown Artist, Unknown School",
+    "url": "https://commons.wikimedia.org/wiki/File:Tokyo_Geisha_with_Shamisen_c1870s%2C.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Tokyo_Geisha_with_Shamisen_c1870s%2C.jpg/250px-Tokyo_Geisha_with_Shamisen_c1870s%2C.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "05.concentration"
+    ],
+    "file": "choice-photo-05-concentration.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Camera Obscura box18thCentury",
+    "alt": "Inventive eighteenth-century camera obscura",
+    "creator": "unknown illustrator",
+    "url": "https://commons.wikimedia.org/wiki/File:Camera_Obscura_box18thCentury.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Camera_Obscura_box18thCentury.jpg/250px-Camera_Obscura_box18thCentury.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "05.creative-thinking"
+    ],
+    "file": "choice-photo-05-creative-thinking.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Portrait of late Mr. Kano",
+    "alt": "Judo instructor and educator Jigorō Kanō",
+    "creator": "Unknown author Unknown author",
+    "url": "https://commons.wikimedia.org/wiki/File:Portrait_of_late_Mr._Kano.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Portrait_of_late_Mr._Kano.jpg/250px-Portrait_of_late_Mr._Kano.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "05.fast-learner"
+    ],
+    "file": "choice-photo-05-fast-learner.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Sanzio 01 Plato Aristotle",
+    "alt": "Philosophers Plato and Aristotle in discussion",
+    "creator": "Raphael",
+    "url": "https://commons.wikimedia.org/wiki/File:Sanzio_01_Plato_Aristotle.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Sanzio_01_Plato_Aristotle.jpg/250px-Sanzio_01_Plato_Aristotle.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "05.intelligence"
+    ],
+    "file": "choice-photo-05-intelligence.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Fluorescent wound healing",
+    "alt": "Fluorescent micrograph of healing tissue",
+    "creator": "Galko MJ, Krasnow MA",
+    "url": "https://commons.wikimedia.org/wiki/File:Fluorescent_wound_healing.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Fluorescent_wound_healing.jpg/960px-Fluorescent_wound_healing.jpg",
+    "permission": "CC BY 2.5 · Wikimedia Commons file record",
+    "ids": [
+      "05.recovery"
+    ],
+    "file": "choice-photo-05-recovery.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Reflex Arc",
+    "alt": "A reflex pathway diagram",
+    "creator": "Verona Dethran",
+    "url": "https://commons.wikimedia.org/wiki/File:Reflex_Arc.svg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Reflex_Arc.svg/250px-Reflex_Arc.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY-SA 4.0 · Wikimedia Commons file record",
+    "ids": [
+      "05.reflexes"
+    ],
+    "file": "choice-photo-05-reflexes.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Ukrainian microscope (cropped)",
+    "alt": "A microscope used for scientific observation",
+    "creator": "Ann 2000",
+    "url": "https://commons.wikimedia.org/wiki/File:Ukrainian_microscope_%28cropped%29.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ukrainian_microscope_%28cropped%29.jpg/250px-Ukrainian_microscope_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY-SA 4.0 · Wikimedia Commons file record",
+    "ids": [
+      "05.scientific"
+    ],
+    "file": "choice-photo-05-scientific.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Bayes theorem visual proof",
+    "alt": "Bayes theorem visual diagram",
+    "creator": "Cmglee",
+    "url": "https://commons.wikimedia.org/wiki/File:Bayes_theorem_visual_proof.svg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Bayes_theorem_visual_proof.svg/250px-Bayes_theorem_visual_proof.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY-SA 4.0 · Wikimedia Commons file record",
+    "ids": [
+      "05.analytical-thinking"
+    ],
+    "file": "choice-photo-05-analytical-thinking.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Bowl with Kufic Calligraphy, 10th century",
+    "alt": "Handwriting and fine motor control",
+    "creator": "10th century ceramic",
+    "url": "https://commons.wikimedia.org/wiki/File:Bowl_with_Kufic_Calligraphy%2C_10th_century.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Bowl_with_Kufic_Calligraphy%2C_10th_century.jpg/960px-Bowl_with_Kufic_Calligraphy%2C_10th_century.jpg",
+    "permission": "No restrictions · Wikimedia Commons file record",
+    "ids": [
+      "05.dexterity"
+    ],
+    "file": "choice-photo-05-dexterity.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Armour red threads Kasuga shrine",
+    "alt": "Layered armor and impact protection",
+    "creator": "Association of Cultural Properties",
+    "url": "https://commons.wikimedia.org/wiki/File:Armour_red_threads_Kasuga_shrine.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Armour_red_threads_Kasuga_shrine.jpg/250px-Armour_red_threads_Kasuga_shrine.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "05.durability"
+    ],
+    "file": "choice-photo-05-durability.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Soldat Marathon Cortot Louvre LP243",
+    "alt": "Runners sustaining a marathon pace",
+    "creator": "Jean-Pierre Cortot (French, 1787–1843)",
+    "url": "https://commons.wikimedia.org/wiki/File:Soldat_Marathon_Cortot_Louvre_LP243.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Soldat_Marathon_Cortot_Louvre_LP243.jpg/960px-Soldat_Marathon_Cortot_Louvre_LP243.jpg",
+    "permission": "CC BY-SA 3.0 · Wikimedia Commons file record",
+    "ids": [
+      "05.endurance"
+    ],
+    "file": "choice-photo-05-endurance.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Usain Bolt 2012 Olympics 1",
+    "alt": "A sprinter accelerating on a track",
+    "creator": "Nick Webb  from London, United Kingdom",
+    "url": "https://commons.wikimedia.org/wiki/File:Usain_Bolt_2012_Olympics_1.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Usain_Bolt_2012_Olympics_1.jpg/250px-Usain_Bolt_2012_Olympics_1.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY 2.0 · Wikimedia Commons file record",
+    "ids": [
+      "05.speed"
+    ],
+    "file": "choice-photo-05-speed.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "FloorGoban",
+    "alt": "A Go board showing stone positions",
+    "creator": "Goban1",
+    "url": "https://commons.wikimedia.org/wiki/File:FloorGoban.JPG",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/FloorGoban.JPG/330px-FloorGoban.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "05.strategic"
+    ],
+    "file": "choice-photo-05-strategic.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Brehmer sanatorium",
+    "alt": "A long-term treatment facility",
+    "creator": "Sigard Adolphus Knopf (1857-1940)",
+    "url": "https://commons.wikimedia.org/wiki/File:Brehmer_sanatorium.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Brehmer_sanatorium.jpg/330px-Brehmer_sanatorium.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "06.chronic-illness"
+    ],
+    "file": "choice-photo-06-chronic-illness.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "L1 2 vertebral fracture",
+    "alt": "A bone fragility medical illustration",
+    "creator": "Glitzy queen00 ( talk )",
+    "url": "https://commons.wikimedia.org/wiki/File:L1_2_vertebral_fracture.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/L1_2_vertebral_fracture.jpg/250px-L1_2_vertebral_fracture.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "06.frail"
+    ],
+    "file": "choice-photo-06-frail.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Reading Braille",
+    "alt": "A tactile script used for reading",
+    "creator": "Stefan Malmesjö",
+    "url": "https://commons.wikimedia.org/wiki/File:Reading_Braille.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Reading_Braille.jpg/250px-Reading_Braille.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY 2.0 · Wikimedia Commons file record",
+    "ids": [
+      "06.impaired-senses"
+    ],
+    "file": "choice-photo-06-impaired-senses.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Army prosthetic",
+    "alt": "A prosthetic limb",
+    "creator": "See original file credit",
+    "url": "https://commons.wikimedia.org/wiki/File:Army_prosthetic.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Army_prosthetic.jpg/250px-Army_prosthetic.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "06.missing-limb"
+    ],
+    "file": "choice-photo-06-missing-limb.webp",
+    "position": "50% 43%"
+  },
+  {
+    "ids": [
+      "15.unknown"
+    ],
+    "file": "choice-photo-15-unknown.webp",
+    "title": "Tokyo Ghoul — A person walking away with their face out of view",
+    "alt": "A person walking away with their face out of view",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/111/p_005.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "15.familiar"
+    ],
+    "file": "choice-photo-15-familiar.webp",
+    "title": "Tokyo Ghoul:re — Two familiar visitors talk at a coffee shop counter",
+    "alt": "Two familiar visitors talk at a coffee shop counter",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story19.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/019/p_003.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "15.recognized"
+    ],
+    "file": "choice-photo-15-recognized.webp",
+    "title": "Tokyo Ghoul:re — An investigator turns as uniformed officers pass",
+    "alt": "An investigator turns as uniformed officers pass",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story08.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/008/p_002.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "15.notable"
+    ],
+    "file": "choice-photo-15-notable.webp",
+    "title": "Tokyo Ghoul — A sharply dressed person holds a conspicuous place in a room",
+    "alt": "A sharply dressed person holds a conspicuous place in a room",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/107/p_004.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "15.famous"
+    ],
+    "file": "choice-photo-15-famous.webp",
+    "title": "Tokyo Ghoul — Figures walking through a crowded public space",
+    "alt": "Figures walking through a crowded public space",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/103/p_003.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "15.mythical"
+    ],
+    "file": "choice-photo-15-mythical.webp",
+    "title": "Tokyo Ghoul — A feared white-haired ghoul in deep shadow",
+    "alt": "A feared white-haired ghoul in deep shadow",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/109/p_005.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "15.established-title"
+    ],
+    "file": "choice-photo-15-established-title.webp",
+    "title": "Tokyo Ghoul — Two formally dressed figures introduced together",
+    "alt": "Two formally dressed figures introduced together",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/102/p_004.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "15.intended-title"
+    ],
+    "file": "choice-photo-15-intended-title.webp",
+    "title": "Tokyo Ghoul — A notebook, stationery, and sketches in progress",
+    "alt": "A notebook, stationery, and sketches in progress",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/107/p_001.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "15.partially-identified"
+    ],
+    "file": "choice-photo-15-partially-identified.webp",
+    "title": "Tokyo Ghoul — Only the lower half of a hooded figure’s face is visible",
+    "alt": "Only the lower half of a hooded figure’s face is visible",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/112/p_005.png",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "15.political-influence"
+    ],
+    "file": "choice-photo-15-political-influence.webp",
+    "title": "Tokyo Ghoul:re — An investigator surrounded by members of the CCG",
+    "alt": "An investigator surrounded by members of the CCG",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story23.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/023/p_003.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "15.publicly-identified"
+    ],
+    "file": "choice-photo-15-publicly-identified.webp",
+    "title": "Tokyo Ghoul:re — A ghoul’s face clearly visible in public",
+    "alt": "A ghoul’s face clearly visible in public",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story22.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/022/p_005.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "15.true-identity"
+    ],
+    "file": "choice-photo-15-true-identity.webp",
+    "title": "Tokyo Ghoul — A quiet close-up of Kaneki’s uncovered face",
+    "alt": "A quiet close-up of Kaneki’s uncovered face",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/108/p_001.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "15.undiscovered"
+    ],
+    "file": "choice-photo-15-undiscovered.webp",
+    "title": "Tokyo Ghoul:re — A figure watching from a shadowed rooftop",
+    "alt": "A figure watching from a shadowed rooftop",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story19.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/019/p_006.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "15.ccg-ghoul-classification"
+    ],
+    "file": "choice-photo-15-ccg-ghoul-classification.webp",
+    "title": "Tokyo Ghoul:re — Two investigators in white CCG uniforms",
+    "alt": "Two investigators in white CCG uniforms",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story07.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/007/p_002.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "14.enemy"
+    ],
+    "file": "choice-photo-14-enemy.webp",
+    "title": "Tokyo Ghoul — Hostile figures approaching through the mist",
+    "alt": "Hostile figures approaching through the mist",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/110/p_004.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "14.soulmates"
+    ],
+    "file": "choice-photo-14-soulmates.webp",
+    "title": "Tokyo Ghoul — Someone waits in the warm light at a meeting place",
+    "alt": "Someone waits in the warm light at a meeting place",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story_1st.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/002/p_002_04.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "14.rival"
+    ],
+    "file": "choice-photo-14-rival.webp",
+    "title": "Tokyo Ghoul — Two rivals confront one another face to face",
+    "alt": "Two rivals confront one another face to face",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/002/p_002.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "14.identity-and-membership"
+    ],
+    "file": "choice-photo-14-identity-and-membership.webp",
+    "title": "Tokyo Ghoul:re — An organized group stands together before departing",
+    "alt": "An organized group stands together before departing",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story04.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/004/p_004.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "14.leadership"
+    ],
+    "file": "choice-photo-14-leadership.webp",
+    "title": "Tokyo Ghoul:re — A commanding silhouette stands in a lit doorway",
+    "alt": "A commanding silhouette stands in a lit doorway",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story16.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/016/p_006.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "14.member-groups"
+    ],
+    "file": "choice-photo-14-member-groups.webp",
+    "title": "Tokyo Ghoul:re — Several group members watch from a darkened alley",
+    "alt": "Several group members watch from a darkened alley",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story20.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/020/p_005.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "14.administration"
+    ],
+    "file": "choice-photo-14-administration.webp",
+    "title": "Tokyo Ghoul — A group of investigators work together at a desk",
+    "alt": "A group of investigators work together at a desk",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story_1st.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/003/p_003_02.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "05.power"
+    ],
+    "file": "choice-photo-05-power.webp",
+    "title": "Tokyo Ghoul:re — An active green manifestation illuminates a dark space",
+    "alt": "An active green manifestation illuminates a dark space",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story24.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/024/p_006.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "06.nemesis"
+    ],
+    "file": "choice-photo-06-nemesis.webp",
+    "title": "Tokyo Ghoul — An ominous figure looks toward their opponent",
+    "alt": "An ominous figure looks toward their opponent",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/112/p_001.png",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "06.wanted"
+    ],
+    "file": "choice-photo-06-wanted.webp",
+    "title": "Tokyo Ghoul — Two masked figures move out of sight",
+    "alt": "Two masked figures move out of sight",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/010/p_004.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "07.appendage-count"
+    ],
+    "file": "choice-photo-07-appendage-count.webp",
+    "title": "Tokyo Ghoul — A ghoul deploys several separate Kagune tendrils",
+    "alt": "A ghoul deploys several separate Kagune tendrils",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/105/p_005.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "07.branching-and-articulation"
+    ],
+    "file": "choice-photo-07-branching-and-articulation.webp",
+    "title": "Tokyo Ghoul — A segmented Kagune curls as it changes direction",
+    "alt": "A segmented Kagune curls as it changes direction",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/106/p_002.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "07.main-appendage-size"
+    ],
+    "file": "choice-photo-07-main-appendage-size.webp",
+    "title": "Tokyo Ghoul — An extended Kagune fills the space behind its user",
+    "alt": "An extended Kagune fills the space behind its user",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/110/p_005.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "07.projectile-precision"
+    ],
+    "file": "choice-photo-07-projectile-precision.webp",
+    "title": "Tokyo Ghoul — Investigators maneuver around carefully placed Kagune strikes",
+    "alt": "Investigators maneuver around carefully placed Kagune strikes",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/111/p_002.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "ids": [
+      "15.recognition-audience"
+    ],
+    "file": "choice-photo-15-recognition-audience.webp",
+    "title": "Tokyo Ghoul — A woman faces a small group while addressing them",
+    "alt": "A woman faces a small group while addressing them",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/102/p_003.jpg",
+    "permission": "Publicly available official anime still. Reuse permission unverified.",
+    "position": "50% 41%"
+  },
+  {
+    "title": "Synapse figure",
+    "alt": "Neural signaling as a visual reference for bodily control",
+    "creator": "Curtis Neveu",
+    "url": "https://commons.wikimedia.org/wiki/File:Synapse_figure.png",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Synapse_figure.png/960px-Synapse_figure.png",
+    "permission": "CC BY-SA 4.0 · Wikimedia Commons file record",
+    "ids": [
+      "07.rc-control"
+    ],
+    "file": "choice-photo-07-rc-control.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Tendon - add - high mag",
+    "alt": "The connective tissue that transfers a muscle's force",
+    "creator": "Nephron",
+    "url": "https://commons.wikimedia.org/wiki/File:Tendon_-_add_-_high_mag.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Tendon_-_add_-_high_mag.jpg/330px-Tendon_-_add_-_high_mag.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY-SA 3.0 · Wikimedia Commons file record",
+    "ids": [
+      "07.rc-efficiency"
+    ],
+    "file": "choice-photo-07-rc-efficiency.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Section of bone marrow tissue (Prussian blue stain)",
+    "alt": "Bone marrow and production of blood cells",
+    "creator": "Dr. Gordon D. McLaren",
+    "url": "https://commons.wikimedia.org/wiki/File:Section_of_bone_marrow_tissue_%28Prussian_blue_stain%29.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Section_of_bone_marrow_tissue_%28Prussian_blue_stain%29.jpg/960px-Section_of_bone_marrow_tissue_%28Prussian_blue_stain%29.jpg",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "07.rc-replenishment"
+    ],
+    "file": "choice-photo-07-rc-replenishment.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Hydria acrobat BM VaseF232",
+    "alt": "An acrobat performing a physical maneuver",
+    "creator": "Foundling Painter",
+    "url": "https://commons.wikimedia.org/wiki/File:Hydria_acrobat_BM_VaseF232.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Hydria_acrobat_BM_VaseF232.jpg/120px-Hydria_acrobat_BM_VaseF232.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY 2.5 · Wikimedia Commons file record",
+    "ids": [
+      "12.acrobatics"
+    ],
+    "file": "choice-photo-12-acrobatics.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Axolotl ganz",
+    "alt": "An axolotl, an example of a heavily studied organism",
+    "creator": "LoKiLeCh",
+    "url": "https://commons.wikimedia.org/wiki/File:Axolotl_ganz.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Axolotl_ganz.jpg/250px-Axolotl_ganz.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "GFDL · Wikimedia Commons file record",
+    "ids": [
+      "12.biology"
+    ],
+    "file": "choice-photo-12-biology.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Chankonabe",
+    "alt": "A Japanese hot pot prepared for sharing",
+    "creator": "George N",
+    "url": "https://commons.wikimedia.org/wiki/File:Chankonabe.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Chankonabe.jpg/960px-Chankonabe.jpg",
+    "permission": "CC BY 2.0 · Wikimedia Commons file record",
+    "ids": [
+      "12.cooking"
+    ],
+    "file": "choice-photo-12-cooking.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Industrial lifting magnet",
+    "alt": "An industrial lifting electromagnet",
+    "creator": "Cyril Methodius Jansky",
+    "url": "https://commons.wikimedia.org/wiki/File:Industrial_lifting_magnet.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Industrial_lifting_magnet.jpg/250px-Industrial_lifting_magnet.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "12.electrical-engineering"
+    ],
+    "file": "choice-photo-12-electrical-engineering.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Soroban",
+    "alt": "Japanese soroban used for calculation",
+    "creator": "See original file credit",
+    "url": "https://commons.wikimedia.org/wiki/File:Soroban.JPG",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Soroban.JPG/500px-Soroban.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "GFDL · Wikimedia Commons file record",
+    "ids": [
+      "12.mathematics"
+    ],
+    "file": "choice-photo-12-mathematics.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Camera obscura Prague",
+    "alt": "A manufactured optical apparatus",
+    "creator": "Gampe",
+    "url": "https://commons.wikimedia.org/wiki/File:Camera_obscura_Prague.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Camera_obscura_Prague.jpg/330px-Camera_obscura_Prague.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "GFDL · Wikimedia Commons file record",
+    "ids": [
+      "12.mechanical-engineering"
+    ],
+    "file": "choice-photo-12-mechanical-engineering.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Bowing chladni plate",
+    "alt": "An experiment visualizing standing waves",
+    "creator": "Unknown author Unknown author",
+    "url": "https://commons.wikimedia.org/wiki/File:Bowing_chladni_plate.png",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Bowing_chladni_plate.png/250px-Bowing_chladni_plate.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "12.physics"
+    ],
+    "file": "choice-photo-12-physics.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Cardiac surgery operating room",
+    "alt": "A surgery scene",
+    "creator": "Pfree2014",
+    "url": "https://commons.wikimedia.org/wiki/File:Cardiac_surgery_operating_room.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cardiac_surgery_operating_room.jpg/330px-Cardiac_surgery_operating_room.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY-SA 4.0 · Wikimedia Commons file record",
+    "ids": [
+      "12.surgery"
+    ],
+    "file": "choice-photo-12-surgery.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Bird Tracks (5333534601)",
+    "alt": "Animal footprints in the ground",
+    "creator": "Tony Hisgett from Birmingham, UK",
+    "url": "https://commons.wikimedia.org/wiki/File:Bird_Tracks_%285333534601%29.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Bird_Tracks_%285333534601%29.jpg/250px-Bird_Tracks_%285333534601%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY 2.0 · Wikimedia Commons file record",
+    "ids": [
+      "12.tracking"
+    ],
+    "file": "choice-photo-12-tracking.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Tsuyama Castle old potograph",
+    "alt": "A Japanese fortified complex",
+    "creator": "松平国忠 （ 津山藩 城代家老 、廃藩後に写真館主）",
+    "url": "https://commons.wikimedia.org/wiki/File:Tsuyama_Castle_old_potograph.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Tsuyama_Castle_old_potograph.jpg/250px-Tsuyama_Castle_old_potograph.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "13.base-scale"
+    ],
+    "file": "choice-photo-13-base-scale.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Oyster mushroom (Pleurotus ostreatus) mycelium in petri dish on coffee grounds",
+    "alt": "An interwoven living mass of mycelium",
+    "creator": "Tobi Kellner",
+    "url": "https://commons.wikimedia.org/wiki/File:Oyster_mushroom_%28Pleurotus_ostreatus%29_mycelium_in_petri_dish_on_coffee_grounds.JPG",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Oyster_mushroom_%28Pleurotus_ostreatus%29_mycelium_in_petri_dish_on_coffee_grounds.JPG/250px-Oyster_mushroom_%28Pleurotus_ostreatus%29_mycelium_in_petri_dish_on_coffee_grounds.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY-SA 3.0 · Wikimedia Commons file record",
+    "ids": [
+      "13.biomass"
+    ],
+    "file": "choice-photo-13-biomass.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "NIK 3232-Drops of blood medium",
+    "alt": "Drops of blood",
+    "creator": "Unknown author Unknown author",
+    "url": "https://commons.wikimedia.org/wiki/File:NIK_3232-Drops_of_blood_medium.JPG",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/NIK_3232-Drops_of_blood_medium.JPG/250px-NIK_3232-Drops_of_blood_medium.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY 3.0 · Wikimedia Commons file record",
+    "ids": [
+      "13.blood"
+    ],
+    "file": "choice-photo-13-blood.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Tokyo Stock Exchange Main Building (1988)",
+    "alt": "Tokyo Stock Exchange main building",
+    "creator": "Kakidai",
+    "url": "https://commons.wikimedia.org/wiki/File:Tokyo_Stock_Exchange_Main_Building_%281988%29.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Tokyo_Stock_Exchange_Main_Building_%281988%29.jpg/250px-Tokyo_Stock_Exchange_Main_Building_%281988%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY-SA 4.0 · Wikimedia Commons file record",
+    "ids": [
+      "13.business"
+    ],
+    "file": "choice-photo-13-business.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Cleanroom entrance",
+    "alt": "A fitted cleanroom with controlled conditions",
+    "creator": "Stan Zurek",
+    "url": "https://commons.wikimedia.org/wiki/File:Cleanroom_entrance.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Cleanroom_entrance.jpg/330px-Cleanroom_entrance.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "GFDL · Wikimedia Commons file record",
+    "ids": [
+      "13.facility-quality"
+    ],
+    "file": "choice-photo-13-facility-quality.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Kadokawa Teien (Suginami Tokyo ) Ⅱ",
+    "alt": "A Japanese residence",
+    "creator": "Kakidai",
+    "url": "https://commons.wikimedia.org/wiki/File:Kadokawa_Teien_%28Suginami_Tokyo_%29_%E2%85%A1.JPG",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Kadokawa_Teien_%28Suginami_Tokyo_%29_%E2%85%A1.JPG/250px-Kadokawa_Teien_%28Suginami_Tokyo_%29_%E2%85%A1.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY-SA 3.0 · Wikimedia Commons file record",
+    "ids": [
+      "13.residences"
+    ],
+    "file": "choice-photo-13-residences.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Kisarazu-port",
+    "alt": "Japanese port infrastructure",
+    "creator": "Kentagon",
+    "url": "https://commons.wikimedia.org/wiki/File:Kisarazu-port.JPG",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Kisarazu-port.JPG/250px-Kisarazu-port.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "14.organization-assets"
+    ],
+    "file": "choice-photo-14-organization-assets.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "FENCING AT AN AGRICULTURAL SCHOOL",
+    "alt": "Students training as a group",
+    "creator": "J.W. Robertson Scott",
+    "url": "https://commons.wikimedia.org/wiki/File:FENCING_AT_AN_AGRICULTURAL_SCHOOL.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/FENCING_AT_AN_AGRICULTURAL_SCHOOL.jpg/250px-FENCING_AT_AN_AGRICULTURAL_SCHOOL.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "14.recruitment"
+    ],
+    "file": "choice-photo-14-recruitment.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Japan population pyramid 2026",
+    "alt": "A population pyramid showing the distribution by age",
+    "creator": "Mishomp",
+    "url": "https://commons.wikimedia.org/wiki/File:Japan_population_pyramid_2026.png",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Japan_population_pyramid_2026.png/330px-Japan_population_pyramid_2026.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC0 · Wikimedia Commons file record",
+    "ids": [
+      "16.age-structure"
+    ],
+    "file": "choice-photo-16-age-structure.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Osorezan Aomori",
+    "alt": "Mount Osore, associated with the boundary of the afterlife",
+    "creator": "Itoshin87 at Japanese Wikipedia",
+    "url": "https://commons.wikimedia.org/wiki/File:Osorezan_Aomori.JPG",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Osorezan_Aomori.JPG/250px-Osorezan_Aomori.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "16.anomalies-and-hidden-realms"
+    ],
+    "file": "choice-photo-16-anomalies-and-hidden-realms.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Heibon-pp.10-11",
+    "alt": "A sample of Japanese writing",
+    "creator": "User:Hatukanezumi",
+    "url": "https://commons.wikimedia.org/wiki/File:Heibon-pp.10-11.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Heibon-pp.10-11.jpg/250px-Heibon-pp.10-11.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "16.common-language"
+    ],
+    "file": "choice-photo-16-common-language.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Sperm-egg",
+    "alt": "Fertilization micrograph",
+    "creator": "Unknown author Unknown author",
+    "url": "https://commons.wikimedia.org/wiki/File:Sperm-egg.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Sperm-egg.jpg/330px-Sperm-egg.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "16.fertility"
+    ],
+    "file": "choice-photo-16-fertility.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Global Population-Pyramid-1950-to-2100",
+    "alt": "A population pyramid showing sex and age distribution",
+    "creator": "Max Roser from OurWorldinData.org",
+    "url": "https://commons.wikimedia.org/wiki/File:Global_Population-Pyramid-1950-to-2100.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Global_Population-Pyramid-1950-to-2100.jpg/500px-Global_Population-Pyramid-1950-to-2100.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY 4.0 · Wikimedia Commons file record",
+    "ids": [
+      "16.gender-ratio"
+    ],
+    "file": "choice-photo-16-gender-ratio.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "日本舞踊 長唄「鷺娘」",
+    "alt": "An onnagata performer in a traditionally female stage role",
+    "creator": "藤崎智也",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E6%9C%AC%E8%88%9E%E8%B8%8A_%E9%95%B7%E5%94%84%E3%80%8C%E9%B7%BA%E5%A8%98%E3%80%8D.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/%E6%97%A5%E6%9C%AC%E8%88%9E%E8%B8%8A_%E9%95%B7%E5%94%84%E3%80%8C%E9%B7%BA%E5%A8%98%E3%80%8D.jpg/250px-%E6%97%A5%E6%9C%AC%E8%88%9E%E8%B8%8A_%E9%95%B7%E5%94%84%E3%80%8C%E9%B7%BA%E5%A8%98%E3%80%8D.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY-SA 3.0 · Wikimedia Commons file record",
+    "ids": [
+      "16.genderbend"
+    ],
+    "file": "choice-photo-16-genderbend.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Life Expectancy in OECD",
+    "alt": "Historical imagery of aging and longevity",
+    "creator": "Yuasan",
+    "url": "https://commons.wikimedia.org/wiki/File:Life_Expectancy_in_OECD.svg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Life_Expectancy_in_OECD.svg/330px-Life_Expectancy_in_OECD.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC0 · Wikimedia Commons file record",
+    "ids": [
+      "16.lifespan-and-aging"
+    ],
+    "file": "choice-photo-16-lifespan-and-aging.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "The Tokyo Stock Exchange - main room 2",
+    "alt": "Tokyo Stock Exchange trading floor",
+    "creator": "Kakidai",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Tokyo_Stock_Exchange_-_main_room_2.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/The_Tokyo_Stock_Exchange_-_main_room_2.jpg/250px-The_Tokyo_Stock_Exchange_-_main_room_2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY-SA 4.0 · Wikimedia Commons file record",
+    "ids": [
+      "16.resources-and-economy"
+    ],
+    "file": "choice-photo-16-resources-and-economy.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Periodensystem Mendelejews",
+    "alt": "Mendeleev’s early periodic table",
+    "creator": "The original uploader was ChrisM at German Wikipedia .",
+    "url": "https://commons.wikimedia.org/wiki/File:Periodensystem_Mendelejews.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Periodensystem_Mendelejews.jpg/960px-Periodensystem_Mendelejews.jpg",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "12.chemistry"
+    ],
+    "file": "choice-photo-12-chemistry.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Glen Beck and Betty Snyder program the ENIAC in building 328 at the Ballistic Research Laboratory",
+    "alt": "Two programmers working with ENIAC",
+    "creator": "Unknown author Unknown author",
+    "url": "https://commons.wikimedia.org/wiki/File:Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg/960px-Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "12.computer-science"
+    ],
+    "file": "choice-photo-12-computer-science.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Encryption - decryption",
+    "alt": "Diagram of encryption and decryption",
+    "creator": "odder",
+    "url": "https://commons.wikimedia.org/wiki/File:Encryption_-_decryption.svg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Encryption_-_decryption.svg/330px-Encryption_-_decryption.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "GFDL · Wikimedia Commons file record",
+    "ids": [
+      "12.cybersecurity"
+    ],
+    "file": "choice-photo-12-cybersecurity.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Dreher an einer Drehbank",
+    "alt": "A machinist shaping a component at a lathe",
+    "creator": "Airman Eric S. Garst",
+    "url": "https://commons.wikimedia.org/wiki/File:Dreher_an_einer_Drehbank.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Dreher_an_einer_Drehbank.jpg/960px-Dreher_an_einer_Drehbank.jpg",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "12.fabrication"
+    ],
+    "file": "choice-photo-12-fabrication.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Hospital-de-Bellvitge",
+    "alt": "Hospital de Bellvitge, where clinical care is provided",
+    "creator": "H501zalc",
+    "url": "https://commons.wikimedia.org/wiki/File:Hospital-de-Bellvitge.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Hospital-de-Bellvitge.jpg/330px-Hospital-de-Bellvitge.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY-SA 3.0 · Wikimedia Commons file record",
+    "ids": [
+      "12.medicine"
+    ],
+    "file": "choice-photo-12-medicine.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Iranian Astrolabe 14",
+    "alt": "An astrolabe used to measure the positions of the stars",
+    "creator": "Jacopo Koushan ( User:Jacopo188 ) Photograph by Masoud Safarniya ( User:M.safarniya )",
+    "url": "https://commons.wikimedia.org/wiki/File:Iranian_Astrolabe_14.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Iranian_Astrolabe_14.jpg/250px-Iranian_Astrolabe_14.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY-SA 3.0 · Wikimedia Commons file record",
+    "ids": [
+      "12.navigation"
+    ],
+    "file": "choice-photo-12-navigation.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Wundt-research-group",
+    "alt": "Wilhelm Wundt and his psychology research group",
+    "creator": "Unknown author Unknown author",
+    "url": "https://commons.wikimedia.org/wiki/File:Wundt-research-group.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Wundt-research-group.jpg/250px-Wundt-research-group.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "12.psychology"
+    ],
+    "file": "choice-photo-12-psychology.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Pallet racks",
+    "alt": "Pallet racks stocked for repeat deliveries",
+    "creator": "en:User:Jandrinov",
+    "url": "https://commons.wikimedia.org/wiki/File:Pallet_racks.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Pallet_racks.jpg/250px-Pallet_racks.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Public domain · Wikimedia Commons file record",
+    "ids": [
+      "13.renewable-supplies"
+    ],
+    "file": "choice-photo-13-renewable-supplies.webp",
+    "position": "50% 43%"
+  },
+  {
+    "title": "Macaca fascicularis aurea using a stone tool - journal.pone.0072872.g002f",
+    "alt": "A macaque uses a stone tool, showing a distinct kind of cognition",
+    "creator": "Haslam M, Gumert MD, Biro D, Carvalho S, Malaivijitnond S (2013)",
+    "url": "https://commons.wikimedia.org/wiki/File:Macaca_fascicularis_aurea_using_a_stone_tool_-_journal.pone.0072872.g002f.png",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Macaca_fascicularis_aurea_using_a_stone_tool_-_journal.pone.0072872.g002f.png/250px-Macaca_fascicularis_aurea_using_a_stone_tool_-_journal.pone.0072872.g002f.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "CC BY 2.5 · Wikimedia Commons file record",
+    "ids": [
+      "16.intelligence"
+    ],
+    "file": "choice-photo-16-intelligence.webp",
+    "position": "50% 43%"
+  }
+]
