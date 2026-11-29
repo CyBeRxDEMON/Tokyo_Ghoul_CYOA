@@ -12111,7 +12111,11 @@
       "targetKind": null,
       "requiresDefinition": null,
       "sourceDisplay": "22 CP",
-      "description": "Bring the symbiote from your Mature A Symbiotic Encounter build. Record its name, abilities, and weaknesses here. The 22 CP buys the bond. It does not fill in the companion build for you.",
+      "description": "Bond with a symbiote you build in A Symbiotic Encounter. Use Mature or a smaller starting budget if your edition offers difficulty settings. In the linked edition, use the standard budget for your origin and leave Creative Mode off. Record the symbiote’s abilities and weaknesses here for 22 CP.",
+      "companionCyoa": {
+        "title": "A Symbiotic Encounter",
+        "url": "https://jack-amorphous.neocities.org/Symbiote%20ICYOA/"
+      },
       "activePurchase": true
     },
     "10.blacklight": {

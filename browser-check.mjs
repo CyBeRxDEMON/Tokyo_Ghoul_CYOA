@@ -38,11 +38,23 @@ try {
   assert.equal(await p.locator(".choice").count(), 7);
   await remain("—");
 
+  const ignore = row("00.ignore-requirements").locator(".card-hit");
+  await pick("00.creative");
+  assert.equal(await ignore.isEnabled(), true);
+  assert.equal(await ignore.getAttribute("aria-pressed"), "false");
+  await ignore.click();
+  assert.equal(await ignore.getAttribute("aria-pressed"), "true");
+  await p.reload();
+  assert.equal(await ignore.getAttribute("aria-pressed"), "true");
+  await ignore.click();
+  assert.equal(await ignore.getAttribute("aria-pressed"), "false");
+
   const normal = row("00.normal");
   await normal.scrollIntoViewIfNeeded();
   const box = await normal.boundingBox();
   await p.mouse.click(box.x + 20, box.y + 35);
   await remain(100);
+  assert.equal(await ignore.count(), 0);
   const nav = p.locator(".chapter-turn");
   await nav.scrollIntoViewIfNeeded();
   const rect = await nav.boundingBox();
@@ -90,6 +102,45 @@ try {
   await topic("Powers");
   await pick("04.out-of-context-powers");
   await chapter("Out-of-Context Powers");
+  await topic("Symbiote");
+  const symbiote = row("10.marvel-symbiote");
+  const external = "https://jack-amorphous.neocities.org/Symbiote%20ICYOA/";
+  const companion = symbiote.getByRole("link", {
+    name: /Open A Symbiotic Encounter/,
+  });
+  assert.equal(await companion.getAttribute("href"), external);
+  assert.equal(await companion.getAttribute("target"), "_blank");
+  await p
+    .context()
+    .route(external, (route) => route.fulfill({ body: "Companion CYOA" }));
+  const [companionPage] = await Promise.all([
+    p.waitForEvent("popup"),
+    companion.click(),
+  ]);
+  await companionPage.waitForURL(external);
+  await companionPage.close();
+  await pick("10.marvel-symbiote");
+  const editor = p.getByRole("dialog", { name: "Symbiote" });
+  assert.match(await editor.innerText(), /Mature or a smaller starting budget/);
+  assert.equal(
+    await editor
+      .getByRole("link", { name: /Open A Symbiotic Encounter/ })
+      .getAttribute("href"),
+    external,
+  );
+  const saveSymbiote = editor.getByRole("button", { name: /Save choice/ });
+  assert.equal(await saveSymbiote.isDisabled(), true);
+  await editor
+    .getByRole("checkbox", {
+      name: "My companion build uses the allowed budget.",
+    })
+    .check();
+  await saveSymbiote.click();
+  await remain(12);
+  await pick("10.marvel-symbiote");
+  assert.equal(await editor.getByRole("checkbox").isChecked(), true);
+  await editor.getByRole("button", { name: "Remove choice" }).click();
+  await remain(34);
   await topic("Blacklight");
   assert.equal(await row("10.claws").count(), 0);
   await pick("10.blacklight");
@@ -129,7 +180,7 @@ try {
   );
   assert.deepEqual(errors, []);
   console.log(
-    "PASS first-run Difficulty, image click, full-panel chapter navigation, appearance, Ghoul, targeted Kagune tiers, Greater Vampire, hidden Blacklight, affordability, dependency preview, missions, timeline, save, mobile and 18 chapters.",
+    "PASS first-run Difficulty, Creative toggle, companion budget and link, image click, chapter navigation, appearance, Ghoul, targeted Kagune tiers, Greater Vampire, hidden Blacklight, affordability, dependency preview, missions, timeline, save, mobile and 18 chapters.",
   );
 } finally {
   await browser.close();

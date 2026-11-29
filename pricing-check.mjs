@@ -207,6 +207,10 @@ test('an unpriced entry blocks finalizability and cannot add effects, even in Cr
 });
 test('Creative has infinite funds but defaults to enforcing requirements', () => {
   const settings = { difficulty: 'creative' };
+  const requirement = catalog.choices['00.ignore-requirements'].requires;
+  assert.equal(evaluate([]).satisfies(requirement), false);
+  assert.equal(evaluate([], {}, { ...settings, difficultyChosen: false }).satisfies(requirement), false);
+  assert.equal(evaluate([], {}, settings).satisfies(requirement), true);
   assert.equal(evaluate(['10.blacklight'], {}, settings).valid, false);
   assert.equal(evaluate(['10.blacklight'], {}, { ...settings, ignoreRequirements: true }).valid, true);
 });

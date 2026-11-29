@@ -280,6 +280,19 @@ export function ruleName(r: Row) {
       ? "Price unresolved"
       : realmLabel(r);
 }
+export function CompanionLink({ row }: { row: Row }) {
+  const game = row.companionCyoa;
+  return game ? (
+    <a
+      className="ability-reference"
+      href={game.url}
+      target="_blank"
+      rel="noreferrer"
+    >
+      Open {game.title} ↗
+    </a>
+  ) : null;
+}
 export function fieldText(b: Build, id: string) {
   const v = b.configurations[id] ?? "";
   try {
@@ -359,6 +372,10 @@ export function Editor({
           : { baseItem: supplies[0], cadence: "monthly" }),
     ),
     [route, setRoute] = useState(initial || "Inheritance");
+  const budgetField = "Companion budget";
+  const budgetConfirmation =
+    "Mature or lower (standard budget in the linked edition)";
+  const confirmedBudget = values[budgetField] === budgetConfirmation;
   const normalizedTarget = normalizeTarget(r.id, target);
   const validTarget = !r.targetKind || normalizedTarget.length > 0;
   const extra: Partial<Purchase> = {
@@ -428,6 +445,7 @@ export function Editor({
   ].includes(r.id);
   const valid =
     (!needsText || entries.length > 0) &&
+    (!r.companionCyoa || confirmedBudget) &&
     validTarget &&
     !issue &&
     !short.length &&
@@ -497,6 +515,24 @@ export function Editor({
         <span>{portrait.caption || r.name}</span>
       </div>
       <p>{r.description}</p>
+      {r.companionCyoa && (
+        <>
+          <CompanionLink row={r} />
+          <label className="field">
+            <input
+              type="checkbox"
+              checked={confirmedBudget}
+              onChange={(event) =>
+                setValues({
+                  ...values,
+                  [budgetField]: event.target.checked ? budgetConfirmation : "",
+                })
+              }
+            />
+            My companion build uses the allowed budget.
+          </label>
+        </>
+      )}
       {r.workingBenchmark && (
         <p className="tier-baseline">
           The numbers are working benchmarks for this CYOA.

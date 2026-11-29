@@ -1555,6 +1555,10 @@ html[data-reduced="true"] *::after {
 .editbody > label:first-letter {
   text-transform: uppercase;
 }
+.editbody > .field {
+  display: flex;
+  gap: 8px;
+}
 .art-stage {
   height: 220px;
   position: relative;
@@ -2016,7 +2020,11 @@ html[data-reduced="true"] .depth:hover img {
 .ability-basis {
   color: #e9a3b5 !important;
 }
-.choice-copy .ability-reference {
+.editbody > .ability-reference {
+  color: #f0a5b6;
+}
+.choice-copy .ability-reference,
+.editbody > .ability-reference {
   position: relative;
   z-index: 3;
   pointer-events: auto;

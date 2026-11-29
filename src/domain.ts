@@ -31,6 +31,7 @@ export type Row = {
   includeChoices?: string[];
   effectKey?: string;
   guideSource?: string;
+  companionCyoa?: { title: string; url: string };
   workingBenchmark?: boolean;
 };
 export type Pic = {
@@ -246,7 +247,9 @@ export function parseBuild(source: string): Build {
   b.difficultyChosen = input.difficultyChosen !== false;
   b.notes = String(input.notes ?? "").slice(0, 2000);
   b.ignoreRequirements =
-    b.difficulty === "creative" && input.ignoreRequirements === true;
+    b.difficultyChosen &&
+    b.difficulty === "creative" &&
+    input.ignoreRequirements === true;
   b.kagune = types.includes(input.kagune) ? input.kagune : "";
   const seen = new Set<string>();
   for (const p of input.selections) {
@@ -371,7 +374,9 @@ export function toggle(
   removeEqual = true,
 ): Build {
   if (r.id === "00.ignore-requirements")
-    return { ...b, ignoreRequirements: !b.ignoreRequirements };
+    return b.difficultyChosen && b.difficulty === "creative"
+      ? { ...b, ignoreRequirements: !b.ignoreRequirements }
+      : b;
   if (r.section === "00")
     return {
       ...b,

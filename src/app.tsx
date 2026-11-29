@@ -53,6 +53,7 @@ import {
 } from "./domain";
 import {
   CoverPlates,
+  CompanionLink,
   Editor,
   ChapterTurn,
   chapterPic,
@@ -573,6 +574,7 @@ function App({ credits }: { credits: Pic[] }) {
           </div>
           <h3>{r.name}</h3>
           <p>{r.description}</p>
+          <CompanionLink row={r} />
           {r.workingBenchmark && (
             <small className="ability-basis">CYOA benchmark</small>
           )}

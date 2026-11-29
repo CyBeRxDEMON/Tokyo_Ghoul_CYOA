@@ -156,8 +156,9 @@ function markExclusivity(entries, context, issues, bypass) {
   return entries.filter((entry) => !blocked.has(entry));
 }
 
-function resolve(entries, context, catalog, bypass) {
+function resolve(entries, context, catalog, bypass, difficultyChoice) {
   const scope = makeScope(context);
+  if (difficultyChoice) scope.selected.add(difficultyChoice);
   const rows = Object.values(catalog.choices);
   const active = new Set();
   let added = true;
@@ -256,11 +257,12 @@ export function evaluateBuild(input, catalog, context = {}) {
   const mode = input.difficulty ?? 'normal';
   if (!Object.hasOwn(catalog.budgets, mode)) throw new RangeError('Unknown difficulty ' + mode);
   const budget = catalog.budgets[mode];
+  const difficultyChoice = input.difficultyChosen === false ? '' : '00.' + mode;
   const creative = mode === 'creative';
-  const bypass = creative && input.ignoreRequirements === true;
+  const bypass = creative && !!difficultyChoice && input.ignoreRequirements === true;
   const normalized = normalize(input, catalog, issues);
   const candidates = markExclusivity(collapseFamilies(normalized), context, issues, bypass);
-  let { scope, active } = resolve(candidates, context, catalog, bypass);
+  let { scope, active } = resolve(candidates, context, catalog, bypass, difficultyChoice);
   if (!bypass) {
     let reconsider = candidates;
     while (true) {
@@ -272,7 +274,7 @@ export function evaluateBuild(input, catalog, context = {}) {
       if (invalid.length === 0) break;
       for (const entry of invalid) issues.push({ id: entry.row.id, target: entry.target, reason: 'conflict-or-invalidated-requirement' });
       reconsider = reconsider.filter((entry) => !invalid.includes(entry));
-      ({ scope, active } = resolve(reconsider, context, catalog, bypass));
+      ({ scope, active } = resolve(reconsider, context, catalog, bypass, difficultyChoice));
     }
   }
   for (const entry of candidates) {
