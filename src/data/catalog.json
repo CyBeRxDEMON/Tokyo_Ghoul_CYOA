@@ -6377,13 +6377,7 @@
       "priceKind": "flat",
       "evidence": "new-draft-balance",
       "awardClass": "capped",
-      "requires": {
-        "all": [
-          {
-            "fact": "meaningful-disadvantage:enhanced-ccg"
-          }
-        ]
-      },
+      "requires": null,
       "visibleWhen": null,
       "conflicts": null,
       "configuration": null,
@@ -6409,7 +6403,19 @@
       "requires": {
         "all": [
           {
-            "fact": "meaningful-disadvantage:scarce-prey"
+            "any": [
+              {
+                "fact": "compatible-ghoul-physiology"
+              },
+              {
+                "fact": "compatible-vampire"
+              }
+            ]
+          },
+          {
+            "not": {
+              "owned": "04.dietary-freedom"
+            }
           }
         ]
       },
@@ -6435,13 +6441,7 @@
       "priceKind": "flat",
       "evidence": "new-draft-balance",
       "awardClass": "capped",
-      "requires": {
-        "all": [
-          {
-            "fact": "meaningful-disadvantage:greater-threats"
-          }
-        ]
-      },
+      "requires": null,
       "visibleWhen": null,
       "conflicts": null,
       "configuration": null,
@@ -6464,13 +6464,7 @@
       "priceKind": "flat",
       "evidence": "new-draft-balance",
       "awardClass": "capped",
-      "requires": {
-        "all": [
-          {
-            "fact": "meaningful-disadvantage:butterfly-effect"
-          }
-        ]
-      },
+      "requires": null,
       "visibleWhen": null,
       "conflicts": null,
       "configuration": null,
@@ -6493,13 +6487,7 @@
       "priceKind": "flat",
       "evidence": "new-draft-balance",
       "awardClass": "capped",
-      "requires": {
-        "all": [
-          {
-            "fact": "meaningful-disadvantage:early-crisis"
-          }
-        ]
-      },
+      "requires": null,
       "visibleWhen": null,
       "conflicts": null,
       "configuration": null,

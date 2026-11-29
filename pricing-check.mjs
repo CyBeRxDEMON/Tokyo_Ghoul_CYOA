@@ -248,3 +248,28 @@ test('malformed identifiers cannot be imported as choices or modes', () => {
   }
   assert.throws(() => evaluateBuild({ difficulty: 'constructor' }, catalog), RangeError);
 });
+
+test('World Drawbacks have real eligibility and preserve their CP rewards', () => {
+  const common = ['06.enhanced-ccg', '06.greater-threats', '06.butterfly-effect', '06.early-crisis'];
+  const all = [...common, '06.scarce-prey'];
+  const base = evaluate(common);
+  assert.equal(base.valid, true);
+  assert.equal(base.rewards.CP.raw, 24);
+  for (const species of ['03.natural-ghoul', '03.natural-one-eyed-ghoul', '03.artificial-one-eyed-ghoul']) {
+    const result = evaluate([...all, species]);
+    assert.equal(result.valid, true);
+    assert.equal(result.rewards.CP.raw, 29);
+  }
+  const vampire = evaluate([...all, '04.supernatural-species', '03.greater-vampire']);
+  assert.equal(vampire.valid, true);
+  assert.equal(vampire.rewards.CP.raw, 29);
+  const human = evaluate([...all, '03.ordinary-human']);
+  assert.equal(human.rewards.CP.raw, 24);
+  assert.ok(human.issues.some(i => i.id === '06.scarce-prey'));
+  const freedom = evaluate([...all, '03.natural-ghoul', '04.dietary-freedom'], { facts: ['relevant-dietary-restriction'] });
+  assert.equal(freedom.rewards.CP.raw, 24);
+  assert.ok(freedom.issues.some(i => i.id === '06.scarce-prey'));
+  const needless = evaluate([...all, '03.natural-ghoul', '04.needless']);
+  assert.equal(needless.valid, true);
+  assert.equal(needless.rewards.CP.raw, 29);
+});
