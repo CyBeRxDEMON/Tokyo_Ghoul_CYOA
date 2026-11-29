@@ -12111,10 +12111,10 @@
       "targetKind": null,
       "requiresDefinition": null,
       "sourceDisplay": "22 CP",
-      "description": "Bond with a symbiote you build in A Symbiotic Encounter. Use Mature or a smaller starting budget if your edition offers difficulty settings. In the linked edition, use the standard budget for your origin and leave Creative Mode off. Record the symbiote’s abilities and weaknesses here for 22 CP.",
+      "description": "Build your companion in Marvel Symbiote ICYOA. Under Potential, choose Matured, Fledging, or Nascent. Matured grants 10 Biomass and 10 Character points. Elder and Ancient exceed the starting budget cap. Record your symbiote’s abilities and weaknesses here for 22 CP.",
       "companionCyoa": {
-        "title": "A Symbiotic Encounter",
-        "url": "https://jack-amorphous.neocities.org/Symbiote%20ICYOA/"
+        "title": "Marvel Symbiote ICYOA",
+        "url": "https://eldritcheater.neocities.org/Symbiote%20ICYOA/"
       },
       "activePurchase": true
     },

@@ -104,9 +104,9 @@ try {
   await chapter("Out-of-Context Powers");
   await topic("Symbiote");
   const symbiote = row("10.marvel-symbiote");
-  const external = "https://jack-amorphous.neocities.org/Symbiote%20ICYOA/";
+  const external = "https://eldritcheater.neocities.org/Symbiote%20ICYOA/";
   const companion = symbiote.getByRole("link", {
-    name: /Open A Symbiotic Encounter/,
+    name: /Open Marvel Symbiote ICYOA/,
   });
   assert.equal(await companion.getAttribute("href"), external);
   assert.equal(await companion.getAttribute("target"), "_blank");
@@ -121,10 +121,17 @@ try {
   await companionPage.close();
   await pick("10.marvel-symbiote");
   const editor = p.getByRole("dialog", { name: "Symbiote" });
-  assert.match(await editor.innerText(), /Mature or a smaller starting budget/);
+  assert.match(
+    await editor.innerText(),
+    /Under Potential, choose Matured, Fledging, or Nascent/,
+  );
+  assert.match(
+    await editor.innerText(),
+    /Elder and Ancient exceed the starting budget cap/,
+  );
   assert.equal(
     await editor
-      .getByRole("link", { name: /Open A Symbiotic Encounter/ })
+      .getByRole("link", { name: /Open Marvel Symbiote ICYOA/ })
       .getAttribute("href"),
     external,
   );
@@ -132,7 +139,7 @@ try {
   assert.equal(await saveSymbiote.isDisabled(), true);
   await editor
     .getByRole("checkbox", {
-      name: "My companion build uses the allowed budget.",
+      name: "My companion build uses Matured, Fledging, or Nascent.",
     })
     .check();
   await saveSymbiote.click();

@@ -373,8 +373,7 @@ export function Editor({
     ),
     [route, setRoute] = useState(initial || "Inheritance");
   const budgetField = "Companion budget";
-  const budgetConfirmation =
-    "Mature or lower (standard budget in the linked edition)";
+  const budgetConfirmation = "Matured, Fledging, or Nascent";
   const confirmedBudget = values[budgetField] === budgetConfirmation;
   const normalizedTarget = normalizeTarget(r.id, target);
   const validTarget = !r.targetKind || normalizedTarget.length > 0;
@@ -529,7 +528,7 @@ export function Editor({
                 })
               }
             />
-            My companion build uses the allowed budget.
+            My companion build uses {budgetConfirmation}.
           </label>
         </>
       )}
