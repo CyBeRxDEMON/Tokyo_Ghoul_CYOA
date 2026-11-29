@@ -53,7 +53,7 @@ try {
   await pick("01.ordinary-family");
   await chapter("Character Customization");
   await pick("02.hair");
-  await p.getByRole("button",{name:"White",exact:true}).click();
+  await p.getByRole("button", { name: "White", exact: true }).click();
   await p.getByRole("button", { name: /Save choice/ }).click();
   assert.match(await row("02.hair").innerText(), /White/);
   await chapter("Species");

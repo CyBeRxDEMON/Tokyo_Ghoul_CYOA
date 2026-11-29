@@ -16,6 +16,7 @@ import {
   normalizeTarget,
   targetLabel,
   describeRule,
+  tierLabel,
 } from "./domain";
 import type { Build, Pic, Purchase, Row } from "./domain";
 import { presets } from "./presets";
@@ -568,7 +569,7 @@ export function Editor({
             detail: t.detail,
             id: String(i + 1),
             name:
-              (t.label || r.name) +
+              tierLabel(r, i + 1) +
               " · " +
               Math.abs(t.amount) +
               " " +

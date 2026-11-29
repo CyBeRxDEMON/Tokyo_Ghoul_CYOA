@@ -118,6 +118,12 @@ export const identity = (p: { id: string; target?: string }) =>
   JSON.stringify([p.id, normalizeTarget(p.id, p.target ?? "").toLowerCase()]);
 export const points = (v: number | string) =>
   v === Infinity || v === "unlimited" ? "∞" : String(v);
+export function tierLabel(row: Row, rank: number) {
+  const label = row.tiers?.[rank - 1]?.label;
+  return typeof label === "number"
+    ? "¥" + label.toLocaleString("en-US")
+    : (label ?? row.name);
+}
 export const family = (r: Row) => r.groupId.split("-")[1];
 export const hasOrgan = (ids: string[]) =>
   ids.some(

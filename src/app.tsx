@@ -44,6 +44,7 @@ import {
   describeRule,
   ruleLinks,
   targetLabel,
+  tierLabel,
 } from "./domain";
 import {
   CoverPlates,
@@ -569,9 +570,7 @@ function App({ credits }: { credits: Pic[] }) {
                 .map((p) =>
                   [
                     p.target ? targetLabel(p.target) : "",
-                    r.tiers
-                      ? (r.tiers[p.rank - 1].label ?? "Rank " + p.rank)
-                      : "",
+                    r.tiers ? tierLabel(r, p.rank) : "",
                     p.quantity ? "×" + p.quantity : "",
                   ]
                     .filter(Boolean)
@@ -662,7 +661,7 @@ function App({ credits }: { credits: Pic[] }) {
       return [
         r.name,
         p.target ? targetLabel(p.target) : "",
-        r.tiers ? r.tiers[p.rank - 1].label || "Rank " + p.rank : "",
+        r.tiers ? tierLabel(r, p.rank) : "",
         p.quantity ? "×" + p.quantity : "",
         cost,
       ]
@@ -1299,7 +1298,7 @@ function App({ credits }: { credits: Pic[] }) {
                 {rows[p.id].name}
                 {p.target ? " · " + targetLabel(p.target) : ""}
                 {p.quantity ? " ×" + p.quantity : ""}
-                {rows[p.id].tiers ? " · Rank " + p.rank : ""}
+                {rows[p.id].tiers ? " · " + tierLabel(rows[p.id], p.rank) : ""}
               </span>
               <b>
                 {(rows[p.id].tiers?.[p.rank - 1].amount ??

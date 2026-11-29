@@ -9138,18 +9138,18 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Developed",
-          "detail": "Establish a working level of muscular within the capabilities you own."
+          "label": "Conditioned Muscle",
+          "detail": "Recruit the muscle you already have more efficiently."
         },
         {
           "amount": 5,
-          "label": "Refined",
-          "detail": "Use muscular more reliably when under strain."
+          "label": "Reinforced Muscle",
+          "detail": "Endure repeated loads with improved force and stability."
         },
         {
           "amount": 9,
-          "label": "Advanced",
-          "detail": "Push muscular further in demanding conditions while respecting material and control limits."
+          "label": "High-Output Muscle",
+          "detail": "Use higher peak output within skeletal and tendon limits."
         }
       ],
       "currency": "CP",
@@ -9180,18 +9180,18 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Developed",
-          "detail": "Establish a working level of skeletal within the capabilities you own."
+          "label": "Denser Bone",
+          "detail": "Improve tolerance for normal impacts and repeated strain."
         },
         {
           "amount": 5,
-          "label": "Refined",
-          "detail": "Use skeletal more reliably when under strain."
+          "label": "Reinforced Skeleton",
+          "detail": "Support heavier loads and withstand stronger impact."
         },
         {
           "amount": 9,
-          "label": "Advanced",
-          "detail": "Push skeletal further in demanding conditions while respecting material and control limits."
+          "label": "Load-Bearing Skeleton",
+          "detail": "Carry exceptional load where joints and other tissues permit."
         }
       ],
       "currency": "CP",
@@ -9222,18 +9222,18 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Developed",
-          "detail": "Establish a working level of dermal within the capabilities you own."
+          "label": "Toughened Skin",
+          "detail": "Reduce ordinary tearing and abrasion."
         },
         {
           "amount": 5,
-          "label": "Refined",
-          "detail": "Use dermal more reliably when under strain."
+          "label": "Reinforced Dermis",
+          "detail": "Resist stronger contact injuries across treated areas."
         },
         {
           "amount": 9,
-          "label": "Advanced",
-          "detail": "Push dermal further in demanding conditions while respecting material and control limits."
+          "label": "Impact-Resistant Dermis",
+          "detail": "Absorb substantially greater surface trauma while deeper tissues remain vulnerable."
         }
       ],
       "currency": "CP",
@@ -9264,18 +9264,18 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Developed",
-          "detail": "Establish a working level of cardiopulmonary within the capabilities you own."
+          "label": "Efficient Breathing",
+          "detail": "Recover your breath faster after normal exertion."
         },
         {
           "amount": 5,
-          "label": "Refined",
-          "detail": "Use cardiopulmonary more reliably when under strain."
+          "label": "Sustained Circulation",
+          "detail": "Maintain useful circulation through hard repeated efforts."
         },
         {
           "amount": 9,
-          "label": "Advanced",
-          "detail": "Push cardiopulmonary further in demanding conditions while respecting material and control limits."
+          "label": "High-Output Circulation",
+          "detail": "Support exceptional exertion for as long as oxygen and fuel are available."
         }
       ],
       "currency": "CP",
@@ -9306,18 +9306,18 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Developed",
-          "detail": "Establish a working level of metabolic within the capabilities you own."
+          "label": "Efficient Fuel Use",
+          "detail": "Make better use of normal meals during recovery."
         },
         {
           "amount": 5,
-          "label": "Refined",
-          "detail": "Use metabolic more reliably when under strain."
+          "label": "Extended Fuel Reserve",
+          "detail": "Sustain effort longer from available reserves."
         },
         {
           "amount": 9,
-          "label": "Advanced",
-          "detail": "Push metabolic further in demanding conditions while respecting material and control limits."
+          "label": "Adaptive Energy Use",
+          "detail": "Shift between available fuel sources more readily as demands change."
         }
       ],
       "currency": "CP",
@@ -9348,18 +9348,18 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Developed",
-          "detail": "Establish a working level of neuromuscular within the capabilities you own."
+          "label": "Stable Recruitment",
+          "detail": "Reduce wasted movement in familiar actions."
         },
         {
           "amount": 5,
-          "label": "Refined",
-          "detail": "Use neuromuscular more reliably when under strain."
+          "label": "Fine Recruitment",
+          "detail": "Keep fine control through heavier loads and faster transitions."
         },
         {
           "amount": 9,
-          "label": "Advanced",
-          "detail": "Push neuromuscular further in demanding conditions while respecting material and control limits."
+          "label": "High-Speed Coordination",
+          "detail": "Coordinate rapidly changing movements when your senses supply enough warning."
         }
       ],
       "currency": "CP",
@@ -9390,18 +9390,18 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Developed",
-          "detail": "Establish a working level of sensory within the capabilities you own."
+          "label": "Clearer Signals",
+          "detail": "Pick up fainter cues through a treated sense."
         },
         {
           "amount": 5,
-          "label": "Refined",
-          "detail": "Use sensory more reliably when under strain."
+          "label": "Sensitive Perception",
+          "detail": "Distinguish relevant cues in more difficult conditions."
         },
         {
           "amount": 9,
-          "label": "Advanced",
-          "detail": "Push sensory further in demanding conditions while respecting material and control limits."
+          "label": "Fine Discrimination",
+          "detail": "Separate very fine differences while the environment still limits what reaches you."
         }
       ],
       "currency": "CP",
@@ -9432,18 +9432,18 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Developed",
-          "detail": "Establish a working level of regenerative within the capabilities you own."
+          "label": "Prompt Healing",
+          "detail": "Close minor damage more efficiently."
         },
         {
           "amount": 5,
-          "label": "Refined",
-          "detail": "Use regenerative more reliably when under strain."
+          "label": "Deep Tissue Healing",
+          "detail": "Improve repair of substantial injuries with rest and treatment."
         },
         {
           "amount": 9,
-          "label": "Advanced",
-          "detail": "Push regenerative further in demanding conditions while respecting material and control limits."
+          "label": "Extensive Repair",
+          "detail": "Restore extensive viable tissue at the limits of the underlying enhancement."
         }
       ],
       "currency": "CP",
@@ -9474,18 +9474,18 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Developed",
-          "detail": "Establish a working level of resistance within the capabilities you own."
+          "label": "Improved Tolerance",
+          "detail": "Reduce the ordinary effect of supported stresses."
         },
         {
           "amount": 5,
-          "label": "Refined",
-          "detail": "Use resistance more reliably when under strain."
+          "label": "Elevated Tolerance",
+          "detail": "Remain effective longer under these same stresses."
         },
         {
           "amount": 9,
-          "label": "Advanced",
-          "detail": "Push resistance further in demanding conditions while respecting material and control limits."
+          "label": "Specialist Resistance",
+          "detail": "Withstand intense supported exposures for a limited period."
         }
       ],
       "currency": "CP",
@@ -9516,18 +9516,18 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Developed",
-          "detail": "Establish a working level of endocrine within the capabilities you own."
+          "label": "Stable Regulation",
+          "detail": "Recover more smoothly from common demand changes."
         },
         {
           "amount": 5,
-          "label": "Refined",
-          "detail": "Use endocrine more reliably when under strain."
+          "label": "Responsive Regulation",
+          "detail": "Adjust internal regulation quickly as exertion or recovery needs shift."
         },
         {
           "amount": 9,
-          "label": "Advanced",
-          "detail": "Push endocrine further in demanding conditions while respecting material and control limits."
+          "label": "Sustained Regulation",
+          "detail": "Maintain useful balance through prolonged stress while nutrition and rest still matter."
         }
       ],
       "currency": "CP",
@@ -20199,36 +20199,37 @@
         {
           "label": "C",
           "amount": 2,
-          "detail": "Establish a working level of quinque grade within the capabilities you own."
+          "detail": "Select a basic Quinque with limited output."
         },
         {
           "label": "B",
           "amount": 4,
-          "detail": "Use quinque grade more reliably when under strain."
+          "detail": "Use a stronger working core in a conventional loadout."
         },
         {
           "label": "A",
           "amount": 8,
-          "detail": "Push quinque grade further in demanding conditions while respecting material and control limits."
+          "detail": "Support higher output under demanding use."
         },
         {
           "label": "S",
           "amount": 13,
-          "detail": "Extend quinque grade to a specialized application supported by your build."
+          "detail": "Choose a high-grade core for a demanding build."
         },
         {
           "label": "S+",
           "amount": 19,
-          "detail": "Maintain exceptional quinque grade provided the remaining requirements are met."
+          "detail": "Refine the output beyond S-grade while keeping the same supported form."
         },
         {
           "label": "SS",
           "amount": 28,
-          "detail": "Use an unusual degree of quinque grade within the support your build provides."
+          "detail": "Support exceptionally high output with a matching core and chassis."
         },
         {
           "label": "SSS",
-          "amount": 42
+          "amount": 42,
+          "detail": "Use the highest catalog grade. Form, special functions, and upgrade compatibility are chosen separately."
         }
       ],
       "currency": "RP",
@@ -20255,23 +20256,23 @@
       "tiers": [
         {
           "amount": 3,
-          "label": "Baseline",
-          "detail": "Establish a working level of core upgrades within the capabilities you own."
+          "label": "Stabilized Core",
+          "detail": "Improve ordinary stability during activation."
         },
         {
           "amount": 6,
-          "label": "Refined",
-          "detail": "Use core upgrades more reliably when under strain."
+          "label": "Reinforced Core",
+          "detail": "Carry more repeated stress before performance begins to drop."
         },
         {
           "amount": 8,
-          "label": "Advanced",
-          "detail": "Push core upgrades further in demanding conditions while respecting material and control limits."
+          "label": "Tuned Core",
+          "detail": "Tune the working core for greater consistency under heavy load."
         },
         {
           "amount": 12,
-          "label": "Specialized",
-          "detail": "Extend core upgrades to a specialized application supported by your build."
+          "label": "Specialized Core",
+          "detail": "Configure the core around an eligible specialized function."
         }
       ],
       "currency": "RP",
@@ -21511,40 +21512,42 @@
         {
           "label": 100000,
           "amount": 1,
-          "detail": "Establish a working level of starting wealth within the capabilities you own."
+          "detail": "Pocket money for immediate needs."
         },
         {
           "label": 1000000,
           "amount": 3,
-          "detail": "Use starting wealth more reliably when under strain."
+          "detail": "A modest buffer for rent, travel, and purchases."
         },
         {
           "label": 10000000,
           "amount": 7,
-          "detail": "Push starting wealth further in demanding conditions while respecting material and control limits."
+          "detail": "Substantial personal savings."
         },
         {
           "label": 100000000,
           "amount": 15,
-          "detail": "Extend starting wealth to a specialized application supported by your build."
+          "detail": "A larger private reserve for housing and long-term needs."
         },
         {
           "label": 1000000000,
           "amount": 30,
-          "detail": "Maintain exceptional starting wealth provided the remaining requirements are met."
+          "detail": "A major private fortune."
         },
         {
           "label": 10000000000,
           "amount": 60,
-          "detail": "Use an unusual degree of starting wealth within the support your build provides."
+          "detail": "Capital on an enterprise scale."
         },
         {
           "label": 100000000000,
-          "amount": 120
+          "amount": 120,
+          "detail": "A large fortune with the purchasing power to support major property and projects."
         },
         {
           "label": 1000000000000,
-          "amount": 240
+          "amount": 240,
+          "detail": "An extraordinary starting fortune. Keep recurring income and organization assets separate."
         }
       ],
       "currency": "RP",
@@ -21812,28 +21815,28 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Baseline",
-          "detail": "Establish a working level of facility quality within the capabilities you own."
+          "label": "Functional Fit-Out",
+          "detail": "Furnish the site for its basic assigned role."
         },
         {
           "amount": 4,
-          "label": "Refined",
-          "detail": "Use facility quality more reliably when under strain."
+          "label": "Professional Fit-Out",
+          "detail": "Install dependable equipment for routine professional work."
         },
         {
           "amount": 7,
-          "label": "Advanced",
-          "detail": "Push facility quality further in demanding conditions while respecting material and control limits."
+          "label": "Advanced Fit-Out",
+          "detail": "Equip the facility for more demanding work and longer operation."
         },
         {
           "amount": 12,
-          "label": "Specialized",
-          "detail": "Extend facility quality to a specialized application supported by your build."
+          "label": "Specialist Fit-Out",
+          "detail": "Add specialist equipment and infrastructure for its declared purpose."
         },
         {
           "amount": 20,
-          "label": "Exceptional",
-          "detail": "Maintain exceptional facility quality provided the remaining requirements are met."
+          "label": "Exceptional Fit-Out",
+          "detail": "Use exceptional facilities when appropriate staffing and supplies are available."
         }
       ],
       "currency": "RP",
@@ -23267,18 +23270,18 @@
       "tiers": [
         {
           "amount": 2,
-          "label": "Local Standing",
-          "detail": "Exercise established title in a limited circle."
+          "label": "Local Title",
+          "detail": "A known group uses the title for you."
         },
         {
           "amount": 5,
-          "label": "Established Standing",
-          "detail": "Use established established title with people who recognize it."
+          "label": "Institutional Title",
+          "detail": "An established body recognizes the title and the standing behind it."
         },
         {
           "amount": 10,
-          "label": "Lasting Standing",
-          "detail": "Carry established title across a wider audience when the setting supports it."
+          "label": "Widely Recognized Title",
+          "detail": "The title carries weight across the selected audience and can be checked against your history."
         }
       ],
       "currency": "RP",
@@ -23367,18 +23370,18 @@
       "tiers": [
         {
           "amount": 4,
-          "label": "Local Standing",
-          "detail": "Exercise territorial influence in a limited circle."
+          "label": "Neighborhood Influence",
+          "detail": "People listen to you in a limited neighborhood."
         },
         {
           "amount": 10,
-          "label": "Established Standing",
-          "detail": "Use established territorial influence with people who recognize it."
+          "label": "Ward Influence",
+          "detail": "Maintain reliable influence across a larger local territory."
         },
         {
           "amount": 20,
-          "label": "Lasting Standing",
-          "detail": "Carry territorial influence across a wider audience when the setting supports it."
+          "label": "Multi-District Influence",
+          "detail": "Exercise significant influence across several areas when local relationships support it."
         }
       ],
       "currency": "RP",
