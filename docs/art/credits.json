@@ -1,0 +1,532 @@
+[
+  {
+    "file": "hero.webp",
+    "ids": [
+      "hero"
+    ],
+    "title": "Tokyo Ghoul:re [CALL to EXIST] — library key art",
+    "creator": "Bandai Namco Entertainment / Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee",
+    "url": "https://store.steampowered.com/app/756530/",
+    "assetUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/756530/library_hero.jpg",
+    "permission": "Official game promotional artwork. Reuse permission unverified.",
+    "alt": "Kaneki and Haise reflected across the illuminated Tokyo skyline",
+    "position": "50% 48%"
+  },
+  {
+    "file": "human.webp",
+    "ids": [
+      "human",
+      "03.half-human",
+      "01.kishou-arima"
+    ],
+    "title": "Tokyo Ghoul:re — episode 2 promotional still 3",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story02.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/002/p_003.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Silver-haired CCG investigator Kishou Arima in a white coat",
+    "position": "50% 40%"
+  },
+  {
+    "file": "ghoul.webp",
+    "ids": [
+      "ghoul"
+    ],
+    "title": "Tokyo Ghoul:re — episode 2 promotional still 1",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story02.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/002/p_001.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "White-haired Kaneki looks up with a single glowing red eye",
+    "position": "50% 40%"
+  },
+  {
+    "file": "ordinary-human.webp",
+    "ids": [
+      "03.ordinary-human"
+    ],
+    "title": "Tokyo Ghoul:re — episode 1 promotional still 3",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story01.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/001/p_003.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "A dark-haired investigator in a white CCG coat",
+    "position": "50% 40%"
+  },
+  {
+    "file": "quinx.webp",
+    "ids": [
+      "03.quinx",
+      "01.kuki-urie"
+    ],
+    "title": "Tokyo Ghoul:re — episode 5 promotional still 2",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story05.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/005/p_002.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Kuki Urie wearing his CCG investigator uniform",
+    "position": "50% 40%"
+  },
+  {
+    "file": "natural-ghoul.webp",
+    "ids": [
+      "03.natural-ghoul",
+      "01.touka-kirishima",
+      "01.kirishima"
+    ],
+    "title": "Tokyo Ghoul:re — episode 17 promotional still 6",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story17.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/017/p_006.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Touka Kirishima against a sunlit green backdrop",
+    "position": "50% 40%"
+  },
+  {
+    "file": "one-eye.webp",
+    "ids": [
+      "03.artificial-one-eyed-ghoul"
+    ],
+    "title": "Tokyo Ghoul:re — episode 12 promotional still 1",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story12.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/012/p_001.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Kaneki turns his face to the light, one kakugan glowing red",
+    "position": "50% 40%"
+  },
+  {
+    "file": "natural-one-eye.webp",
+    "ids": [
+      "03.natural-one-eyed-ghoul",
+      "01.eto-yoshimura"
+    ],
+    "title": "Tokyo Ghoul:re — episode 10 promotional still 1",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story10.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/010/p_001.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "The bandaged One-Eyed Owl in a dark red hood",
+    "position": "50% 40%"
+  },
+  {
+    "file": "oggai.webp",
+    "ids": [
+      "03.oggai"
+    ],
+    "title": "Tokyo Ghoul:re — episode 16 promotional still 5",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story16.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/016/p_005.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Young white-haired fighter with a red kakugan",
+    "position": "50% 40%"
+  },
+  {
+    "file": "nightmare.webp",
+    "ids": [
+      "00.nightmare"
+    ],
+    "title": "Tokyo Ghoul:re — episode 5 promotional still 1",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story05.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/005/p_001.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "A white-haired ghoul stares out from behind bloodied fingers",
+    "position": "50% 40%"
+  },
+  {
+    "file": "hard.webp",
+    "ids": [
+      "00.hard"
+    ],
+    "title": "Tokyo Ghoul:re — episode 23 promotional still 3",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story23.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/023/p_003.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "A ghoul grimaces as enemies close in",
+    "position": "50% 40%"
+  },
+  {
+    "file": "normal.webp",
+    "ids": [
+      "00.normal"
+    ],
+    "title": "Tokyo Ghoul:re — episode 19 promotional still 1",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story19.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/019/p_001.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "A solitary figure beneath the evening sky",
+    "position": "50% 40%"
+  },
+  {
+    "file": "easy.webp",
+    "ids": [
+      "00.easy"
+    ],
+    "title": "Tokyo Ghoul:re — episode 10 promotional still 3",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story10.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/010/p_003.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Two men outdoors on a bright afternoon",
+    "position": "50% 40%"
+  },
+  {
+    "file": "very-easy.webp",
+    "ids": [
+      "00.very-easy"
+    ],
+    "title": "Tokyo Ghoul:re — episode 8 promotional still 5",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story08.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/008/p_005.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "A smiling blue-haired girl",
+    "position": "50% 40%"
+  },
+  {
+    "file": "power-fantasy.webp",
+    "ids": [
+      "00.power-fantasy"
+    ],
+    "title": "Tokyo Ghoul:re — episode 24 promotional still 4",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story24.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/024/p_004.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "A crimson kagune spreads into a luminous crystalline shape",
+    "position": "50% 40%"
+  },
+  {
+    "file": "creative.webp",
+    "ids": [
+      "00.creative",
+      "00.ignore-requirements"
+    ],
+    "title": "Tokyo Ghoul:re — episode 22 promotional still 4",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story22.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/022/p_004.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Two figures face a brilliant pillar of light",
+    "position": "50% 40%"
+  },
+  {
+    "file": "reincarnation.webp",
+    "ids": [
+      "01.reincarnation"
+    ],
+    "title": "Tokyo Ghoul:re — episode 6 promotional still 6",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story06.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/006/p_006.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Two versions of Kaneki meet in white light",
+    "position": "50% 40%"
+  },
+  {
+    "file": "drop-in.webp",
+    "ids": [
+      "01.drop-in"
+    ],
+    "title": "Tokyo Ghoul:re — episode 12 promotional still 3",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story12.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/012/p_003.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "A startled young man stands in a night-blue street",
+    "position": "50% 40%"
+  },
+  {
+    "file": "insert.webp",
+    "ids": [
+      "01.character-insert"
+    ],
+    "title": "Tokyo Ghoul:re — episode 14 promotional still 1",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story14.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/014/p_001.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "A black-haired figure in profile, their face half-hidden by shadow",
+    "position": "50% 40%"
+  },
+  {
+    "file": "family.webp",
+    "ids": [
+      "01.ordinary-family"
+    ],
+    "title": "Tokyo Ghoul:re — episode 7 promotional still 5",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story07.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/007/p_005.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Friends gather together around a shared meal",
+    "position": "50% 40%"
+  },
+  {
+    "file": "out-of-context.webp",
+    "ids": [
+      "04.out-of-context-powers"
+    ],
+    "title": "Tokyo Ghoul:re — episode 22 promotional still 2",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story22.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/022/p_002.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Rize in a white, otherworldly landscape",
+    "position": "50% 40%"
+  },
+  {
+    "file": "perfect-health.webp",
+    "ids": [
+      "04.perfect-health"
+    ],
+    "title": "Tokyo Ghoul:re — episode 9 promotional still 2",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story09.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/009/p_002.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Haise clear-eyed in daylight",
+    "position": "50% 40%"
+  },
+  {
+    "file": "eternal-youth.webp",
+    "ids": [
+      "04.eternal-youth",
+      "01.juuzou-suzuya"
+    ],
+    "title": "Tokyo Ghoul:re — episode 3 promotional still 3",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story03.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/003/p_003.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Juuzou Suzuya salutes against a white backdrop",
+    "position": "50% 40%"
+  },
+  {
+    "file": "natural-body.webp",
+    "ids": [
+      "04.natural-body"
+    ],
+    "title": "Tokyo Ghoul:re — episode 14 promotional still 5",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story14.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/014/p_005.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Kaneki stands alone, his body still and composed",
+    "position": "50% 40%"
+  },
+  {
+    "file": "regeneration.webp",
+    "ids": [
+      "04.absolute-regeneration"
+    ],
+    "title": "Tokyo Ghoul:re — episode 6 promotional still 4",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story06.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/006/p_004.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "A wounded white-haired ghoul stares through a red kakugan",
+    "position": "50% 40%"
+  },
+  {
+    "file": "appearance.webp",
+    "ids": [
+      "04.one-time-appearance-transformation",
+      "01.appearance"
+    ],
+    "title": "Tokyo Ghoul:re — episode 14 promotional still 3",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story14.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/014/p_003.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "Touka Kirishima glances over her shoulder",
+    "position": "50% 40%"
+  },
+  {
+    "file": "ukaku.webp",
+    "ids": [
+      "07.ukaku"
+    ],
+    "title": "Tokyo Ghoul:re — episode 1 promotional still 6",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story01.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/001/p_006.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "A luminous red kagune unfurls in the dark",
+    "position": "50% 40%"
+  },
+  {
+    "file": "koukaku.webp",
+    "ids": [
+      "07.koukaku"
+    ],
+    "title": "Tokyo Ghoul:re — episode 14 promotional still 4",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story14.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/014/p_004.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "A heavy segmented weapon seen from below",
+    "position": "50% 40%"
+  },
+  {
+    "file": "rinkaku.webp",
+    "ids": [
+      "07.rinkaku"
+    ],
+    "title": "Tokyo Ghoul:re — episode 16 promotional still 3",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story16.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/016/p_003.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "A ghoul extends a pair of magenta kagune appendages",
+    "position": "50% 40%"
+  },
+  {
+    "file": "bikaku.webp",
+    "ids": [
+      "07.bikaku"
+    ],
+    "title": "Tokyo Ghoul:re — episode 8 promotional still 1",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul:re Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story08.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/008/p_001.jpg",
+    "permission": "Official promotional still. Reuse permission unverified.",
+    "alt": "A tail-like kagune arcs across a dark chamber",
+    "position": "50% 40%"
+  },
+  {
+    "file": "hero-manga.webp",
+    "ids": [
+      "hero-manga"
+    ],
+    "title": "Tokyo Ghoul — illustrated wallpaper 1",
+    "creator": "Sui Ishida / Shueisha, Weekly Young Jump",
+    "url": "https://youngjump.jp/tokyoghoul/tg/wallpaper/",
+    "assetUrl": "https://youngjump.jp/tokyoghoul/tg/wallpaper/pc/wp1_1920x1080.jpg",
+    "permission": "Official wallpaper offered for personal use. Website publication rights unverified.",
+    "alt": "White-haired Kaneki raises an arm against a vermilion ground in a painted portrait",
+    "position": "50% 45%"
+  },
+  {
+    "file": "ukaku-manga.webp",
+    "ids": [
+      "ukaku-manga"
+    ],
+    "title": "Tokyo Ghoul — illustrated wallpaper 4",
+    "creator": "Sui Ishida / Shueisha, Weekly Young Jump",
+    "url": "https://youngjump.jp/tokyoghoul/tg/wallpaper/",
+    "assetUrl": "https://youngjump.jp/tokyoghoul/tg/wallpaper/pc/wp4_1920x1080.jpg",
+    "permission": "Official wallpaper offered for personal use. Website publication rights unverified.",
+    "alt": "Touka kneels as an ink-black wing threaded with crimson extends from her back",
+    "position": "50% 45%"
+  },
+  {
+    "file": "vampire.webp",
+    "ids": [
+      "03.vampire"
+    ],
+    "alt": "A red-haired figure bends over a seated man in a dark embrace",
+    "title": "Vampire (1895)",
+    "creator": "Edvard Munch",
+    "url": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Vampire_%281895%29_-_Google_Art_Project.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Edvard_Munch_-_Vampire_%281895%29_-_Google_Art_Project.jpg/960px-Edvard_Munch_-_Vampire_%281895%29_-_Google_Art_Project.jpg",
+    "permission": "Historical image from Wikimedia Commons. See the individual file record for its rights statement.",
+    "position": "50% 35%"
+  },
+  {
+    "file": "supernatural.webp",
+    "ids": [
+      "supernatural",
+      "04.supernatural-species"
+    ],
+    "alt": "A winged dragon figure rises above a woman illuminated by the sun",
+    "title": "The Great Red Dragon and the Woman Clothed with the Sun",
+    "creator": "William Blake",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Great_Red_Dragon_and_the_Woman_Clothed_with_the_Sun.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/The_Great_Red_Dragon_and_the_Woman_Clothed_with_the_Sun.jpg/960px-The_Great_Red_Dragon_and_the_Woman_Clothed_with_the_Sun.jpg",
+    "permission": "Historical image from Wikimedia Commons. See the individual file record for its rights statement.",
+    "position": "50% 35%"
+  },
+  {
+    "file": "lesser-vampire.webp",
+    "ids": [
+      "03.lesser-vampire"
+    ],
+    "alt": "Count Orlok stands rigidly in a dark doorway",
+    "title": "Nosferatu (1922)",
+    "creator": "F. W. Murnau / Prana Film",
+    "url": "https://commons.wikimedia.org/wiki/File:Max_Schreck_as_Count_Orlok_in_Nosferatu_%E2%80%93_Eine_Symphonie_des_Grauens_%281922%29.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Max_Schreck_as_Count_Orlok_in_Nosferatu_%E2%80%93_Eine_Symphonie_des_Grauens_%281922%29.jpg/960px-Max_Schreck_as_Count_Orlok_in_Nosferatu_%E2%80%93_Eine_Symphonie_des_Grauens_%281922%29.jpg",
+    "permission": "Historical image from Wikimedia Commons. See the individual file record for its rights statement.",
+    "position": "50% 35%"
+  },
+  {
+    "file": "greater-vampire.webp",
+    "ids": [
+      "03.greater-vampire"
+    ],
+    "alt": "A dark-haired woman looms over a pale sleeping figure",
+    "title": "The Vampire (1897)",
+    "creator": "Philip Burne-Jones",
+    "url": "https://commons.wikimedia.org/wiki/File:Philip_Burne-Jones_-_The_Vampire.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Philip_Burne-Jones_-_The_Vampire.jpg/960px-Philip_Burne-Jones_-_The_Vampire.jpg",
+    "permission": "Historical image from Wikimedia Commons. See the individual file record for its rights statement.",
+    "position": "50% 35%"
+  },
+  {
+    "file": "werewolf.webp",
+    "ids": [
+      "03.werewolf"
+    ],
+    "alt": "Engraving of Lycaon taking on a wolf's form as the city burns",
+    "title": "Lycaon Transformed into a Wolf",
+    "creator": "After Hendrik Goltzius / Los Angeles County Museum of Art",
+    "url": "https://commons.wikimedia.org/wiki/File:Lycaon_Transformed_into_a_Wolf_LACMA_M.71.76.9.jpg",
+    "assetUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Lycaon_Transformed_into_a_Wolf_LACMA_M.71.76.9.jpg/250px-Lycaon_Transformed_into_a_Wolf_LACMA_M.71.76.9.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "permission": "Historical image from Wikimedia Commons. See the individual file record for its rights statement.",
+    "position": "50% 35%"
+  },
+  {
+    "file": "xian.webp",
+    "ids": [
+      "03.xian-immortal-human"
+    ],
+    "alt": "A Daoist immortal treads a turbulent sea in a Ming dynasty hanging scroll",
+    "title": "The Daoist Immortal Han Xiangzi",
+    "creator": "Liu Jun / The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/712098",
+    "assetUrl": "https://images.metmuseum.org/CRDImages/as/web-large/LC-2016_238-BT-2017.jpg",
+    "permission": "Public domain, The Met Open Access (CC0).",
+    "position": "50% 69%"
+  },
+  {
+    "file": "blacklight.webp",
+    "ids": [
+      "10.blacklight"
+    ],
+    "alt": "Organic tendrils burst radially across a city street",
+    "title": "Prototype — publisher screenshot 5",
+    "creator": "Radical Entertainment / Activision",
+    "url": "https://store.steampowered.com/app/10150/Prototype/",
+    "assetUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/10150/0000008857.1920x1080.jpg?t=1655760765",
+    "permission": "Official game promotional screenshot. Reuse permission unverified.",
+    "position": "50% 45%"
+  },
+  {
+    "file": "claws.webp",
+    "ids": [
+      "10.claws"
+    ],
+    "alt": "Alex Mercer descends over a city street with elongated blade-like claws",
+    "title": "Prototype — publisher screenshot 2",
+    "creator": "Radical Entertainment / Activision",
+    "url": "https://store.steampowered.com/app/10150/Prototype/",
+    "assetUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/10150/0000008854.1920x1080.jpg?t=1655760765",
+    "permission": "Official game promotional screenshot. Reuse permission unverified.",
+    "position": "50% 45%"
+  }
+]
