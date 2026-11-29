@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowDown,
@@ -9,7 +9,6 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
-  Download,
   Eye,
   EyeOff,
   FolderOpen,
@@ -60,12 +59,12 @@ import {
   hasEditor,
   fieldText,
   needsPrice,
-  realmLabel,
   ruleName,
   useDepth,
 } from "./edition";
 import type { Build, Pic, Row } from "./domain";
 import { abilityChapterHelp, abilityHelp } from "./ability-help";
+import { BuildSheet } from "./build-sheet";
 import "@fontsource/barlow-condensed/latin-600.css";
 import "@fontsource/dm-sans/latin-400.css";
 import "@fontsource/dm-sans/latin-600.css";
@@ -130,12 +129,15 @@ function Modal({
   title,
   onClose,
   children,
+  className,
 }: {
   title: string;
   onClose: () => void;
   children: React.ReactNode;
+  className?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   useEffect(() => {
     const d = ref.current!;
     d.showModal();
@@ -149,6 +151,8 @@ function Modal({
   return (
     <dialog
       ref={ref}
+      className={className}
+      aria-labelledby={titleId}
       onCancel={onClose}
       onClick={(e) => {
         if (e.target === ref.current) onClose();
@@ -156,7 +160,7 @@ function Modal({
     >
       <article className="dialoginner">
         <header>
-          <h2>{title}</h2>
+          <h2 id={titleId}>{title}</h2>
           <button
             autoFocus
             className="iconbtn"
@@ -712,58 +716,6 @@ function App({ credits }: { credits: Pic[] }) {
       needsPrice(rows[id]) ||
       (rows[id].section === "16" && rows[id].requiresDefinition),
   );
-  function sheetText() {
-    const ledgerLines = build.selections.map((p) => {
-      const r = rows[p.id],
-        amount = state.prices
-          .filter(
-            (line: any) =>
-              line.id === p.id && (line.target ?? "") === (p.target ?? ""),
-          )
-          .reduce((sum: number, line: any) => sum + line.amount, 0);
-      const sticker = r.tiers?.[p.rank - 1].amount ?? r.price ?? 0;
-      const cost =
-        sticker < 0
-          ? "eligible award up to " + Math.abs(sticker) + " " + r.currency
-          : amount + " " + (r.currency ?? "");
-      return [
-        r.name,
-        p.target ? targetLabel(p.target) : "",
-        r.tiers ? tierLabel(r, p.rank) : "",
-        p.quantity ? "×" + p.quantity : "",
-        cost,
-      ]
-        .filter(Boolean)
-        .join(" · ");
-    });
-    return [
-      build.name,
-      ...sheetGaps,
-      rows["00." + build.difficulty].name,
-      "Remaining " +
-        points(state.balance.CP) +
-        " CP / " +
-        points(state.balance.RP) +
-        " RP",
-      "Drawback awards applied · " +
-        state.rewards.CP.eligible +
-        " CP / " +
-        state.rewards.RP.eligible +
-        " RP",
-      ...ledgerLines,
-      ...Object.keys(build.configurations).map(
-        (id) => rows[id].name + " · " + fieldText(build, id),
-      ),
-      selectedKagune.length
-        ? "Kagune types · " +
-          selectedKagune.map((id) => rows[id].name).join(", ")
-        : "",
-      build.kagune ? build.notes : "",
-      ...pendingPrice.map((id) => "Unpriced · " + rows[id].name),
-    ]
-      .filter(Boolean)
-      .join("\n");
-  }
   const library = slots();
   return (
     <>
@@ -1333,137 +1285,31 @@ function App({ credits }: { credits: Pic[] }) {
         </Modal>
       )}
       {panel === "sheet" && (
-        <Modal title="Build sheet" onClose={() => setPanel("")}>
-          <label>
-            Build name
-            <input
-              maxLength={90}
-              value={build.name}
-              onChange={(e) => setBuild({ ...build, name: e.target.value })}
-            />
-          </label>
-          <div className="sheetbudget">
-            <b>{points(state.balance.CP)} CP</b>
-            <b>{points(state.balance.RP)} RP</b>
-            <span>{rows["00." + build.difficulty].name}</span>
-          </div>
-          <div className="ledger-summary">
-            <span>
-              Spent{" "}
-              <b>
-                {state.spending.CP} CP / {state.spending.RP} RP
-              </b>
-            </span>
-            <span>
-              Drawback awards applied{" "}
-              <b>
-                {state.rewards.CP.eligible} CP / {state.rewards.RP.eligible} RP
-              </b>
-            </span>
-            {build.trades.length > 0 && (
-              <span>
-                Exchange{" "}
-                <b>
-                  {state.exchange.CP} CP / {state.exchange.RP} RP
-                </b>
-              </span>
-            )}
-          </div>
-          {Object.entries(build.configurations).map(([id]) => (
-            <div className="sheetrow" key={id}>
-              <span>
-                {rows[id].name}
-                <small>
-                  {fieldText(build, id) !== rows[id].name
-                    ? fieldText(build, id)
-                    : realmLabel(rows[id])}
-                </small>
-              </span>
-            </div>
-          ))}
-          {build.selections.map((p) => (
-            <div className="sheetrow" key={identity(p)}>
-              <span>
-                {rows[p.id].name}
-                {p.target ? " · " + targetLabel(p.target) : ""}
-                {p.quantity ? " ×" + p.quantity : ""}
-                {rows[p.id].tiers ? " · " + tierLabel(rows[p.id], p.rank) : ""}
-              </span>
-              <b>
-                {(rows[p.id].tiers?.[p.rank - 1].amount ??
-                  rows[p.id].price ??
-                  0) < 0
-                  ? "Award ≤ " +
-                    Math.abs(
-                      rows[p.id].tiers?.[p.rank - 1].amount ??
-                        rows[p.id].price ??
-                        0,
-                    )
-                  : (state.prices.find(
-                      (a: any) =>
-                        a.id === p.id && (a.target ?? "") === (p.target ?? ""),
-                    )?.amount ?? 0)}{" "}
-                {rows[p.id].currency}
-              </b>
-            </div>
-          ))}
-          {!build.selections.length && <p>Your selections will appear here.</p>}
-          {selectedKagune.length > 0 && (
-            <p>
-              Kagune types ·{" "}
-              {selectedKagune.map((id) => rows[id].name).join(", ")}
-            </p>
-          )}
-          {build.notes && selectedKagune.length > 0 && <p>{build.notes}</p>}
-          {sheetGaps.length > 0 && (
-            <p className="alert">{sheetGaps.join(" ")}</p>
-          )}
-          {pendingPrice.length > 0 && (
-            <p className="alert">
-              Pricing pending for{" "}
-              {pendingPrice.map((id) => rows[id].name).join(", ")}. Your draft
-              keeps these choices separately from your point balance.
-            </p>
-          )}
-          {!state.valid && (
-            <p className="alert">
-              Draft needs attention.{" "}
-              {state.issues
-                .map((i: any) =>
-                  i.currency
-                    ? i.amount + " " + i.currency + " short"
-                    : i.reason,
-                )
-                .join(" · ")}
-            </p>
-          )}
-          <div className="actions">
-            <button className="subtle" onClick={() => setPanel("library")}>
-              <FolderOpen size={16} /> Build library
-            </button>
-            <button
-              className="subtle"
-              onClick={() =>
-                download(
-                  "tokyo-ghoul-build.json",
-                  JSON.stringify(build, null, 2),
-                  "application/json",
-                )
-              }
-            >
-              <Download size={16} /> Export draft
-            </button>
-            <button
-              className="primary"
-              onClick={() =>
-                download("tokyo-ghoul-sheet.txt", sheetText(), "text/plain")
-              }
-            >
-              {state.valid && !sheetGaps.length && !pendingPrice.length
-                ? "Export sheet"
-                : "Export draft sheet"}
-            </button>
-          </div>
+        <Modal
+          title="Build sheet"
+          className="build-sheet-dialog"
+          onClose={() => setPanel("")}
+        >
+          <BuildSheet
+            build={build}
+            ledger={state}
+            pics={pics}
+            gaps={sheetGaps}
+            pending={pendingPrice}
+            onRename={(name) => setBuild({ ...build, name })}
+            onLibrary={() => setPanel("library")}
+            onDraft={() =>
+              download(
+                "tokyo-ghoul-build.json",
+                JSON.stringify(build, null, 2),
+                "application/json",
+              )
+            }
+            onExport={(content) =>
+              download("tokyo-ghoul-sheet.txt", content, "text/plain")
+            }
+            onChoice={jumpFeature}
+          />
         </Modal>
       )}
       {panel === "library" && (
