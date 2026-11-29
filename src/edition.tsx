@@ -335,6 +335,53 @@ export function Editor({
   const first = existing[0],
     initial = fieldText(b, r.id);
   const before = evaluate(b);
+  const free = b.ignoreRequirements && b.difficulty === "creative";
+  const faction = r.targetKind === "faction";
+  const rankRow = rows["14.faction-rank"];
+  const factions = Object.values(rows).filter(
+    (row) =>
+      row.targetKind === "faction" &&
+      row !== rankRow &&
+      (free || before.satisfies({ fact: "valid-faction-for-target" }, row.id)),
+  );
+  const firstFaction =
+    r === rankRow ? (first?.target ?? factions[0]?.id ?? "") : r.id;
+  const factionRank = (id: string) =>
+    b.selections.find(
+      (p) =>
+        p.id === rankRow.id &&
+        normalizeTarget(rankRow.id, p.target ?? "") === id,
+    )?.rank ?? 1;
+  const character = r.targetKind === "character";
+  const canon = Object.values(rows).filter(
+    (row) =>
+      row.section === "01" &&
+      row.kind === "reference" &&
+      (free ||
+        before.satisfies(
+          { fact: "timeline-eligible-relationship-target" },
+          row.id,
+        )),
+  );
+  const originals = new Map<string, string>();
+  for (const p of b.selections)
+    if (
+      p.target?.startsWith("custom:") &&
+      rows[p.id]?.targetKind === "character"
+    )
+      originals.set(targetLabel(p.target), "");
+  for (const person of b.originalCharacters ?? [])
+    originals.set(person.name, person.profile);
+  const companion = b.configurations["14.custom-companion"];
+  if (companion && before.owned.includes("14.custom-companion")) {
+    let name = companion;
+    try {
+      name = JSON.parse(companion).Name ?? "";
+    } catch {}
+    if (name && !originals.has(name)) originals.set(name, "");
+  }
+  const [creating, setCreating] = useState(false),
+    [profile, setProfile] = useState("");
   const perkScale = usesPerkScale(r);
   const bundle = r.tiers ? coveringPackage(r, before.owned) : undefined;
   const includedRank = bundle?.rank ?? 0;
@@ -374,12 +421,16 @@ export function Editor({
   const [values, setValues] = useState<Record<string, string>>(readInputs),
     [portrait, setPortrait] = useState(b.portraits[r.id] ?? canvasDefaults),
     [rank, setRank] = useState(
-      Math.max(first?.rank ?? (perkScale ? 0 : 1), includedRank),
+      faction
+        ? factionRank(firstFaction)
+        : Math.max(first?.rank ?? (perkScale ? 0 : 1), includedRank),
     ),
     [target, setTarget] = useState(
-      r.targetKind === "character"
-        ? ""
-        : (first?.target ?? facilitySites[0] ?? defaultTarget(r, b)),
+      faction
+        ? firstFaction
+        : r.targetKind === "character"
+          ? ""
+          : (first?.target ?? facilitySites[0] ?? defaultTarget(r, b)),
     ),
     [quantity, setQuantity] = useState(first?.quantity ?? 1),
     [detail, setDetail] = useState<Record<string, string | number>>(
@@ -392,8 +443,17 @@ export function Editor({
   const budgetField = "Companion budget";
   const budgetConfirmation = "Matured, Fledging, or Nascent";
   const confirmedBudget = values[budgetField] === budgetConfirmation;
-  const normalizedTarget = normalizeTarget(r.id, target);
+  const normalizedTarget = normalizeTarget(
+    r.id,
+    creating ? "custom:" + target : target,
+  );
   const validTarget = !r.targetKind || normalizedTarget.length > 0;
+  const existingOriginal =
+    creating &&
+    [...originals.keys()].some(
+      (name) =>
+        name.toLowerCase() === targetLabel(normalizedTarget).toLowerCase(),
+    );
   const extra: Partial<Purchase> = {
     ...(r.targetKind ? { target: normalizedTarget } : {}),
     ...(r.formula ? { quantity, details: detail } : {}),
@@ -415,6 +475,32 @@ export function Editor({
       ? { ...b, selections: b.selections.filter((p) => p.id !== r.id) }
       : toggle(b, r, rank, extra, false)
     : b;
+  if (
+    faction &&
+    rows[normalizedTarget]?.targetKind === "faction" &&
+    normalizedTarget !== rankRow.id
+  ) {
+    candidate = toggle(b, rankRow, rank, { target: normalizedTarget }, false);
+    candidate = toggle(
+      candidate,
+      rows[normalizedTarget],
+      1,
+      { target: normalizedTarget },
+      false,
+    );
+  }
+  if (character && creating && normalizedTarget) {
+    const name = targetLabel(normalizedTarget);
+    candidate = {
+      ...candidate,
+      originalCharacters: [
+        ...(b.originalCharacters ?? []).filter(
+          (p) => p.name.toLowerCase() !== name.toLowerCase(),
+        ),
+        { name, profile: profile.trim() },
+      ],
+    };
+  }
   const entries = Object.entries(values).filter(([, v]) => v.trim());
   const description =
     r.id === "07.evolution-route"
@@ -463,13 +549,16 @@ export function Editor({
     (!needsText || entries.length > 0) &&
     (!r.companionCyoa || confirmedBudget) &&
     validTarget &&
+    !existingOriginal &&
+    (!faction || factions.some((row) => row.id === normalizedTarget)) &&
     !issue &&
     !short.length &&
     Number.isSafeInteger(quantity) &&
     quantity > 0;
   function loadTarget(p: Purchase) {
+    setCreating(false);
     setTarget(p.target ?? "");
-    setRank(p.rank);
+    setRank(faction ? factionRank(p.target ?? "") : p.rank);
     setQuantity(p.quantity ?? 1);
     if (p.details) setDetail(p.details);
   }
@@ -565,14 +654,6 @@ export function Editor({
           natural limit. Transcendent goes beyond it.
         </p>
       )}
-      {r.targetKind === "character" && (
-        <p>
-          {existing.length
-            ? existing.length +
-              " saved · Choose a person above to edit their bond, or enter a different name."
-            : "Choose a character available in your timeline, or enter an original name."}
-        </p>
-      )}
       {r.id === "16.global-power-scaling" && (
         <p>
           Enter the group and what counts as 1×. For example, choose 2× to
@@ -587,59 +668,162 @@ export function Editor({
               {targetLabel(p.target ?? "")}
             </button>
           ))}
-          <button onClick={() => setTarget("")}>+ Add another</button>
+          {!faction && (
+            <button
+              onClick={() => {
+                setTarget("");
+                setCreating(false);
+              }}
+            >
+              + Add another
+            </button>
+          )}
         </div>
       )}
-      {r.targetKind && (
+      {character && (
+        <>
+          <p>
+            Choose someone your character can know at the start. A bond can
+            predate that person's first appearance in the story.
+          </p>
+          <label>
+            Choose character
+            <select
+              aria-label="Choose character"
+              value={creating ? "new" : target}
+              onChange={(e) => {
+                setCreating(false);
+                setTarget(e.target.value);
+              }}
+            >
+              <option value="">Choose a person</option>
+              {creating && <option value="new">New original character</option>}
+              <optgroup label="Canon characters in this era">
+                {canon.map((row) => (
+                  <option key={row.id} value={row.id}>
+                    {row.name}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Original characters">
+                {[...originals.keys()].map((name) => (
+                  <option key={name} value={"custom:" + name}>
+                    {name}
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+          </label>
+          <button
+            className="subtle"
+            onClick={() => {
+              setTarget("");
+              setProfile("");
+              setCreating(true);
+            }}
+          >
+            Create original character
+          </button>
+          {creating && (
+            <>
+              <label>
+                Original character name
+                <input
+                  maxLength={93}
+                  value={target}
+                  onChange={(e) => setTarget(e.target.value)}
+                />
+              </label>
+              <label>
+                Character background (optional)
+                <input
+                  maxLength={500}
+                  value={profile}
+                  onChange={(e) => setProfile(e.target.value)}
+                />
+              </label>
+            </>
+          )}
+          {existingOriginal && (
+            <p className="alert">
+              This person already exists. Select them under Original characters.
+            </p>
+          )}
+          {!creating &&
+            pics[target] &&
+            canon.some((row) => row.id === target) && (
+              <img
+                className="connection-portrait"
+                src={media(pics[target].file)}
+                alt={pics[target].alt}
+              />
+            )}
+          {!creating && originals.get(targetLabel(target)) && (
+            <p>{originals.get(targetLabel(target))}</p>
+          )}
+        </>
+      )}
+      {faction &&
+        (r === rankRow ? (
+          <label>
+            Faction
+            <select
+              aria-label="Faction"
+              value={target}
+              onChange={(e) => {
+                setTarget(e.target.value);
+                setRank(factionRank(e.target.value));
+              }}
+            >
+              {!factions.length && (
+                <option value="">No ranked factions in this era</option>
+              )}
+              {factions.map((row) => (
+                <option key={row.id} value={row.id}>
+                  {row.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : (
+          <p>
+            {factions.some((row) => row.id === r.id)
+              ? "Choose your rank in " +
+                r.name +
+                ". The rank pays for your membership."
+              : r.name + " is unavailable at this starting point."}
+          </p>
+        ))}
+      {r.targetKind && !character && !faction && (
         <label>
-          {r.targetKind === "character"
-            ? "Character name"
-            : r.targetKind.replaceAll("-", " ") + " target"}
+          {r.targetKind.replaceAll("-", " ")} target
           <input
             aria-label="Target"
             value={targetLabel(target)}
-            placeholder={
-              r.targetKind === "character"
-                ? "Choose a canon character or type an original name"
-                : undefined
-            }
             maxLength={100}
             onChange={(e) => setTarget(e.target.value)}
             list="target-hints"
           />
           <datalist id="target-hints">
-            {(r.targetKind === "character"
-              ? Object.values(rows)
-                  .filter(
-                    (x) =>
-                      x.section === "01" &&
-                      x.kind === "reference" &&
-                      before.satisfies(x.requires, x.id),
-                  )
-                  .map((x) => x.name)
-              : r.targetKind === "faction"
-                ? Object.values(rows)
-                    .filter((x) => x.groupId === "14.group-affiliations")
-                    .map((x) => x.id)
-                : r.targetKind === "eye"
-                  ? ["left", "right"]
-                  : r.id === "13.facility-modules"
-                    ? facilitySites
-                    : r.targetKind === "weakness"
-                      ? [
-                          "sunlight",
-                          "silver",
-                          "lunar compulsion",
-                          "RC suppressants",
-                        ]
-                      : []
+            {(r.targetKind === "eye"
+              ? ["left", "right"]
+              : r.id === "13.facility-modules"
+                ? facilitySites
+                : r.targetKind === "weakness"
+                  ? [
+                      "sunlight",
+                      "silver",
+                      "lunar compulsion",
+                      "RC suppressants",
+                    ]
+                  : []
             ).map((x) => (
               <option key={x} value={x} />
             ))}
           </datalist>
         </label>
       )}
-      {r.tiers &&
+      {(faction || r.tiers) &&
         choices(
           "Choose a tier",
           [
@@ -655,11 +839,11 @@ export function Editor({
                   },
                 ]
               : []),
-            ...r.tiers.map((t, i) => ({
+            ...(faction ? rankRow.tiers! : r.tiers!).map((t, i) => ({
               detail: t.detail,
               id: String(i + 1),
               name:
-                tierLabel(r, i + 1) +
+                tierLabel(faction ? rankRow : r, i + 1) +
                 " · " +
                 (includedRank >= i + 1
                   ? "Included in " + bundle?.name
@@ -670,7 +854,7 @@ export function Editor({
                     " " +
                     r.currency +
                     (t.amount < 0 ? " grant" : "")),
-              pic: pics[r.id + "@" + (i + 1)],
+              pic: pics[(faction ? rankRow.id : r.id) + "@" + (i + 1)],
               disabled: includedRank > i + 1,
             })),
           ],
@@ -831,19 +1015,21 @@ export function Editor({
           </label>
         </details>
       )}
-      {issue && validTarget && (
-        <p className="alert">
-          {issue.reason === "exclusive-selection"
-            ? "This target conflicts with another selected choice."
-            : issue.rule
-              ? "Requires " +
-                describeRule(issue.rule, (rule) =>
-                  after.satisfies(rule, normalizedTarget),
-                ) +
-                "."
-              : "This configuration needs a compatible target."}
-        </p>
-      )}
+      {issue &&
+        validTarget &&
+        (!faction || factions.some((row) => row.id === normalizedTarget)) && (
+          <p className="alert">
+            {issue.reason === "exclusive-selection"
+              ? "This target conflicts with another selected choice."
+              : issue.rule
+                ? "Requires " +
+                  describeRule(issue.rule, (rule) =>
+                    after.satisfies(rule, normalizedTarget),
+                  ) +
+                  "."
+                : "This configuration needs a compatible target."}
+          </p>
+        )}
       {short.length > 0 && <p className="alert">Short {short.join(" / ")}.</p>}
       <div className="editactions">
         <button
@@ -863,6 +1049,18 @@ export function Editor({
             className="subtle"
             onClick={() => {
               let next = configure(b, r, null);
+              if (faction)
+                next = {
+                  ...next,
+                  selections: next.selections.filter(
+                    (p) =>
+                      !(
+                        (p.id === rankRow.id || p.id === normalizedTarget) &&
+                        normalizeTarget(p.id, p.target ?? "") ===
+                          normalizedTarget
+                      ),
+                  ),
+                };
               if (same)
                 next = {
                   ...next,

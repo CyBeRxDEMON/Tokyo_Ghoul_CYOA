@@ -79,6 +79,7 @@ export type Build = {
   selections: Purchase[];
   kagune: string;
   kaguneForms?: Forms;
+  originalCharacters?: { name: string; profile: string }[];
   notes: string;
   ignoreRequirements: boolean;
   trades: { direction: string; quantity: number }[];
@@ -111,6 +112,15 @@ export const fresh = (): Build => ({
 export function normalizeTarget(id: string, target: string) {
   const name = target.trim().replace(/\s+/g, " ");
   if (rows[id]?.targetKind === "eye") return name.toLowerCase();
+  if (rows[id]?.targetKind === "faction")
+    return (
+      Object.values(rows).find(
+        (row) =>
+          row.targetKind === "faction" &&
+          row.id !== "14.faction-rank" &&
+          [row.name.toLowerCase(), row.id].includes(name.toLowerCase()),
+      )?.id ?? name
+    );
   if (id === extraKagune)
     return (
       types.find(
@@ -259,16 +269,43 @@ export function parseBuild(source: string): Build {
     input.ignoreRequirements === true;
   b.kagune = types.includes(input.kagune) ? input.kagune : "";
   if (input.kaguneForms) b.kaguneForms = readForms(input.kaguneForms);
+  if (Array.isArray(input.originalCharacters)) {
+    const names = new Set<string>();
+    b.originalCharacters = input.originalCharacters
+      .slice(0, 3000)
+      .flatMap((person: any) => {
+        if (typeof person?.name !== "string") return [];
+        const name = person.name.trim().replace(/\s+/g, " ").slice(0, 93);
+        if (!name || names.has(name.toLowerCase())) return [];
+        names.add(name.toLowerCase());
+        return [
+          {
+            name,
+            profile:
+              typeof person.profile === "string"
+                ? person.profile.slice(0, 500)
+                : "",
+          },
+        ];
+      });
+  }
   const seen = new Set<string>();
   for (const p of input.selections) {
+    // The old general learning multiplier had four paid ranks. Keep the perk and refund the difference.
+    if (
+      p?.id === "05.fast-learner" &&
+      Number.isInteger(p.rank) &&
+      p.rank >= 2 &&
+      p.rank <= 4
+    )
+      p.rank = 1;
     if (
       !p ||
       !Object.hasOwn(rows, p.id) ||
       !rows[p.id].activePurchase ||
       !Number.isInteger(p.rank) ||
       p.rank < 1 ||
-      p.rank > (rows[p.id].tiers?.length ?? 1) ||
-      seen.has(identity(p))
+      p.rank > (rows[p.id].tiers?.length ?? 1)
     )
       throw Error("Invalid purchase.");
     const r = rows[p.id];
@@ -287,7 +324,17 @@ export function parseBuild(source: string): Build {
         p.quantity > 100000)
     )
       throw Error("Invalid quantity.");
-    seen.add(identity(p));
+    const key = identity(p);
+    if (seen.has(key)) {
+      // Older editors accepted both the faction name and its catalog ID as separate targets.
+      const prior =
+        r.targetKind === "faction" &&
+        b.selections.find((item) => identity(item) === key);
+      if (!prior) throw Error("Duplicate purchase.");
+      prior.rank = Math.max(prior.rank, p.rank);
+      continue;
+    }
+    seen.add(key);
     const item: Purchase = { id: p.id, rank: p.rank };
     if (p.target) item.target = normalizeTarget(p.id, p.target);
     if (p.quantity) item.quantity = p.quantity;

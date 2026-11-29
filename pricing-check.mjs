@@ -16,7 +16,7 @@ const charged = (items, CP, RP, context) => {
 
 test('all sections, catalog provenance, exhaustive Combined Powers and draft prices', () => {
   const rows = Object.values(catalog.choices);
-  assert.equal(rows.length, 881);
+  assert.equal(rows.length, 882);
   assert.equal(new Set(rows.map((item) => item.section)).size, 18);
   assert.equal(rows.filter((row) => row.section === '11' && row.price > 0 && row.requires.all.length).length, 64);
   assert.equal(catalog.choices['07.controlled-dragon'].price, 25);

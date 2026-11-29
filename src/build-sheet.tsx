@@ -177,7 +177,19 @@ function assembleSheet(
         ...(p.quantity && p.quantity > 1 ? ["Quantity " + p.quantity] : []),
         cost,
       ],
-      notes: [...configNotes(row), ...purchaseDetails(p)],
+      notes: [
+        ...configNotes(row),
+        ...purchaseDetails(p),
+        ...(row.targetKind === "character" && p.target?.startsWith("custom:")
+          ? (build.originalCharacters ?? [])
+              .filter(
+                (person) =>
+                  person.name.toLowerCase() ===
+                    targetLabel(p.target!).toLowerCase() && person.profile,
+              )
+              .map((person) => person.profile)
+          : []),
+      ],
       included: eligible.has(key) ? packageBenefits(row) : [],
     });
   }

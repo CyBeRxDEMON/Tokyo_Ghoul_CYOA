@@ -2357,7 +2357,9 @@
       "awardClass": null,
       "requires": null,
       "visibleWhen": null,
-      "conflicts": null,
+      "conflicts": {
+        "owned": "10.ajin"
+      },
       "configuration": null,
       "targetKind": null,
       "requiresDefinition": null,
@@ -2412,7 +2414,9 @@
         ]
       },
       "visibleWhen": null,
-      "conflicts": null,
+      "conflicts": {
+        "owned": "10.ajin"
+      },
       "configuration": null,
       "targetKind": null,
       "requiresDefinition": null,
@@ -2475,7 +2479,7 @@
       "targetKind": null,
       "requiresDefinition": null,
       "sourceDisplay": "24 CP",
-      "description": "When your physical form is destroyed, the essence that survives can rebuild it. The return depends on that essence remaining able to act. An enemy able to destroy or seal it can still bring your life to an end or take you out of play.",
+      "description": "Return after the destruction of your body. Bought as a Cheat, Undying rebuilds you through your surviving essence. When included with Ajin, it works through the Ajin death reset. An Ajin can still be confined and needs food, water, and air while alive.",
       "activePurchase": true
     },
     "04.perfect-memory": {
@@ -4093,33 +4097,12 @@
       "id": "05.fast-learner",
       "name": "Fast Learner",
       "section": "05",
-      "groupId": "05.group-talents",
+      "groupId": "05.group-general-mental-perks",
       "kind": "purchase",
-      "price": null,
-      "tiers": [
-        {
-          "amount": 2,
-          "label": "Better",
-          "detail": "Improve faster when practice includes useful feedback."
-        },
-        {
-          "amount": 5,
-          "label": "Advanced",
-          "detail": "Carry related experience into a new discipline."
-        },
-        {
-          "amount": 9,
-          "label": "Peak",
-          "detail": "Organize difficult practice efficiently and master connected skills with sustained work."
-        },
-        {
-          "amount": 14,
-          "label": "Transcendent",
-          "detail": "Learn faster than your species naturally can even in unfamiliar areas. Progress still needs exposure, practice, and feedback."
-        }
-      ],
+      "price": 2,
+      "tiers": null,
       "currency": "CP",
-      "priceKind": "totalTier",
+      "priceKind": "flat",
       "evidence": "recovered",
       "awardClass": null,
       "requires": null,
@@ -4128,8 +4111,8 @@
       "configuration": null,
       "targetKind": null,
       "requiresDefinition": null,
-      "sourceDisplay": "2/5/9 CP",
-      "description": "Make quick progress through unfamiliar training once you have time and guidance. You can catch on to a new role or discipline while others are still finding their bearings.",
+      "sourceDisplay": "2 CP",
+      "description": "Pick up an unfamiliar everyday routine after one guided demonstration. You can cover a café shift or learn a ward's transit route. Combat, power control, science, engineering, strategy, business, and art advance through their own talents and practice. This perk gives no training multiplier or specialist rank.",
       "activePurchase": true
     },
     "05.senses": {
@@ -5618,7 +5601,7 @@
     },
     "06.amnesia": {
       "id": "06.amnesia",
-      "name": "Amnesia",
+      "name": "Previous-Life Amnesia",
       "section": "06",
       "groupId": "06.group-mental",
       "kind": "drawback",
@@ -5635,7 +5618,38 @@
       "targetKind": null,
       "requiresDefinition": null,
       "sourceDisplay": "+5 CP",
-      "description": "Start with a genuine gap in your memories. Choose what you have lost and what parts of your life still make sense, then decide how you will deal with people who remember you.",
+      "description": "You can still read, drive, or play a song you practiced for years. What you lose are the people and events of your previous life. You might know how to cook your mother's favorite meal without remembering her face. Your new Tokyo memories and acquired skills stay with you.",
+      "activePurchase": true
+    },
+    "06.incarnation-amnesia": {
+      "id": "06.incarnation-amnesia",
+      "name": "Incarnation Amnesia",
+      "section": "06",
+      "groupId": "06.group-mental",
+      "kind": "drawback",
+      "price": -5,
+      "tiers": null,
+      "currency": "CP",
+      "priceKind": "flat",
+      "evidence": "recovered",
+      "awardClass": "capped",
+      "requires": {
+        "any": [
+          {
+            "owned": "01.reincarnation"
+          },
+          {
+            "owned": "01.character-insert"
+          }
+        ]
+      },
+      "visibleWhen": null,
+      "conflicts": null,
+      "configuration": null,
+      "targetKind": null,
+      "requiresDefinition": null,
+      "sourceDisplay": "+5 CP",
+      "description": "You wake up missing the personal history of the life you were born into or inherited in Tokyo. A familiar colleague knows your name and an old promise you made, but you remember neither meeting them nor making it. You keep acquired skills, including inherited training. You can also take Previous-Life Amnesia if both histories are lost.",
       "activePurchase": true
     },
     "06.what-cyoa": {
@@ -13049,8 +13063,12 @@
       "targetKind": null,
       "requiresDefinition": null,
       "sourceDisplay": "26 CP",
-      "description": "Return to life after a death reset while the Ajin mechanism can rebuild you. Your invisible black matter ghost is a separate manifestation. It can run out before your body does.",
-      "activePurchase": true
+      "description": "Your first fatal injury reveals that you are an Ajin. Each death triggers a physical reset. For this CYOA, the body that first revived is your reset baseline. Later injuries and changes in conditioning disappear on revival. You remember what you learned. Undying is included in the 26 CP cost. Training an IBM ghost is separate. This reset fixes your returning physique and apparent age, so Natural Body and Eternal Youth are incompatible.",
+      "activePurchase": true,
+      "includeChoices": [
+        "04.undying"
+      ],
+      "guideSource": "https://kodansha.us/series/ajin-demi-human/volume-1/"
     },
     "10.ghost-control": {
       "id": "10.ghost-control",
@@ -22383,6 +22401,61 @@
       "description": "Begin with a defined commitment from someone you have a reason to count on. Give them a purpose or promise they would honor and record what can strain that commitment.",
       "activePurchase": true
     },
+    "14.faction-rank": {
+      "id": "14.faction-rank",
+      "name": "Faction Rank",
+      "section": "14",
+      "groupId": "14.group-affiliations",
+      "kind": "purchase",
+      "price": null,
+      "tiers": [
+        {
+          "amount": 1,
+          "label": "Entry",
+          "detail": "Join as a newcomer. A sponsor or supervisor assigns your work."
+        },
+        {
+          "amount": 3,
+          "label": "Member",
+          "detail": "Hold an ordinary post and carry out routine assignments."
+        },
+        {
+          "amount": 5,
+          "label": "Trusted",
+          "detail": "Receive sensitive assignments and sponsor new members."
+        },
+        {
+          "amount": 8,
+          "label": "Officer",
+          "detail": "Direct a small team and answer for its work."
+        },
+        {
+          "amount": 15,
+          "label": "Senior",
+          "detail": "Oversee several teams and allocate local resources."
+        },
+        {
+          "amount": 25,
+          "label": "Executive",
+          "detail": "Help set policy and appoint senior personnel."
+        }
+      ],
+      "currency": "RP",
+      "priceKind": "totalTier",
+      "evidence": "new-draft-balance",
+      "awardClass": null,
+      "requires": {
+        "fact": "valid-faction-for-target"
+      },
+      "visibleWhen": null,
+      "conflicts": null,
+      "configuration": null,
+      "targetKind": "faction",
+      "requiresDefinition": null,
+      "sourceDisplay": "1/3/5/8/15/25+ RP",
+      "description": "Choose a faction active in your era and an appointment within it. Saving also records your membership. Each faction has its own rank and RP cost. Investigators choose their appointment under CCG Rank.",
+      "activePurchase": true
+    },
     "14.ccg": {
       "id": "14.ccg",
       "name": "CCG",
@@ -22420,10 +22493,11 @@
       "requires": {
         "all": [
           {
-            "fact": "valid-faction-for-target"
+            "fact": "membership-14.anteiku"
           },
           {
-            "fact": "matching-faction-rank-in-build"
+            "owned": "14.faction-rank",
+            "sameTarget": true
           }
         ]
       },
@@ -22452,10 +22526,11 @@
       "requires": {
         "all": [
           {
-            "fact": "valid-faction-for-target"
+            "fact": "membership-14.aogiri-tree"
           },
           {
-            "fact": "matching-faction-rank-in-build"
+            "owned": "14.faction-rank",
+            "sameTarget": true
           }
         ]
       },
@@ -22484,10 +22559,11 @@
       "requires": {
         "all": [
           {
-            "fact": "valid-faction-for-target"
+            "fact": "membership-14.clowns"
           },
           {
-            "fact": "matching-faction-rank-in-build"
+            "owned": "14.faction-rank",
+            "sameTarget": true
           }
         ]
       },
@@ -22516,10 +22592,11 @@
       "requires": {
         "all": [
           {
-            "fact": "valid-faction-for-target"
+            "fact": "membership-14.v"
           },
           {
-            "fact": "matching-faction-rank-in-build"
+            "owned": "14.faction-rank",
+            "sameTarget": true
           }
         ]
       },
@@ -22548,10 +22625,11 @@
       "requires": {
         "all": [
           {
-            "fact": "valid-faction-for-target"
+            "fact": "membership-14.goat"
           },
           {
-            "fact": "matching-faction-rank-in-build"
+            "owned": "14.faction-rank",
+            "sameTarget": true
           }
         ]
       },
@@ -22580,10 +22658,11 @@
       "requires": {
         "all": [
           {
-            "fact": "valid-faction-for-target"
+            "fact": "membership-14.ghoul-restaurant"
           },
           {
-            "fact": "matching-faction-rank-in-build"
+            "owned": "14.faction-rank",
+            "sameTarget": true
           }
         ]
       },
@@ -22612,10 +22691,11 @@
       "requires": {
         "all": [
           {
-            "fact": "valid-faction-for-target"
+            "fact": "membership-14.sunlit-garden"
           },
           {
-            "fact": "matching-faction-rank-in-build"
+            "owned": "14.faction-rank",
+            "sameTarget": true
           }
         ]
       },
@@ -22644,10 +22724,11 @@
       "requires": {
         "all": [
           {
-            "fact": "valid-faction-for-target"
+            "fact": "membership-14.tsc"
           },
           {
-            "fact": "matching-faction-rank-in-build"
+            "owned": "14.faction-rank",
+            "sameTarget": true
           }
         ]
       },
@@ -22659,61 +22740,6 @@
       "sourceDisplay": "? RP",
       "description": "Work with the TSC once it operates in your chosen continuity. Your position determines which responsibilities and resources you can count on at the beginning.",
       "note": "Faction rank is the actual membership price. The linked rank must apply to this faction.",
-      "activePurchase": true
-    },
-    "14.faction-rank": {
-      "id": "14.faction-rank",
-      "name": "Faction Rank",
-      "section": "14",
-      "groupId": "14.group-affiliations",
-      "kind": "purchase",
-      "price": null,
-      "tiers": [
-        {
-          "amount": 1,
-          "label": "Entry",
-          "detail": "Establish a working level of faction rank within the capabilities you own."
-        },
-        {
-          "amount": 3,
-          "label": "Member",
-          "detail": "Use faction rank more reliably when under strain."
-        },
-        {
-          "amount": 5,
-          "label": "Trusted",
-          "detail": "Push faction rank further in demanding conditions while respecting material and control limits."
-        },
-        {
-          "amount": 8,
-          "label": "Officer",
-          "detail": "Extend faction rank to a specialized application supported by your build."
-        },
-        {
-          "amount": 15,
-          "label": "Senior",
-          "detail": "Maintain exceptional faction rank provided the remaining requirements are met."
-        },
-        {
-          "amount": 25,
-          "label": "Executive",
-          "detail": "Use an unusual degree of faction rank within the support your build provides."
-        }
-      ],
-      "currency": "RP",
-      "priceKind": "totalTier",
-      "evidence": "new-draft-balance",
-      "awardClass": null,
-      "requires": {
-        "fact": "valid-faction-for-target"
-      },
-      "visibleWhen": null,
-      "conflicts": null,
-      "configuration": null,
-      "targetKind": "faction",
-      "requiresDefinition": null,
-      "sourceDisplay": "1/3/5/8/15/25+ RP",
-      "description": "Choose a level of recognized authority or membership in an eligible faction. The role follows that group's own hierarchy and the duties and resources available at the start.",
       "activePurchase": true
     },
     "14.ccg-academy": {

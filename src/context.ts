@@ -108,11 +108,14 @@ const insertTiers = [
   "01.legendary",
 ];
 const factionPeriods: Record<string, [string, string]> = {
-  "14.anteiku": ["beginning-of-canon", "aogiri"],
-  "14.aogiri-tree": ["aogiri", "rose"],
+  "14.anteiku": ["five-years-before-canon", "aogiri"],
+  "14.aogiri-tree": ["beginning-of-canon", "cochlea-rushima"],
+  "14.clowns": ["five-years-before-canon", "dragon"],
+  "14.v": ["five-years-before-canon", "dragon"],
+  "14.sunlit-garden": ["five-years-before-canon", "cochlea-rushima"],
   "14.goat": ["one-eyed-king", "dragon"],
-  "14.ghoul-restaurant": ["gourmet", "gourmet"],
-  "14.tsc": ["six-years-future", "six-years-future"],
+  "14.ghoul-restaurant": ["beginning-of-canon", "gourmet"],
+  "14.tsc": ["post-reconstruction", "six-years-future"],
 };
 const relevantStoryAt: Record<string, string> = {
   "ordinary-date": "beginning-of-canon",
@@ -449,35 +452,66 @@ function derive(
     knownCharacters.push("01.kishou-arima");
   if (hasSetting("16.timeline-young-yomo"))
     knownCharacters.push("01.renji-yomo", "01.uta");
+  // A connection can know someone before their first playable Insert snapshot.
+  const authoredEra =
+    hasSetting("16.timeline-custom-timeline") ||
+    hasSetting("16.original-story");
+  const datedStart = Object.keys(config).some(
+    (id) =>
+      id.startsWith("16.timeline-") &&
+      id !== "16.timeline-event-offset" &&
+      hasSetting(id),
+  );
+  const connectionStage = datedStart
+    ? stage
+    : timelineOrder.indexOf("beginning-of-canon");
+  const contacts = new Set(
+    connectionStage >= 0 || authoredEra
+      ? Object.keys(profilePeriods)
+      : knownCharacters,
+  );
+  if (
+    !authoredEra &&
+    stage > timelineOrder.indexOf("cochlea-rushima") &&
+    !hasSetting("16.story-arima")
+  )
+    contacts.delete("01.kishou-arima");
+  if (
+    !authoredEra &&
+    stage > timelineOrder.indexOf("dragon") &&
+    !hasSetting("16.story-rize")
+  )
+    contacts.delete("01.rize-kamishiro");
   const companion = normalized(config["14.custom-companion"]);
   add(companion, "valid-companion-profile-for-selected-tier");
   const factionCandidates: string[] = [];
   for (const [id, [start, end]] of Object.entries(factionPeriods)) {
     if (
-      stage >= timelineOrder.indexOf(start) &&
-      stage <= timelineOrder.indexOf(end)
+      authoredEra ||
+      (connectionStage >= timelineOrder.indexOf(start) &&
+        connectionStage <= timelineOrder.indexOf(end)) ||
+      (["14.clowns", "14.v", "14.sunlit-garden"].includes(id) &&
+        (hasSetting("16.timeline-jack-era") ||
+          hasSetting("16.timeline-young-yomo")))
     )
       factionCandidates.push(id);
   }
-  const ranks = exact("14.faction-rank");
   for (const entry of b.selections) {
     if (!entry.target) continue;
     const t = entry.target;
     if (
       /^custom:\s*\S/i.test(t) ||
       (companion && normalized(t) === companion) ||
-      knownCharacters.some((id) => canonId(t) === canonId(id))
+      [...contacts].some((id) => canonId(t) === canonId(id))
     )
       at(t, "timeline-eligible-relationship-target");
-    if (factionCandidates.some((id) => canonId(id) === canonId(t))) {
-      at(t, "valid-faction-for-target");
-      if (ranks.some((r) => r.target === t))
-        at(t, "matching-faction-rank-in-build");
-    }
   }
   for (const id of factionCandidates)
     for (const key of [id, catalog.choices[id].name])
-      at(key, "valid-faction-for-target");
+      at(key, "valid-faction-for-target", "membership-" + id);
+  for (const id of contacts)
+    for (const key of [id, catalog.choices[id].name])
+      at(key, "timeline-eligible-relationship-target");
   const profiles = knownCharacters.filter((id) => settings.has(id));
   const eligibleInsert = has("01.character-insert") && profiles.length === 1;
   add(eligibleInsert, "eligible-insert-profile");
@@ -487,11 +521,7 @@ function derive(
   );
   for (const id of knownCharacters)
     for (const key of [id, catalog.choices[id].name])
-      at(
-        key,
-        "timeline-eligible-relationship-target",
-        "eligible_in_selected_timeline",
-      );
+      at(key, "eligible_in_selected_timeline");
   if (companion)
     at(config["14.custom-companion"], "timeline-eligible-relationship-target");
   add(

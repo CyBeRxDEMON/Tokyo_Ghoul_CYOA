@@ -2043,3 +2043,5 @@ html[data-reduced="true"] .depth:hover img {
   text-underline-offset: 3px;
   margin: 0 0 10px;
 }
+.editbody select { width: 100%; padding: .7rem; border: 1px solid #79525d; border-radius: 4px; background: #211c20; color: #f4eaeb; font: inherit; }
+.connection-portrait { display: block; max-width: 100%; width: 180px; height: 125px; object-fit: cover; object-position: center 35%; border-radius: 4px; }

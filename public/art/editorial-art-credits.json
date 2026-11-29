@@ -2301,5 +2301,135 @@
     "ids": [
       "13.facility-modules"
     ]
+  },
+  {
+    "file": "previous-life-scene.webp",
+    "ids": [
+      "06.amnesia"
+    ],
+    "title": "Two distant figures in the warm light of a remembered afternoon",
+    "alt": "Two distant figures in the warm light of a remembered afternoon",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/101/p_005.jpg",
+    "permission": "Official promotional still.",
+    "position": "50% 42%"
+  },
+  {
+    "file": "incarnation-memory-scene.webp",
+    "ids": [
+      "06.incarnation-amnesia"
+    ],
+    "title": "Kaneki looking up alone as snow falls over the city",
+    "alt": "Kaneki looking up alone as snow falls over the city",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/112/p_004.png",
+    "permission": "Official promotional still.",
+    "position": "50% 44%"
+  },
+  {
+    "file": "faction-appointment-scene.webp",
+    "ids": [
+      "14.faction-rank"
+    ],
+    "title": "A suited official speaking beneath the trees",
+    "alt": "A suited official speaking beneath the trees",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/106/p_005.jpg",
+    "permission": "Official promotional still.",
+    "position": "50% 39%"
+  },
+  {
+    "file": "ajin-volume-one.webp",
+    "ids": [
+      "10.ajin"
+    ],
+    "title": "Ajin: Demi-Human, volume 1",
+    "alt": "The cover of the first Ajin: Demi-Human volume",
+    "creator": "Gamon Sakurai / Kodansha",
+    "url": "https://kodansha.us/series/ajin-demi-human/volume-1/",
+    "assetUrl": "https://production.image.azuki.co/fcbfdabc-32b2-414b-ae62-d185b6d7c780/800_5-7.webp",
+    "permission": "Publisher's cover art.",
+    "position": "50% 43%"
+  },
+  {
+    "file": "faction-rank-1.webp",
+    "title": "A young member waiting among a group",
+    "alt": "A young member waiting among a group",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story07.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/007/p_001.jpg",
+    "permission": "Official promotional still.",
+    "position": "50% 40%",
+    "ids": [
+      "14.faction-rank@1"
+    ]
+  },
+  {
+    "file": "faction-rank-2.webp",
+    "title": "A member listening during a meeting",
+    "alt": "A member listening during a meeting",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story19.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/019/p_002.jpg",
+    "permission": "Official promotional still.",
+    "position": "50% 40%",
+    "ids": [
+      "14.faction-rank@2"
+    ]
+  },
+  {
+    "file": "faction-rank-3.webp",
+    "title": "A quiet conversation between two generations",
+    "alt": "A quiet conversation between two generations",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/first/story_1st.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/002/p_002_05.jpg",
+    "permission": "Official promotional still.",
+    "position": "50% 40%",
+    "ids": [
+      "14.faction-rank@3"
+    ]
+  },
+  {
+    "file": "faction-rank-4.webp",
+    "title": "A uniformed man taking charge in a corridor",
+    "alt": "A uniformed man taking charge in a corridor",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story18.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/018/p_001.jpg",
+    "permission": "Official promotional still.",
+    "position": "50% 40%",
+    "ids": [
+      "14.faction-rank@4"
+    ]
+  },
+  {
+    "file": "faction-rank-5.webp",
+    "title": "A suited figure overlooking the ward",
+    "alt": "A suited figure overlooking the ward",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story11.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/011/p_001.jpg",
+    "permission": "Official promotional still.",
+    "position": "50% 40%",
+    "ids": [
+      "14.faction-rank@5"
+    ]
+  },
+  {
+    "file": "faction-rank-6.webp",
+    "title": "A figure seated at the head of a darkened room",
+    "alt": "A figure seated at the head of a darkened room",
+    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
+    "url": "https://www.marv.jp/special/tokyoghoul/story.html",
+    "assetUrl": "https://www.marv.jp/special/tokyoghoul/images/story/020/p_003.jpg",
+    "permission": "Official promotional still.",
+    "position": "50% 40%",
+    "ids": [
+      "14.faction-rank@6"
+    ]
   }
 ]

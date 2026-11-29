@@ -19,7 +19,7 @@ test("dated Insert candidates precede tier selection and carry no invented price
   assert(!opening.ledger.owned.includes("03.natural-ghoul"));
   const future=resolve(["01.character-insert","01.developed"],{"16.timeline-dragon":"Dragon","01.rize-kamishiro":"Rize"});
   assert(!future.ledger.facts.includes("eligible-insert-profile"));
-  assert(!future.ctx.targetFacts["01.rize-kamishiro"]);
+  assert(!future.ledger.satisfies({fact:"eligible_in_selected_timeline"},"01.rize-kamishiro"));
 });
 test("selection and ownership control distinct source, biology and advancement branches",()=>{
   const empty=resolve();
@@ -48,7 +48,15 @@ test("factions, relationships and independent eye targets use eligible targets",
   const s=resolve([entry("14.faction-rank",1,"Anteiku"),entry("14.anteiku",1,"Anteiku"),entry("14.friend",1,"custom:Rei"),entry("14.friend",1,"Kuki Urie")],era);
   assert(s.ledger.owned.includes("14.anteiku"));
   assert(s.ledger.eligibleSelections.some(x=>x.target==="custom:Rei"));
-  assert(!s.ledger.eligibleSelections.some(x=>x.target==="Kuki Urie"));
+  assert(s.ledger.eligibleSelections.some(x=>x.target==="Kuki Urie"));
+  assert(!s.ledger.satisfies({fact:"eligible_in_selected_timeline"},"01.kuki-urie"));
+  for (const id of ["14.clowns","14.sunlit-garden","14.v"]) {
+    assert(resolve([entry("14.faction-rank",3,id),entry(id,1,id)],era).ledger.owned.includes(id));
+    assert(!resolve([entry("14.faction-rank",3,"14.anteiku"),entry(id,1,"14.anteiku")],era).ledger.owned.includes(id));
+  }
+  const future={"16.timeline-six-years-future":"Six Years Future"};
+  assert(!resolve([entry("14.friend",1,"01.kishou-arima")],future).ledger.owned.includes("14.friend"));
+  assert(resolve([entry("14.friend",1,"01.kishou-arima")],{...future,"16.story-arima":"Survives"}).ledger.owned.includes("14.friend"));
   const eyes=resolve(["04.out-of-context-powers",entry("10.sharingan",5,"left"),entry("10.byakugan",1,"right"),"10.amaterasu"]);
   assert(eyes.ledger.owned.includes("10.amaterasu"));
   const invalid=resolve(["04.out-of-context-powers",entry("10.sharingan",5,"left"),entry("10.byakugan",1,"left"),"10.amaterasu"]);
@@ -64,4 +72,19 @@ test("organization groups merge equivalent priced members across labels; native 
   assert(werewolf.ledger.owned.includes("04.weakness-removal"));
   assert(werewolf.gate("09.blood-development"));
   assert.equal(werewolf.gate("09.wolf-form"),"");
+});
+test("Ajin includes Undying once and resets physical conditioning, while skills survive both amnesias",()=>{
+  const grants=resolve(["04.out-of-context-powers","10.ajin"]);
+  assert(grants.ledger.owned.includes("04.undying"));
+  assert(!grants.ledger.owned.includes("04.soul-protection"));
+  assert.equal(grants.ledger.prices.find(p=>p.id==="10.ajin").amount,26);
+  assert(!grants.ledger.prices.some(p=>p.id==="04.undying" && p.amount));
+  assert(!resolve(["04.out-of-context-powers","10.ajin","04.eternal-youth"]).ledger.owned.includes("04.eternal-youth"));
+  const memories=resolve(["01.reincarnation","06.amnesia","06.incarnation-amnesia",entry("12.cooking",2)]);
+  assert.equal(memories.ledger.rewards.CP.raw,10);
+  assert(memories.ledger.satisfies({effect:"12.cooking",rank:2}));
+  assert(!resolve(["01.drop-in","06.incarnation-amnesia"]).ledger.owned.includes("06.incarnation-amnesia"));
+  const study=resolve(["05.fast-learner"]);
+  assert.equal(study.ledger.spending.CP,2);
+  assert(!study.ledger.owned.includes("05.scientific"));
 });

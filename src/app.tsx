@@ -602,7 +602,13 @@ function App({ credits }: { credits: Pic[] }) {
               )}{" "}
               {labels}
             </span>
-            <b>{price}</b>
+            <b>
+              {owned.includes("10.ajin") && r.id === "04.undying"
+                ? "Included"
+                : r.targetKind === "faction" && r.id !== "14.faction-rank"
+                  ? "Rank · 1–25 RP"
+                  : price}
+            </b>
           </div>
           <h3>{r.name}</h3>
           <p>{r.description}</p>
@@ -701,6 +707,14 @@ function App({ credits }: { credits: Pic[] }) {
           )}
           {configured && configured !== r.name && (
             <small>{fieldText(build, r.id)}</small>
+          )}
+          {chosen && r.id === "14.ccg" && (
+            <button
+              className="nextbranch"
+              onClick={() => selectGroup("14.group-ccg-rank")}
+            >
+              Choose CCG appointment <ArrowRight size={14} />
+            </button>
           )}
           {chosen && r.id === "04.supernatural-species" && (
             <button
