@@ -2001,6 +2001,15 @@ html[data-reduced="true"] .depth:hover img {
   font-size: 13px;
   line-height: 1.55;
 }
+.choice-copy .drawback-cap {
+  color: #f0a5b6;
+  font-weight: 600;
+}
+.drawback-rule strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--paper);
+}
 .creator .instances {
   display: flex;
   flex-wrap: wrap;

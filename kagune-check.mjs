@@ -1,7 +1,20 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
-const browser = await chromium.launch({ channel: "msedge" });
-const page = await browser.newPage({ viewport: { width: 1150, height: 850 } });
+const browser = await chromium.launch({
+  channel: "msedge",
+  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+});
+const page = await browser.newPage({
+  viewport: { width: 1150, height: 850 },
+  reducedMotion: "reduce",
+});
+const errors = [];
+const modelRequests = new Set();
+page.on("pageerror", (error) => errors.push(error.message));
+page.on("request", (request) => {
+  if (request.url().includes("/kagune/"))
+    modelRequests.add(request.url().split("/").at(-1));
+});
 const card = (id) => page.locator('[id="' + id + '"] .card-hit');
 const topic = (name) =>
   page.locator(".topic-nav").getByRole("button", { name, exact: true }).click();
@@ -72,8 +85,57 @@ try {
   await topic("Kagune Types");
   await selected("07.ukaku", true);
   await selected("07.bikaku", false);
+  assert.equal(modelRequests.size, 0);
+
+  // This save was created through the regular builder and uses the existing storage key.
+  await page.reload();
+  await topic("Kagune Types");
+  await selected("07.koukaku", true);
+  await page.getByRole("button", { name: "Open Kagune Lab" }).click();
+  assert.match(page.url(), /#chapter\/07\/kagune-lab$/);
+  const lab = page.getByRole("region", { name: "Kagune Lab" });
+  const exportButton = lab.getByRole("button", { name: "Export 3D model" });
+  await page.waitForFunction(
+    () =>
+      !document.querySelector(".ks-export")?.disabled &&
+      !!document.querySelector(".ks-export"),
+  );
+  if (!page.url().startsWith("file:")) {
+    assert.deepEqual([...modelRequests].sort(), [
+      "Host.glb",
+      "Koukaku-Blade.glb",
+      "Koukaku-Mantle.glb",
+      "Koukaku.glb",
+      "Ukaku.glb",
+    ]);
+  }
+  assert.equal(await lab.getByRole("checkbox", { name: "Rinkaku" }).count(), 0);
+  await lab.getByRole("checkbox", { name: "Koukaku" }).check();
+  await lab.getByRole("button", { name: "Blade", exact: true }).click();
+  await lab.getByRole("button", { name: "One host", exact: true }).click();
+  assert.equal(await lab.locator("[data-kagune-cell]").count(), 0);
+  await lab.getByRole("button", { name: "Compare forms", exact: true }).click();
+  assert.equal(await lab.locator("[data-kagune-cell]").count(), 2);
+  const [model] = await Promise.all([
+    page.waitForEvent("download"),
+    exportButton.click(),
+  ]);
+  assert.match(model.suggestedFilename(), /Ukaku,Koukaku\.glb$/);
+  assert.equal(await model.failure(), null);
+  await cp(78);
+  await page.reload();
+  await lab.getByRole("checkbox", { name: "Koukaku" }).check();
+  assert.equal(
+    await lab
+      .getByRole("button", { name: "Blade", exact: true })
+      .getAttribute("aria-pressed"),
+    "true",
+  );
+  await page.getByRole("button", { name: "Build sheet", exact: true }).click();
+  assert.match(await page.getByRole("dialog").innerText(), /Blade silhouette/);
+  assert.deepEqual(errors, []);
   console.log(
-    "PASS native switching, extra types, refund, four distinct type images, and Unrestricted Kagune coverage.",
+    "PASS native and extra types, refunds, legacy saves, Kagune Lab assets, comparison, GLB export and saved appearance.",
   );
 } finally {
   await browser.close();

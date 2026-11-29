@@ -1,3 +1,4 @@
+import { styles, type Kind } from "./forms";
 import { useId } from "react";
 import { ChevronRight, Download, FolderOpen } from "lucide-react";
 import {
@@ -187,7 +188,12 @@ function assembleSheet(
       key: id,
       row,
       notes: configNotes(row),
-      meta: pending.includes(id) ? ["Pricing pending"] : [],
+      meta:
+        row.activePurchase && row.evidence === "release-balance"
+          ? ["Saved draft"]
+          : pending.includes(id)
+            ? ["Pricing pending"]
+            : [],
     });
   }
   for (const id of kaguneTypes) {
@@ -197,7 +203,29 @@ function assembleSheet(
       : id === primary
         ? "Starting Kagune"
         : (p ? (totals.get(identity(p)) ?? 0) : 0) + " CP";
-    entries.push({ key: id, row: rows[id], meta: [cost], notes: [] });
+    const kind = rows[id].name as Kind;
+    const form = build.kaguneForms?.[kind];
+    const notes = form
+      ? [
+          styles[kind][form.style] +
+            " silhouette · " +
+            form.count +
+            " visible appendages · " +
+            form.length +
+            "% length scale",
+          "Tissue " +
+            form.color +
+            " · Veins " +
+            form.accent +
+            " · Gloss " +
+            form.finish +
+            "% · Spread " +
+            form.spread +
+            "% · Tip curve " +
+            form.curl,
+        ]
+      : [];
+    entries.push({ key: id, row: rows[id], meta: [cost], notes });
   }
   const order = new Map(Object.keys(rows).map((id, index) => [id, index]));
   entries.sort(

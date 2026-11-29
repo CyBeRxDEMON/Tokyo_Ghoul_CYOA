@@ -37,6 +37,22 @@ try {
   assert.match(await p.locator(".chapterhead h2").innerText(), /Difficulty/);
   assert.equal(await p.locator(".choice").count(), 7);
   await remain("—");
+  assert.match(
+    await row("00.nightmare").innerText(),
+    /Drawback cap · 25 CP \/ 15 RP/,
+  );
+  assert.match(
+    await row("00.normal").innerText(),
+    /Drawback cap · 50 CP \/ 30 RP/,
+  );
+  assert.match(
+    await row("00.power-fantasy").innerText(),
+    /Drawback cap · 150 CP \/ 100 RP/,
+  );
+  assert.match(
+    await row("00.creative").innerText(),
+    /Drawback points · Unlimited/,
+  );
 
   const ignore = row("00.ignore-requirements").locator(".card-hit");
   await pick("00.creative");
@@ -78,7 +94,7 @@ try {
   await chapter("Ghoul Abilities");
   await topic("Kagune Types");
   await pick("07.ukaku");
-  await topic("Kagune Creator");
+  await topic("Kagune Lab");
   await pick("07.main-appendage-size");
   await p.getByRole("button", { name: /10 m · 4 CP/ }).click();
   await p.getByRole("button", { name: /Save choice/ }).click();

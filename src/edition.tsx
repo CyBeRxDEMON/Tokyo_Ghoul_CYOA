@@ -215,7 +215,6 @@ const fields: Record<string, string[]> = {
   ],
   "09.war-form": ["Build", "Coat", "Markings"],
   "10.ibm-appearance": ["Silhouette", "Banding and texture"],
-  "10.kamui": ["Intended variant", "Eye"],
   "10.custom-mangekyo-technique": ["Technique", "Limits"],
   "10.custom-crossover-power": ["World of origin", "Ability", "Limits"],
   "13.quinque-creator": [
@@ -274,8 +273,8 @@ export function needsPrice(r: Row) {
   return !r.activePurchase && !!r.requiresDefinition && r.section !== "16";
 }
 export function ruleName(r: Row) {
-  return r.section === "16" && r.requiresDefinition
-    ? "World modifier · unpriced"
+  return r.section === "16" && r.price === 0
+    ? "World setting · 0 CP / RP"
     : needsPrice(r)
       ? "Price unresolved"
       : realmLabel(r);
@@ -339,6 +338,24 @@ export function Editor({
   const perkScale = usesPerkScale(r);
   const bundle = r.tiers ? coveringPackage(r, before.owned) : undefined;
   const includedRank = bundle?.rank ?? 0;
+  const facilitySites =
+    r.id === "13.facility-modules"
+      ? [
+          ...new Set(
+            before.eligibleSelections
+              .filter((p) =>
+                [
+                  "13.residences",
+                  "13.business",
+                  "13.land-and-compounds",
+                  "13.base-scale",
+                ].includes(p.id),
+              )
+              .map((p) => p.target)
+              .filter(Boolean),
+          ),
+        ]
+      : [];
   const fieldLabels =
     fields[r.id] ??
     (r.id === "07.evolution-route" ? [] : isConfig(r) ? [r.name] : []);
@@ -362,7 +379,7 @@ export function Editor({
     [target, setTarget] = useState(
       r.targetKind === "character"
         ? ""
-        : (first?.target ?? defaultTarget(r, b)),
+        : (first?.target ?? facilitySites[0] ?? defaultTarget(r, b)),
     ),
     [quantity, setQuantity] = useState(first?.quantity ?? 1),
     [detail, setDetail] = useState<Record<string, string | number>>(
@@ -558,8 +575,9 @@ export function Editor({
       )}
       {r.id === "16.global-power-scaling" && (
         <p>
-          The affected population and baseline are saved with the world. A point
-          adjustment requires a defined effect on your build.
+          Enter the group and what counts as 1×. For example, choose 2× to
+          double the stated baseline for that whole group. This costs 0 CP and 0
+          RP.
         </p>
       )}
       {existing.length > 0 && r.targetKind && (
@@ -605,14 +623,16 @@ export function Editor({
                     .map((x) => x.id)
                 : r.targetKind === "eye"
                   ? ["left", "right"]
-                  : r.targetKind === "weakness"
-                    ? [
-                        "sunlight",
-                        "silver",
-                        "lunar compulsion",
-                        "RC suppressants",
-                      ]
-                    : []
+                  : r.id === "13.facility-modules"
+                    ? facilitySites
+                    : r.targetKind === "weakness"
+                      ? [
+                          "sunlight",
+                          "silver",
+                          "lunar compulsion",
+                          "RC suppressants",
+                        ]
+                      : []
             ).map((x) => (
               <option key={x} value={x} />
             ))}

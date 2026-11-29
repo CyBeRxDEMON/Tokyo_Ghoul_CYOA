@@ -1,4 +1,12 @@
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, {
+  lazy,
+  Suspense,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
+import { kinds } from "./forms";
 import { createRoot } from "react-dom/client";
 import {
   ArrowDown,
@@ -74,6 +82,10 @@ import "./style.css";
 
 const KEY = "tg-wards.build.v1",
   PREF = "tg-wards.preferences.v1";
+const kaguneLab = "07.group-kagune-creator";
+const kaguneLabHash = "#chapter/07/kagune-lab";
+const KaguneLab = lazy(() => import("./kagune-studio"));
+const getGroup = () => (location.hash === kaguneLabHash ? kaguneLab : "");
 const all = Object.values(rows);
 const titles: Record<string, string> = {
   human: "Human",
@@ -184,8 +196,7 @@ function App({ credits }: { credits: Pic[] }) {
     [section, setSection] = useState(getSection),
     [panel, setPanel] = useState(""),
     [opened, setOpened] = useState(""),
-    [groupId, setGroupId] = useState(""),
-    [previewKagune, setPreviewKagune] = useState(""),
+    [groupId, setGroupId] = useState(getGroup),
     [reduced, setReduced] = useState(!!getPrefs().reduced),
     [query, setQuery] = useState(""),
     [searchAll, setSearchAll] = useState(false),
@@ -227,10 +238,9 @@ function App({ credits }: { credits: Pic[] }) {
   const selectedKagune = availableKagune(build, state);
   const baseKagune = primaryKagune(build, owned);
   const unrestricted = owned.includes(unrestrictedKagune);
-  const displayedKagune = selectedKagune.includes(previewKagune)
-    ? previewKagune
-    : baseKagune || selectedKagune[0];
-  const kaguneArt = pics[displayedKagune || "07.rinkaku"];
+  const labTypes = kinds.filter((kind) =>
+    selectedKagune.includes("07." + kind.toLowerCase()),
+  );
   const current = sections.find((s) => s.id === section)!;
   const lineage = build.selections.find((p) => p.id.startsWith("03."));
   const expanded = opened || (lineage ? family(rows[lineage.id]) : "");
@@ -261,7 +271,7 @@ function App({ credits }: { credits: Pic[] }) {
     const fn = () => {
       setSection(getSection());
       setOpened("");
-      setGroupId("");
+      setGroupId(getGroup());
     };
     window.addEventListener("hashchange", fn);
     return () => window.removeEventListener("hashchange", fn);
@@ -276,10 +286,14 @@ function App({ credits }: { credits: Pic[] }) {
     setPanel("");
     setSearchAll(false);
     setQuery("");
-    setGroupId("");
     setSection(id);
-    setGroupId(card && rows[card] ? rows[card].groupId : "");
-    history.pushState(null, "", "#chapter/" + id);
+    const group = rows[card]?.groupId ?? "";
+    setGroupId(group);
+    history.pushState(
+      null,
+      "",
+      group === kaguneLab ? kaguneLabHash : "#chapter/" + id,
+    );
     if (card && rows[card]?.section === "03") setOpened(family(rows[card]));
     else setOpened("");
     requestAnimationFrame(() => {
@@ -289,6 +303,19 @@ function App({ credits }: { credits: Pic[] }) {
       el?.scrollIntoView({ block: "start" });
       if (el instanceof HTMLElement) el.focus({ preventScroll: true });
     });
+  }
+  function selectGroup(group: string) {
+    if (
+      group !== groupId &&
+      (group === kaguneLab || location.hash === kaguneLabHash)
+    ) {
+      history.pushState(
+        null,
+        "",
+        group === kaguneLab ? kaguneLabHash : "#chapter/" + section,
+      );
+    }
+    setGroupId(group);
   }
   function historyStep(back: boolean) {
     const list = back ? past : future;
@@ -371,10 +398,15 @@ function App({ credits }: { credits: Pic[] }) {
     const mode = r.section === "00" && r.id !== "00.ignore-requirements";
     const configured = build.configurations[r.id],
       picks = build.selections.filter((p) => p.id === r.id);
+    const savedDraft =
+      !!configured &&
+      r.activePurchase &&
+      r.evidence === "release-balance" &&
+      !picks.length;
     const perkScale = usesPerkScale(r);
     const packageRank = r.tiers ? (coveringPackage(r, owned)?.rank ?? 0) : 0;
     const chosen =
-      !!configured ||
+      (!!configured && !savedDraft) ||
       picks.length > 0 ||
       (isType && selectedKagune.includes(r.id)) ||
       (mode && build.difficultyChosen && r.id === "00." + build.difficulty) ||
@@ -574,6 +606,21 @@ function App({ credits }: { credits: Pic[] }) {
           </div>
           <h3>{r.name}</h3>
           <p>{r.description}</p>
+          {mode && (
+            <small className="drawback-cap">
+              {r.id === "00.creative" ? (
+                "Drawback points · Unlimited"
+              ) : (
+                <>
+                  Drawback cap · {budgets[r.id.slice(3)].caps.CP} CP /{" "}
+                  {budgets[r.id.slice(3)].caps.RP} RP
+                </>
+              )}
+            </small>
+          )}
+          {savedDraft && (
+            <small>Saved draft · Choose this card to purchase it.</small>
+          )}
           <CompanionLink row={r} />
           {r.workingBenchmark && (
             <small className="ability-basis">CYOA benchmark</small>
@@ -687,8 +734,12 @@ function App({ credits }: { credits: Pic[] }) {
       r.id,
     );
   const playable = chapterRows.filter(isPlayerCard);
-  const visibleGroups = current.groups.filter((g) =>
-    playable.some((r) => r.groupId === g.id && show(r)),
+  const visibleGroups = current.groups.filter(
+    (g) =>
+      g.id === kaguneLab || playable.some((r) => r.groupId === g.id && show(r)),
+  );
+  const canChooseKagune = visibleGroups.some(
+    (group) => group.id === "07.group-kagune-types",
   );
   const shownGroup =
     visibleGroups.find((g) => g.id === groupId)?.id ?? visibleGroups[0]?.id;
@@ -713,10 +764,8 @@ function App({ credits }: { credits: Pic[] }) {
       ? ["Choose an eligible character and Insert tier."]
       : []),
   ];
-  const pendingPrice = Object.keys(build.configurations).filter(
-    (id) =>
-      needsPrice(rows[id]) ||
-      (rows[id].section === "16" && rows[id].requiresDefinition),
+  const pendingPrice = Object.keys(build.configurations).filter((id) =>
+    needsPrice(rows[id]),
   );
   const library = slots();
   return (
@@ -887,7 +936,7 @@ function App({ credits }: { credits: Pic[] }) {
                   }
                   aria-pressed={shownGroup === g.id}
                   className="topic-card depth"
-                  onClick={() => setGroupId(g.id)}
+                  onClick={() => selectGroup(g.id)}
                 >
                   <Picture art={pics[g.id] ?? chapterPic(section, pics)} />
                   <span>
@@ -903,6 +952,25 @@ function App({ credits }: { credits: Pic[] }) {
                 </button>
               ))}
             </nav>
+          )}
+          {(shownGroup === "00.group-difficulty" || section === "06") && (
+            <p className="group-help drawback-rule">
+              Take any number of eligible drawbacks. Each difficulty caps the
+              total CP and RP they grant separately. Drawbacks above the cap
+              still apply to your story. Origin adjustments are tracked
+              separately.
+              {section === "06" &&
+                build.difficultyChosen &&
+                build.difficulty !== "creative" && (
+                  <strong>
+                    {" "}
+                    Applied from drawbacks · {state.rewards.CP.eligible} /{" "}
+                    {budgets[build.difficulty].caps.CP} CP ·{" "}
+                    {state.rewards.RP.eligible} /{" "}
+                    {budgets[build.difficulty].caps.RP} RP
+                  </strong>
+                )}
+            </p>
           )}
           {section === "03" && (
             <div className="lineages">
@@ -959,62 +1027,77 @@ function App({ credits }: { credits: Pic[] }) {
             </div>
           )}
           {shownGroup === "07.group-kagune-types" && (
-            <p className="group-help">
-              {unrestricted
-                ? "Unrestricted Kagune includes all four types."
-                : baseKagune && state.satisfies(rows[extraKagune].requires)
-                  ? "Choose additional types here. Each costs " +
-                    rows[extraKagune].price +
-                    " CP. Click an acquired type again to remove it."
-                  : "Choose the starting type carried by your kakuhou. Additional types become available through Ghoul Perks or Cheats."}
-            </p>
-          )}
-          {shownGroup === "07.group-kagune-creator" && kaguneArt && (
-            <div className="creator reveal">
-              <Picture art={kaguneArt} />
-              <div>
-                <div className="kicker">KAGUNE CREATOR</div>
-                <h3>
-                  {displayedKagune ? rows[displayedKagune].name : "Kagune form"}
-                </h3>
-                <p>
-                  {displayedKagune
-                    ? "Preview one of the types selected in Kagune Types."
-                    : "Choose the Kagune type carried by your kakuhou."}
-                </p>
-                <small>Illustrated form study</small>
-                {selectedKagune.length > 1 && (
-                  <div
-                    aria-label="Preview a selected Kagune type"
-                    className="instances"
-                  >
-                    {selectedKagune.map((id) => (
-                      <button
-                        key={id}
-                        aria-pressed={id === displayedKagune}
-                        onClick={() => setPreviewKagune(id)}
-                      >
-                        {rows[id].name}
-                      </button>
-                    ))}
-                  </div>
-                )}
-                {displayedKagune && (
-                  <label>
-                    Appearance notes
-                    <textarea
-                      value={build.notes}
-                      maxLength={2000}
-                      onChange={(e) =>
-                        setBuild({ ...build, notes: e.target.value })
-                      }
-                      placeholder="Color, pattern, or asymmetry"
-                    />
-                  </label>
-                )}
-              </div>
+            <div className="group-help">
+              <p>
+                {unrestricted
+                  ? "Unrestricted Kagune includes all four types."
+                  : baseKagune && state.satisfies(rows[extraKagune].requires)
+                    ? "Choose additional types here. Each costs " +
+                      rows[extraKagune].price +
+                      " CP. Click an acquired type again to remove it."
+                    : "Choose the starting type carried by your kakuhou. Additional types become available through Ghoul Perks or Cheats."}
+              </p>
+              {labTypes.length > 0 && (
+                <button
+                  className="subtle"
+                  onClick={() => selectGroup(kaguneLab)}
+                >
+                  Open Kagune Lab <ArrowRight size={15} />
+                </button>
+              )}
             </div>
           )}
+          {shownGroup === kaguneLab &&
+            (labTypes.length > 0 ? (
+              <>
+                <Suspense
+                  fallback={
+                    <p className="group-help" role="status">
+                      Loading Kagune Lab…
+                    </p>
+                  }
+                >
+                  <KaguneLab
+                    key={labTypes.join(",")}
+                    allowed={labTypes}
+                    forms={build.kaguneForms}
+                    change={(kaguneForms) =>
+                      setBuild((draft) => ({ ...draft, kaguneForms }))
+                    }
+                  />
+                </Suspense>
+                <label className="kagune-notes">
+                  Appearance notes
+                  <textarea
+                    value={build.notes}
+                    maxLength={2000}
+                    onChange={(e) =>
+                      setBuild({ ...build, notes: e.target.value })
+                    }
+                    placeholder="Color, pattern, or asymmetry"
+                  />
+                </label>
+              </>
+            ) : (
+              <section className="group" aria-labelledby="kagune-lab-heading">
+                <div className="grouphead">
+                  <h3 id="kagune-lab-heading">Kagune Lab</h3>
+                </div>
+                <p className="group-help">
+                  Choose a Kagune for your character to customize its 3D
+                  appearance here.
+                </p>
+                <button
+                  className="primary"
+                  onClick={() => {
+                    if (canChooseKagune) selectGroup("07.group-kagune-types");
+                    else jump("03");
+                  }}
+                >
+                  {canChooseKagune ? "Choose a Kagune type" : "Go to Species"}
+                </button>
+              </section>
+            ))}
           {current.groups.map((g) => {
             const group = playable.filter(
               (r) =>
@@ -1032,7 +1115,9 @@ function App({ credits }: { credits: Pic[] }) {
                     <h3>
                       {g.name === "Canon Research Profiles"
                         ? "Characters"
-                        : g.name}
+                        : g.id === kaguneLab
+                          ? "Kagune upgrades"
+                          : g.name}
                     </h3>
                     <span>{group.length} entries</span>
                   </div>

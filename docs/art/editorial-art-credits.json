@@ -1131,19 +1131,6 @@
     "position": "50% 42%"
   },
   {
-    "ids": [
-      "07.group-kagune-creator"
-    ],
-    "file": "choice-photo-07-appendage-count.webp",
-    "title": "Tokyo Ghoul — A ghoul deploys several separate Kagune tendrils",
-    "alt": "A ghoul deploys several separate Kagune tendrils",
-    "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
-    "url": "https://www.marv.jp/special/tokyoghoul/first/story.html",
-    "assetUrl": "https://www.marv.jp/special/tokyoghoul/first/images/story/105/p_005.jpg",
-    "permission": "Publicly available official anime still. Reuse permission unverified.",
-    "position": "50% 41%"
-  },
-  {
     "file": "native-f13.webp",
     "title": "Tokyo Ghoul — story 101, scene 003",
     "creator": "Sui Ishida / Shueisha / Tokyo Ghoul Production Committee · Studio Pierrot",
@@ -2277,5 +2264,42 @@
     ],
     "file": "choice-photo-05-fast-learner.webp",
     "position": "50% 43%"
+  },
+  {
+    "file": "kagune-lab-four-forms.webp",
+    "title": "Kagune Lab — Four forms",
+    "ids": [
+      "07.group-kagune-creator"
+    ],
+    "alt": "Ukaku, Koukaku, Rinkaku, and Bikaku shown in four separate previews",
+    "creator": "Tokyo Ghoul CYOA project",
+    "url": "https://cyberxdemon.github.io/Tokyo_Ghoul_CYOA/#chapter/07/kagune-lab",
+    "permission": "Original 3D render for this project.",
+    "position": "50% 27%"
+  },
+  {
+    "file": "kagune-appearance-study.webp",
+    "title": "Kagune Lab — Ukaku appearance study",
+    "ids": [
+      "07.kagune-appearance"
+    ],
+    "alt": "Textured layered Ukaku wings on a graphite host model",
+    "creator": "Tokyo Ghoul CYOA project",
+    "url": "https://cyberxdemon.github.io/Tokyo_Ghoul_CYOA/#chapter/07/kagune-lab",
+    "permission": "Original 3D render for this project.",
+    "position": "50% 49%"
+  },
+  {
+    "file": "facility-module-workshop.webp",
+    "title": "CNC machine facility",
+    "creator": "Antoniusaw",
+    "url": "https://commons.wikimedia.org/wiki/File:CNC_Machine_Facility.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/CNC_Machine_Facility.jpg",
+    "permission": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Resized and converted to WebP.",
+    "alt": "A row of specialist CNC machines inside a workshop",
+    "position": "50% 52%",
+    "ids": [
+      "13.facility-modules"
+    ]
   }
 ]

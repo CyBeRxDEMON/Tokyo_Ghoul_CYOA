@@ -21,7 +21,7 @@ test('all sections, catalog provenance, exhaustive Combined Powers and draft pri
   assert.equal(rows.filter((row) => row.section === '11' && row.price > 0 && row.requires.all.length).length, 64);
   assert.equal(catalog.choices['07.controlled-dragon'].price, 25);
   assert.equal(catalog.choices['07.controlled-dragon'].evidence, 'corroborated-revision');
-  assert.equal(catalog.choices['16.global-power-scaling'].price, null);
+  assert.equal(catalog.choices['16.global-power-scaling'].price, 0);
   assert.equal(catalog.choices['16.global-power-scaling'].activePurchase, false);
   assert.equal(catalog.choices['13.ghoulification-serum'].price, 24);
   assert.equal(catalog.choices['10.blacklight'].price, 34);
@@ -200,10 +200,27 @@ test('a neutralized drawback awards zero and requires repair', () => {
   assert.equal(out.valid, false);
   assert.equal(out.rewards.CP.eligible, 0);
 });
-test('an unpriced entry blocks finalizability and cannot add effects, even in Creative', () => {
+test('World settings are recorded as configuration and are not purchases, even in Creative', () => {
   const result = evaluate(['16.no-quinques'], {}, { difficulty: 'creative', ignoreRequirements: true });
   assert.equal(result.valid, false);
-  assert.equal(result.issues[0].reason, 'unpriced');
+  assert.equal(result.issues[0].reason, 'reference-or-control');
+  assert.equal(result.spending.CP, 0);
+  assert.equal(catalog.choices['16.no-quinques'].price, 0);
+});
+test('released equipment and facilities have prices and obey world and site requirements', () => {
+  charged(['13.scorpion-1-56', '13.arata-prototype'], 0, 19);
+  const unavailable = evaluate(['13.scorpion-1-56'], { facts: ['world-without-quinques'] });
+  assert.equal(unavailable.spending.RP, 0);
+  assert.equal(unavailable.owned.includes('13.scorpion-1-56'), false);
+  charged([entry('13.base-scale', 1, 'Anteiku'), entry('13.facility-modules', 2, 'Anteiku')], 0, 10);
+  assert.equal(evaluate([entry('13.facility-modules', 2, 'Anteiku')]).valid, false);
+});
+test('Kamui uses the purchased Mangekyō on the same eye and variant prices', () => {
+  const basic = ['04.out-of-context-powers', entry('10.sharingan', 4, 'left')];
+  charged([...basic, entry('10.kamui', 1, 'left')], 33, 0);
+  charged([...basic, entry('10.kamui', 2, 'left')], 35, 0);
+  assert.equal(evaluate([...basic, entry('10.kamui', 2, 'right')]).valid, false);
+  assert.equal(evaluate([...basic, entry('10.kamui', 1, 'center')]).valid, false);
 });
 test('Creative has infinite funds but defaults to enforcing requirements', () => {
   const settings = { difficulty: 'creative' };
@@ -235,7 +252,7 @@ test('catalog sweep keeps pricing finite and all unresolved rows unavailable', (
     if (row.requiresDefinition) assert.equal(row.activePurchase, false, row.id);
     if (!row.activePurchase || row.formula) continue;
     for (let rank = 1; rank <= (row.tiers?.length ?? 1); rank++) {
-      const catalogTarget = row.targetKind ? 'example-target' : undefined;
+      const catalogTarget = row.targetKind === 'eye' ? 'left' : row.targetKind ? 'example-target' : undefined;
       const result = evaluate([entry(row.id, rank, catalogTarget)], {}, { difficulty: 'creative', ignoreRequirements: true });
       assert.equal(result.valid, true, row.id + ' at ' + rank);
       assert.ok(Number.isSafeInteger(result.spending.CP) && Number.isSafeInteger(result.spending.RP), row.id);

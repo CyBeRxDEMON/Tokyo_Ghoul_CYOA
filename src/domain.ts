@@ -1,3 +1,4 @@
+import { readForms, type Forms } from "./forms";
 import raw from "./data/catalog.json";
 import { buildContext, branchGate } from "./context";
 import sections from "./data/sections.json";
@@ -47,7 +48,11 @@ export type Pic = {
 export const rows: Record<string, Row> = raw.choices;
 export const budgets: Record<
   string,
-  { CP: number | string; RP: number | string }
+  {
+    CP: number | string;
+    RP: number | string;
+    caps: { CP: number | string; RP: number | string };
+  }
 > = raw.budgets;
 export const types = ["07.ukaku", "07.koukaku", "07.rinkaku", "07.bikaku"];
 export const extraKagune = "07.additional-distinct-kagune-type";
@@ -73,6 +78,7 @@ export type Build = {
   difficulty: string;
   selections: Purchase[];
   kagune: string;
+  kaguneForms?: Forms;
   notes: string;
   ignoreRequirements: boolean;
   trades: { direction: string; quantity: number }[];
@@ -104,6 +110,7 @@ export const fresh = (): Build => ({
 });
 export function normalizeTarget(id: string, target: string) {
   const name = target.trim().replace(/\s+/g, " ");
+  if (rows[id]?.targetKind === "eye") return name.toLowerCase();
   if (id === extraKagune)
     return (
       types.find(
@@ -251,6 +258,7 @@ export function parseBuild(source: string): Build {
     b.difficulty === "creative" &&
     input.ignoreRequirements === true;
   b.kagune = types.includes(input.kagune) ? input.kagune : "";
+  if (input.kaguneForms) b.kaguneForms = readForms(input.kaguneForms);
   const seen = new Set<string>();
   for (const p of input.selections) {
     if (
@@ -463,7 +471,11 @@ export function cleanChange(b: Build) {
       const r = rows[id];
       if (r.section === "16") continue;
       if (!isConfig(r)) {
-        if (!selections.some((p) => p.id === id)) delete configurations[id];
+        if (
+          r.evidence !== "release-balance" &&
+          !selections.some((p) => p.id === id)
+        )
+          delete configurations[id];
         continue;
       }
       if (

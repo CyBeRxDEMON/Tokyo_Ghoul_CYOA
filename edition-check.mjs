@@ -73,7 +73,7 @@ try {
   await chapter(7);
   await topic("Kagune Types");
   await pick("07.ukaku");
-  await topic("Kagune Creator");
+  await topic("Kagune Lab");
   await pick("07.kagune-appearance");
   await btn("Swept wing").click();
   await btn("Veined").click();

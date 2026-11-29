@@ -87,11 +87,13 @@ function normalize(input, catalog, issues) {
       continue;
     }
     const row = catalog.choices[item.id];
-    const target = item.target ?? '';
+    const target = row.targetKind === 'eye' && typeof item.target === 'string'
+      ? item.target.trim().toLowerCase() : item.target ?? '';
     const rank = item.rank ?? 1;
     const quantity = item.quantity ?? 1;
     const validQuantity = Number.isSafeInteger(quantity) && quantity >= 1;
     if (typeof target !== 'string' || (row.targetKind && !target)
+      || (row.id === '10.kamui' && !['left', 'right'].includes(target))
       || !Number.isSafeInteger(rank) || rank < 1 || rank > (row.tiers?.length ?? 1) || !validQuantity) {
       issues.push({ id: row.id, target, reason: 'invalid-rank-target-or-quantity' });
       continue;

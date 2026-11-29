@@ -167,7 +167,9 @@ function baseContext(b: Intent, catalog: any): Context {
     memberTemplateKeys[entry.target] = JSON.stringify([species, quality]);
   }
   return {
-    facts: [],
+    facts: normalized(b.configurations?.["16.no-quinques"])
+      ? ["world-without-quinques"]
+      : [],
     inherited: [],
     targetFacts: Object.create(null),
     neutralizedDrawbacks: [],
@@ -323,7 +325,11 @@ function derive(
       ])
         at(t, "owns-eligible-arata-target");
   }
-  const quinques = exact("13.quinque-grade").length;
+  const quinques =
+    exact("13.quinque-grade").length +
+    [...own].filter(
+      (id) => catalog.choices[id]?.groupId === "13.group-canon-quinque-catalog",
+    ).length;
   const quinqueAccess =
     !hasSetting("16.no-quinques") && (quinques > 0 || has("14.ccg"));
   add(
@@ -345,12 +351,14 @@ function derive(
   add(ocularCount, "owned-ocular-ability");
   add(ocularCount >= 2, "multiple-owned-ocular-abilities");
   add(has("10.sharingan"), "predictive-ocular-ability");
-  // The handoff identifies the ladder and advanced techniques, but not which
-  // intermediate rank first unlocks them. An explicitly named eligible stage or
-  // the completed ladder is sufficient; intermediate ranks remain unassigned.
-  const maxSharingan = catalog.choices["10.sharingan"].tiers.length;
+  const mangekyoRank =
+    1 +
+    catalog.choices["10.sharingan"].tiers.findIndex(
+      (tier: { label: string }) => tier.label === "Mangekyō",
+    );
   add(
-    exact("10.sharingan").some((e) => e.rank === maxSharingan),
+    mangekyoRank > 0 &&
+      exact("10.sharingan").some((e) => e.rank >= mangekyoRank),
     "eligible-mangekyo-for-target",
   );
   add(has("10.kamui") || has("10.limitless"), "owned-dimensional-power");
@@ -614,6 +622,7 @@ export function branchGate(
     groupId: string;
     visibleWhen?: VisibilityRule | null;
     requires?: VisibilityRule | null;
+    conflicts?: VisibilityRule | null;
   },
   build: Intent,
   ownedIds: string[],
@@ -657,7 +666,8 @@ export function branchGate(
     return "10.limitless";
   if (
     section === "13" &&
-    groupId.includes("quinque") &&
+    (groupId.includes("quinque") ||
+      row.conflicts?.fact === "world-without-quinques") &&
     build.configurations?.["16.no-quinques"]
   )
     return "16.no-quinques";
